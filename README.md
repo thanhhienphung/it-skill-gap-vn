@@ -1,0 +1,313 @@
+# IT Skill Gap Analysis from Vietnamese Job Postings
+
+**An NLP-Based Skill Gap Analytics and Decision Support Framework for Recruitment and Workforce Training in Software Companies**
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+![Python](https://img.shields.io/badge/Python-3.12%2B-blue.svg)
+![Status](https://img.shields.io/badge/Status-Research-informational.svg)
+
+**English** | [Tiếng Việt](README.vi.md)
+
+This repository contains the code of a master's thesis at the University of Economics Ho Chi Minh City (UEH), program in Information and Communication Design Technology (applied track, code 8340405). It turns Vietnamese IT job postings into evidence for one business decision: for each skill a software company needs, should it **hire** new people or **train** its current staff?
+
+---
+
+## Contents
+
+- [Overview](#overview)
+- [Key terms](#key-terms)
+- [Data sources](#data-sources)
+- [Pipeline](#pipeline)
+- [Repository structure](#repository-structure)
+- [Storage: GitHub, local computer and Google Drive](#storage-github-local-computer-and-google-drive)
+- [Getting started](#getting-started)
+- [Running the pipeline](#running-the-pipeline)
+- [Step 5: skill extraction models](#step-5-skill-extraction-models)
+- [Documentation](#documentation)
+- [Reproducibility](#reproducibility)
+- [Data ethics](#data-ethics)
+- [Contributing](#contributing)
+- [License](#license)
+- [Citation](#citation)
+
+## Overview
+
+Software companies often choose between hiring and training without market data. This project builds that data from job postings, in five stages:
+
+1. **Collect** IT job postings published in Vietnam in 2026 from ten job sites, following `robots.txt` and polite request rates.
+2. **Clean** the postings: keep IT jobs, merge duplicates across sites, remove contact details, and standardise seniority and location.
+3. **Extract skills** from each posting. The main method combines a skill dictionary, the large language model Qwen3-8B and filtering rules. It is compared with the PhoBERT model on a locked test set.
+4. **Measure the skill gap**: demand comes from job postings, supply comes from the GitHub Innovation Graph. The analysis adds monthly trends, a same-period comparison with 2025 and a sensitivity analysis.
+5. **Recommend** hiring or training for a simulated software outsourcing company in three scenarios, and export tables for a Power BI dashboard.
+
+| Item | Value |
+|---|---:|
+| Raw job posting records | 20,988 |
+| IT postings from 2026 after cleaning | 4,907 |
+| Skills in the base dictionary (6 groups) | 202 |
+| Locked test set | 100 postings |
+| Extraction configurations compared | EXP01 to EXP07 |
+| Business scenarios for recommendations | 3 |
+
+The project extends the IT skill extraction benchmark of the paper *Benchmarking IT Skill Extraction from Vietnamese Job Postings* (ICAIN 2026).
+
+## Key terms
+
+| Term | Meaning in this project |
+|---|---|
+| Demand | Share of 2026 IT job postings that mention a skill |
+| Supply | Share of GitHub developers in Vietnam who use a language or topic (GitHub Innovation Graph) |
+| Skill gap index | Demand share minus supply share. A skill is **tight** when it is in the top 25% of the index and the index is positive |
+| Development set | IT postings from January to August 2026. The skill dictionary and rules are tuned only on this set |
+| Test set | 100 postings from September to December 2026, locked with a SHA-256 hash and used once for the final scores |
+| Configuration (EXP01 to EXP07) | One way to extract skills, from dictionary only (EXP01) to the full hybrid method (EXP07) |
+| ICAIN benchmark | 286 labelled Vietnamese postings and the 202 skill dictionary from the ICAIN 2026 paper |
+| Simulated company | A fictional outsourcing company with 78 employees. All costs and times are assumptions |
+
+## Data sources
+
+Job postings were collected on 14/12/2026 and 15/12/2026 with two tools:
+
+- **Project crawler** (`src/collection/crawl.py`, built with `requests` and `BeautifulSoup`). It reads the structured `JobPosting` data (schema.org) of each posting page. Queues come from job listings, sitemaps or a random sample of posting IDs.
+- **[JobSpy](https://github.com/speedyapply/JobSpy) library** (`python-jobspy`, used in `src/collection/jobspy_collect.py`). It searches 37 IT keywords in English and Vietnamese, location Vietnam.
+
+| Source | Tool | Queue | Raw records | 2026 IT postings after cleaning |
+|---|---|---|---:|---:|
+| [TopCV](https://www.topcv.vn) | Crawler | Random 8% of the posting IDs of the year | 1,362 | 659 |
+| [CareerViet](https://careerviet.vn) | Crawler | Random 10% of the posting IDs of the year | 5,286 | 247 |
+| [ITviec](https://itviec.com) | Crawler | Current job listings | 475 | 465 |
+| [TopDev](https://topdev.vn) | Crawler | Current job listings | 1,954 | 123 |
+| [VietnamWorks](https://www.vietnamworks.com) | Crawler | Sitemap filtered by IT job titles | 1,457 | 571 |
+| [Glints](https://glints.com/vn) | Crawler | Sitemap filtered by IT job titles | 887 | 170 |
+| [123job](https://123job.vn) | Crawler | Job listings | 547 | 240 |
+| [CareerLink](https://www.careerlink.vn) | Crawler | Sitemap filtered by IT job titles | 29 | 0 |
+| [Indeed](https://vn.indeed.com) | JobSpy | 37 keywords | 8,546 | 2,183 |
+| [LinkedIn](https://www.linkedin.com/jobs) | JobSpy, plus 59 postings saved from a browser | 37 keywords | 445 | 249 |
+| **Total** | | | **20,988** | **4,907** |
+
+From the 20,988 raw records, the pipeline removes repeated posting IDs (20,985 left), keeps IT postings (5,176), keeps postings from 2026 (5,097), and removes postings without enough content and duplicates across sites. The result is **4,907 postings**. The file [`data/raw_index.csv`](data/raw_index.csv) lists every raw record (source, posting ID, URL, posting date, collection time and tool) without the posting text.
+
+Other sources:
+
+- **Skill supply:** [GitHub Innovation Graph](https://github.com/github/innovationgraph), number of developers in Vietnam by programming language and topic, first and second quarter of 2026.
+- **ICAIN benchmark:** built from the public dataset [VietJobs](https://huggingface.co/datasets/dinhieufam/VietJobs). Its 2025 IT postings are also used for the same-period comparison.
+
+Sites not used: JobsGO and Vieclam24h block automated access, and MyWork disallows all paths in `robots.txt`.
+
+## Pipeline
+
+```mermaid
+flowchart LR
+    A[1 Collect<br/>10 sites] --> B[2 Clean and<br/>merge duplicates]
+    B --> C[3 Quality<br/>check]
+    C --> D[4 Lock the<br/>test set]
+    D --> E1[5a Qwen3-8B]
+    D --> E2[5b PhoBERT]
+    E1 --> F[6 to 8 Gold labels,<br/>review, scores]
+    E2 --> F
+    F --> G[9 Extract skills<br/>from all postings]
+    G --> H[10 Skill gap]
+    H --> I[11 Recommendations]
+    I --> J[12 Power BI tables]
+```
+
+`src/pipeline.py` shows the status of every step and runs the automatic ones. Each step has a short code:
+
+| Step | Code | What it does | Main script | Runs |
+|---|---|---|---|---|
+| 1 | `collect` | Collect raw job postings | `collection/crawl.py`, `collection/jobspy_collect.py` | In the background, over days |
+| 2 | `clean` | Merge sources, clean text, keep 2026 IT postings, merge duplicates | `processing/merge_clean.py` | Automatic |
+| 3 | `quality_check` | Check data quality against fixed thresholds | `processing/quality_check.py` | Automatic |
+| 4 | `lock_test_set` | Select and lock the test set of about 100 postings | `processing/split_dataset.py` | Once, with `--confirm` |
+| 5a | `qwen` | Extract skills with Qwen3-8B (zero-shot) | `models/run_models.py` | GPU (Google Colab) |
+| 5b | `phobert` | Fine-tune PhoBERT and extract skills | `models/run_models.py` | GPU recommended, CPU possible |
+| 6 | `annotate` | Label the test set and build the gold labels | `analysis/evaluate.py` | Manual (Label Studio) |
+| 7a | `review_list` | List new skill names found on the development set | `analysis/extract_skills.py` | Automatic |
+| 7b | `review` | Mark each new skill name as correct or wrong | `skills/review/review_list.csv` | Manual |
+| 8 | `evaluate` | Score EXP01 to EXP07 with bootstrap confidence intervals | `analysis/evaluate.py` | Automatic |
+| 9 | `extract_all` | Extract skills from every posting | `analysis/extract_skills.py` | Automatic |
+| 10 | `skill_gap` | Gap index, trends, same-period comparison, sensitivity | `analysis/skill_gap.py` | Automatic |
+| 11 | `recommend` | Hiring or training recommendations for the simulated company | `analysis/recommend.py` | Automatic |
+| 12 | `power_bi` | Power BI tables and data dictionary | `pipeline.py` | Automatic |
+
+Script paths are relative to `src/`.
+
+## Repository structure
+
+```
+it-skill-gap-vn/
+├── README.md                     Project overview (English)
+├── README.vi.md                  Project overview (Vietnamese)
+├── LICENSE
+├── CITATION.cff
+├── requirements.txt              Libraries for the whole pipeline
+├── requirements-gpu.txt          Extra libraries for step 5 (models)
+├── configs/                      Skill dictionary, name normalisation, Label Studio setup,
+│                                 GitHub mapping, related skills, simulated company
+├── src/
+│   ├── pipeline.py               Pipeline status and step runner
+│   ├── common.py                 Shared paths, file input and output, data splits
+│   ├── icain_utils.py            ICAIN benchmark utilities: dictionary matching, BIO tags, scoring
+│   ├── collection/               Step 1: crawler, JobSpy, JobPosting parser, raw data index
+│   ├── processing/               Steps 2 to 4: merge, clean, quality check, data split
+│   ├── models/                   Step 5: Qwen3-8B and PhoBERT
+│   └── analysis/                 Steps 6 to 11: extraction, scoring, skill gap, recommendations
+├── notebooks/
+│   ├── step5a_qwen3_colab.ipynb  Step 5a on Google Colab
+│   └── step5b_phobert_colab.ipynb
+│                                 Step 5b on Google Colab
+├── docs/                         Detailed guides in English and Vietnamese (*.vi.md)
+│   ├── data_collection.md        Steps 1 to 4
+│   ├── models.md                 Steps 5a and 5b
+│   └── analysis.md               Steps 6 to 12
+├── data/
+│   ├── README.md                 Data layout and Google Drive sync
+│   └── raw_index.csv             Index of the 20,988 raw records, without posting text
+└── models/pretrained/            Model weights (not in Git)
+```
+
+## Storage: GitHub, local computer and Google Drive
+
+The local computer and Google Drive keep **the same folder structure** as this repository. On Drive the repository is at `MyDrive/KLTN/it-skill-gap-vn/`.
+
+| Content | GitHub | Local computer | Google Drive |
+|---|---|---|---|
+| `src/`, `configs/`, `notebooks/`, `docs/`, `requirements*.txt` | Yes | Yes (main copy) | Copy for Colab |
+| `data/raw_index.csv`, `data/README.md` | Yes | Yes | Yes |
+| `data/job_postings_2026/raw/` (raw postings) | No | Yes | Compressed backup |
+| `data/job_postings_2026/` (clean data, data splits, results) | No | Yes | Only what step 5 needs |
+| `data/icain/` (ICAIN gold labels and predictions) | No | Yes | `gold/` only, to train PhoBERT |
+| `data/github_innovation_graph/` | No | Yes | No |
+| `models/pretrained/` (Qwen3-8B and PhoBERT weights) | No | Yes | Yes |
+
+- **The local computer** holds the main copy and runs every step except step 5a.
+- **Google Drive** holds the copy used by the Colab notebooks in step 5. Colab writes predictions to `data/job_postings_2026/skills/predictions/`, which are then copied back to the local computer.
+- **GitHub** holds code, configuration, documentation and the raw data index. `.gitignore` excludes everything else.
+
+## Getting started
+
+**Requirements:** Python 3.12 or later. Steps 1 to 4 and 6 to 12 run on any computer. Step 5a needs an NVIDIA GPU with about 8 GB of memory or more, for example the free T4 GPU on Google Colab.
+
+```bash
+git clone <repository-url> it-skill-gap-vn
+cd it-skill-gap-vn
+python -m venv .venv
+# Windows: .venv\Scripts\activate    Linux or macOS: source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+For step 5 on your own computer, install [PyTorch](https://pytorch.org/get-started/locally/) first, then:
+
+```bash
+pip install -r requirements-gpu.txt
+```
+
+The pipeline needs no API keys. The job posting data is not in Git (see [Data ethics](#data-ethics)). [`data/README.md`](data/README.md) describes the expected data layout and how to collect the data again.
+
+## Running the pipeline
+
+Run every command from the repository root.
+
+```bash
+python src/pipeline.py                             # show the status of every step
+python src/pipeline.py run clean                   # run one step by its code
+python src/pipeline.py run auto                    # run every ready automatic step, stop at a manual step
+python src/pipeline.py run lock_test_set --confirm # lock the test set (once)
+python src/collection/build_raw_index.py           # rebuild data/raw_index.csv
+```
+
+The status view marks each step as `DONE`, `ready`, `WAITING (manual)` or `inputs missing`, and prints a hint for manual steps.
+
+| Environment variable | Purpose | Default |
+|---|---|---|
+| `KLTN_DATA` | Job posting data folder. Point it to a copy to test the pipeline safely | `data/job_postings_2026` |
+| `KLTN_QWEN_DIR` | Qwen3-8B weights | `models/pretrained/Qwen3-8B` |
+| `KLTN_PHOBERT_DIR` | PhoBERT-base-v2 weights | `models/pretrained/phobert-base-v2` |
+
+Reports, table columns and code values are in English. Each Power BI table and its columns are listed in `data/job_postings_2026/results/power_bi/data_dictionary.md`.
+
+## Step 5: skill extraction models
+
+Step 5 has two independent parts, one per model. Both read the same test set and write to `data/job_postings_2026/skills/predictions/`.
+
+| | Step 5a: Qwen3-8B | Step 5b: PhoBERT |
+|---|---|---|
+| Method | Large language model, zero-shot (no training) | Vietnamese language model, fine-tuned on the ICAIN labels |
+| Configuration | EXP02 | EXP03 |
+| Hardware | NVIDIA GPU with about 8 GB or more (Colab T4) | GPU recommended, also runs on a CPU (slower) |
+| Notebook | [`step5a_qwen3_colab.ipynb`](notebooks/step5a_qwen3_colab.ipynb) | [`step5b_phobert_colab.ipynb`](notebooks/step5b_phobert_colab.ipynb) |
+| Weights | `models/pretrained/Qwen3-8B` | `models/pretrained/phobert-base-v2` |
+
+**On Google Colab:** copy the repository to Google Drive with the same folders, place the weights in `models/pretrained/`, open the notebook, select **Runtime > Change runtime type > T4 GPU** and run the cells from top to bottom. Then copy `data/job_postings_2026/skills/predictions/` back to your local repository.
+
+**On a computer with PyTorch:**
+
+```bash
+# Step 5a: Qwen3-8B
+python src/models/run_models.py check --model qwen       # inputs, weights, GPU (no model is run)
+python src/models/run_models.py qwen --split test         # test set (100 postings)
+python src/models/run_models.py qwen --split dev          # development set (1,486 postings)
+
+# Step 5b: PhoBERT
+python src/models/run_models.py check --model phobert    # inputs, weights, GPU or CPU (no model is run)
+python src/models/run_models.py phobert                  # fine-tune 5 seeds, predict the test set
+python src/models/run_models.py phobert-sliding          # predict long postings with a sliding window
+```
+
+Every command can be resumed after an interruption. Postings with a prediction and trained seeds are skipped.
+
+## Documentation
+
+| Guide | Steps | Vietnamese |
+|---|---|---|
+| [Data collection and preparation](docs/data_collection.md) | 1 to 4 | [Tiếng Việt](docs/data_collection.vi.md) |
+| [Skill extraction models](docs/models.md) | 5a and 5b | [Tiếng Việt](docs/models.vi.md) |
+| [Scoring, skill gap and recommendations](docs/analysis.md) | 6 to 12 | [Tiếng Việt](docs/analysis.vi.md) |
+| [Data layout and Google Drive sync](data/README.md) | All | [Tiếng Việt](data/README.vi.md) |
+
+## Reproducibility
+
+- **Fixed models:** Qwen3-8B at revision `b968826d9c46dd6066d109eabc6255188de91218`, 4-bit NF4, `temperature = 0`, thinking mode off, at most 1,024 output tokens. This matches the ICAIN paper so that results are comparable.
+- **PhoBERT:** 8 epochs, learning rate 3e-5, batch size 16, maximum length 256 tokens, 5 seeds `[42, 13, 123, 7, 2024]`, plus a sliding window mode for long postings.
+- **Time-based split:** the development set has postings from January to August 2026. The test set has 100 postings from September to December 2026. The test set is locked with a SHA-256 hash and used only for the final scores. The dictionary and rules are tuned only on the development set.
+- **Fixed random seeds:** every sampling step uses a seed set in the code (seed 2026 for the test set, the development sample, the bootstrap and the simulated company).
+- **Statistics:** 95% confidence intervals from 1,000 bootstrap samples. Pairs of configurations are compared on the same bootstrap samples.
+
+## Data ethics
+
+- Only public job postings are collected. The crawler reads and follows `robots.txt`, uses one thread with randomised pauses between requests, and states its research purpose in the User-Agent. It does not bypass anti-bot protection.
+- Emails, phone numbers and contact lines of recruiters are removed **before storage**. Contact names are not stored.
+- The text of the job postings is not published in this repository. Only the record index and aggregated results are published.
+- The company in the recommendations is simulated. All cost and time figures in `configs/simulated_company.json` are assumptions.
+
+## Contributing
+
+Problem reports, questions and fixes are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for the steps and rules, [SECURITY.md](SECURITY.md) to report a security or privacy problem, and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
+
+## License
+
+The code is released under the [MIT License](LICENSE). You may use, copy, modify, merge, publish, distribute, sublicense and sell copies of the software, provided that the copyright notice and the license text are kept in all copies or substantial portions of the software. The software is provided "as is", without warranty of any kind.
+
+The MIT License covers only the code, configuration and documentation in this repository. Data, models and third-party libraries keep their own terms:
+
+- [VietJobs](https://huggingface.co/datasets/dinhieufam/VietJobs) dataset (MIT License), the source of the ICAIN benchmark.
+- [Qwen3-8B](https://huggingface.co/Qwen/Qwen3-8B) and [PhoBERT-base-v2](https://huggingface.co/vinai/phobert-base-v2) models.
+- [JobSpy](https://github.com/speedyapply/JobSpy) library and [GitHub Innovation Graph](https://github.com/github/innovationgraph) data.
+- Job posting content belongs to the job sites and the employers.
+
+## Citation
+
+If you use this code in your research, please cite:
+
+```bibtex
+@mastersthesis{phung2027skillgap,
+  author = {Phùng Thị Thanh Hiền},
+  title  = {Ứng dụng xử lý ngôn ngữ tự nhiên và phân tích khoảng cách kỹ năng công nghệ thông tin
+            nhằm hỗ trợ ra quyết định tuyển dụng và đào tạo tại doanh nghiệp phần mềm},
+  school = {University of Economics Ho Chi Minh City (UEH)},
+  type   = {Master's thesis},
+  year   = {2027}
+}
+```
+
+Machine-readable citation metadata is in [`CITATION.cff`](CITATION.cff).

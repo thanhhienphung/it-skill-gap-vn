@@ -1,0 +1,141 @@
+# Scoring, skill gap and recommendations (steps 6 to 12)
+
+**English** | [Tiếng Việt](analysis.vi.md)
+
+This guide covers what happens after the models of step 5 have run: gold labels, review of new skill names, scoring, skill extraction for every posting, the skill gap analysis, the recommendations and the Power BI tables. Steps 1 to 4 are in [`data_collection.md`](data_collection.md), and steps 5a and 5b in [`models.md`](models.md). Run every command from the repository root.
+
+Outputs are written to the data folder `KLTN_DATA` (default `data/job_postings_2026/`). `skills/` holds predictions, gold labels, the review list and the skills of each posting. `results/` holds the scores, the analysis tables and short summaries in Markdown.
+
+## Scripts
+
+| File | Purpose |
+|---|---|
+| `src/analysis/extract_skills.py` | Build configurations EXP01 to EXP07, list new skill names for review, apply a configuration to every posting |
+| `src/analysis/evaluate.py` | Build gold labels from Label Studio, measure agreement between annotators, score configurations with bootstrap confidence intervals |
+| `src/analysis/skill_gap.py` | Demand, GitHub supply, gap index, trends, same-period comparison, sensitivity analysis |
+| `src/analysis/recommend.py` | Hiring or training recommendations for the simulated company in three scenarios |
+| `src/pipeline.py` | Step status, step runner and Power BI export |
+
+## Extraction configurations
+
+| Configuration | Description |
+|---|---|
+| EXP01 | Base dictionary only (202 skills of the ICAIN benchmark) |
+| EXP02 | Qwen3-8B only |
+| EXP03 | PhoBERT only |
+| EXP04 | Dictionary plus every skill outside the dictionary returned by Qwen3-8B |
+| EXP05 | EXP04 without skills that do not appear word for word in the posting |
+| EXP06 | EXP05 plus the review results (updated dictionary and block list). Names not yet reviewed are kept and flagged |
+| EXP06b | EXP06 without the names not yet reviewed |
+| EXP07 | EXP06 plus four extra rules for the AI and data group |
+
+## Steps
+
+| Step | Code | Command | Runs | Main output |
+|---|---|---|---|---|
+| 6 | `annotate` | Label the test set in Label Studio, then `evaluate.py gold` | Manual | `skills/gold/gold_2026.jsonl` |
+| 7a | `review_list` | `extract_skills.py review-list` | Automatic | `skills/review/review_list.csv` |
+| 7b | `review` | Fill column `decision` in the review list | Manual | Reviewed list |
+| 8 | `evaluate` | `extract_skills.py build --split test`, then `evaluate.py score --split test` | Automatic | `results/scores_test.md`, `results/config_comparison_test.csv` |
+| 9 | `extract_all` | `extract_skills.py apply --config EXP07` and `--config EXP01` | Automatic | `skills/posting_skills_<config>.csv` |
+| 10 | `skill_gap` | `skill_gap.py` | Automatic | `results/skill_gap.csv`, `trends.csv`, `monthly_trends.csv`, `same_period_comparison.csv`, `gap_sensitivity.csv` |
+| 11 | `recommend` | `recommend.py` | Automatic | `results/pbi_recommendations.csv` and the other `pbi_*.csv` tables |
+| 12 | `power_bi` | `pipeline.py run power_bi` | Automatic | `results/power_bi/` with `data_dictionary.md` |
+
+Script paths are relative to `src/`. The automatic steps can also be run with `python src/pipeline.py run <code>`, or all together with `python src/pipeline.py run auto`.
+
+## Step 6: gold labels
+
+1. Build the Label Studio file with suggested labels: `python src/processing/suggested_labels.py`. It reads the suggested labels in `evaluation/suggestions/` and writes `evaluation/label_studio_tasks_with_suggestions.json`.
+2. The first annotator imports that file into Label Studio (interface in `configs/labelstudio_config.xml`) and checks and corrects every suggestion. The second annotator labels the plain text without suggestions. Measure their agreement:
+
+   ```bash
+   python src/analysis/evaluate.py gold --annotator1 a.json --annotator2 b.json
+   ```
+
+   This writes `skills/gold/agreement.json` and lists every difference in `skills/gold/disagreements.csv`.
+3. After the differences are resolved, export the final labels and build the gold file:
+
+   ```bash
+   python src/analysis/evaluate.py gold --final final.json
+   ```
+
+## Step 7: review new skill names
+
+```bash
+python src/analysis/extract_skills.py review-list
+```
+
+The list holds the skill names that Qwen3-8B found outside the dictionary, **on the development set only**. For each name, fill column `decision` with `correct` (add to the dictionary) or `wrong` (block). The canonical name and the category can be corrected in `corrected_canonical` and `corrected_category`. The test set is never used to review names, write rules or edit the dictionary.
+
+## Step 8: scoring
+
+```bash
+python src/analysis/extract_skills.py build --split test
+python src/analysis/evaluate.py score --split test --bootstrap 1000
+```
+
+Each configuration gets precision, recall, micro-F1 and macro-F1 with 95% confidence intervals from 1,000 bootstrap samples. Pairs of configurations are compared on the same bootstrap samples. `--provisional` scores against the unreviewed suggested labels instead. Its output files get the suffix `_provisional` and are not reported.
+
+**Check against the ICAIN paper:**
+
+```bash
+python src/analysis/extract_skills.py build --split icain
+python src/analysis/evaluate.py score --split icain
+```
+
+EXP01 gives the same micro-F1 as the paper (0.818). This check needs `data/icain/gold/` and `data/icain/predictions/`, which are not in the repository.
+
+## Step 10: skill gap
+
+- **Demand:** share of 2026 IT postings that mention each skill, extracted with EXP07.
+- **Supply:** share of GitHub developers in Vietnam who use each language or topic, from the GitHub Innovation Graph (first and second quarter of 2026). 50 of the 202 dictionary skills can be matched to GitHub (29 languages and 21 topics, see `configs/github_skill_mapping.csv`).
+- **Gap index:** demand share minus supply share, computed separately for languages and topics. A skill is **tight** when it is in the top 25% of the index and the index is positive.
+- **Trend:** second half of 2026 compared with the first half, with a 95% bootstrap confidence interval.
+- **Same-period comparison:** 2026 compared with the 2025 IT postings of VietJobs (`data/icain/it_subset.jsonl`).
+- **Sensitivity:** the tight label is recomputed with other gap formulas, thresholds, sources and configurations.
+
+## Step 11: recommendations
+
+For each skill a scenario needs, the simulated company compares the number of qualified employees with the number needed, then applies the first rule that fits:
+
+| Rule | Situation | Recommendation |
+|---|---|---|
+| R1 | Enough employees at the required level | Sufficient staff |
+| R2 | Training is in time and cheaper than hiring | Train (plus hire if not enough people can be trained) |
+| R3 | Training is in time but not cheaper | Hire |
+| R4 | Training is not in time | Hire + long-term training |
+| R5 | Nobody can be trained up, the market is not tight | Hire |
+| R6 | Nobody can be trained up, the market is tight | Hire early |
+| R7 | No project needs the skill yet, demand is rising | Monitor |
+| R8 | No project needs the skill yet, demand is flat or falling | Not a priority |
+
+The priority score gives equal weight (one third each) to the internal shortage, market tightness and trend. Skills without supply data are evaluated as both tight and not tight. If the two results differ, the row is marked in column `caution`.
+
+The three scenarios are:
+
+| Code | Scenario |
+|---|---|
+| S1 | Launch an AI/data practice: a new client needs an AI and data team in 6 months |
+| S2 | Urgent cloud migration: cloud and DevOps skills are needed in 2 to 3 months |
+| S3 | Declining demand for legacy technology: .NET and PHP staff are in surplus while new web projects exceed the Java and Frontend teams |
+
+## Step 12: Power BI tables
+
+```bash
+python src/pipeline.py run power_bi
+```
+
+The tables in `results/power_bi/` are ready to load into Power BI. `data_dictionary.md` in the same folder lists every table and column.
+
+## Configuration files
+
+| File | Content |
+|---|---|
+| `configs/skills_taxonomy.json` | Dictionary of 202 skills in 6 groups, from the ICAIN benchmark |
+| `configs/normalization_map.json` | Map from other spellings to the canonical skill name |
+| `configs/labelstudio_config.xml` | Label Studio labelling interface |
+| `configs/github_skill_mapping.csv` | Match between dictionary skills and GitHub languages or topics |
+| `configs/related_skills.csv` | 67 pairs of related skills, used for retraining between skills |
+| `configs/simulated_company.json` | Simulated company of 78 employees: teams, costs, times, three scenarios. **All figures are assumptions** |
+| `configs/simulated_employees.csv` | Skills and level of each employee, generated once with seed 2026. Delete the file to generate it again after editing `simulated_company.json` |
