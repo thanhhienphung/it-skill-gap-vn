@@ -1,0 +1,782 @@
+{
+  "programming_language": {
+    "Python": [
+      "python"
+    ],
+    "Java": [
+      "java"
+    ],
+    "JavaScript": [
+      "javascript",
+      "js",
+      "java script",
+      "ecmascript"
+    ],
+    "TypeScript": [
+      "typescript",
+      "ts"
+    ],
+    "C#": [
+      "c#",
+      "c sharp",
+      "csharp",
+      "c-sharp"
+    ],
+    "C++": [
+      "c++",
+      "cpp",
+      "cplusplus"
+    ],
+    "C": [
+      "c language",
+      "ngôn ngữ c",
+      "lập trình c"
+    ],
+    "PHP": [
+      "php"
+    ],
+    "Go": [
+      "golang",
+      "ngôn ngữ go"
+    ],
+    "Ruby": [
+      "ruby"
+    ],
+    "Kotlin": [
+      "kotlin"
+    ],
+    "Swift": [
+      "swift"
+    ],
+    "SQL": [
+      "sql"
+    ],
+    "PL/SQL": [
+      "pl/sql",
+      "plsql"
+    ],
+    "T-SQL": [
+      "t-sql",
+      "tsql"
+    ],
+    "R": [
+      "ngôn ngữ r"
+    ],
+    "Scala": [
+      "scala"
+    ],
+    "Rust": [
+      "rust"
+    ],
+    "Dart": [
+      "dart"
+    ],
+    "Objective-C": [
+      "objective-c",
+      "objective c",
+      "objc"
+    ],
+    "Perl": [
+      "perl"
+    ],
+    "MATLAB": [
+      "matlab"
+    ],
+    "Groovy": [
+      "groovy"
+    ],
+    "Shell": [
+      "shell script",
+      "shell scripting",
+      "bash",
+      "shell"
+    ],
+    "PowerShell": [
+      "powershell"
+    ],
+    "VB.NET": [
+      "vb.net",
+      "visual basic .net",
+      "vbnet"
+    ],
+    "VBA": [
+      "vba",
+      "visual basic for applications"
+    ],
+    "Assembly": [
+      "assembly",
+      "asm"
+    ],
+    "Solidity": [
+      "solidity"
+    ],
+    "Elixir": [
+      "elixir"
+    ],
+    "Haskell": [
+      "haskell"
+    ],
+    "Lua": [
+      "lua"
+    ],
+    "ABAP": [
+      "abap"
+    ],
+    "COBOL": [
+      "cobol"
+    ],
+    "F#": [
+      "f#",
+      "fsharp"
+    ]
+  },
+  "framework_library": {
+    "React": [
+      "react",
+      "reactjs",
+      "react.js",
+      "react js"
+    ],
+    "Angular": [
+      "angular",
+      "angularjs",
+      "angular.js"
+    ],
+    "Vue.js": [
+      "vue",
+      "vuejs",
+      "vue.js"
+    ],
+    "Node.js": [
+      "node.js",
+      "nodejs",
+      "node js"
+    ],
+    "Next.js": [
+      "next.js",
+      "nextjs"
+    ],
+    "Nuxt.js": [
+      "nuxt",
+      "nuxtjs",
+      "nuxt.js"
+    ],
+    "Svelte": [
+      "svelte",
+      "sveltekit"
+    ],
+    "Spring Boot": [
+      "spring boot",
+      "springboot"
+    ],
+    "Spring": [
+      "spring framework",
+      "spring mvc",
+      "spring"
+    ],
+    ".NET": [
+      ".net",
+      "dotnet"
+    ],
+    ".NET Core": [
+      ".net core",
+      "dotnet core",
+      ".net 5",
+      ".net 6",
+      ".net 7",
+      ".net 8"
+    ],
+    "ASP.NET": [
+      "asp.net",
+      "asp .net",
+      "aspnet",
+      "asp.net core",
+      "asp.net mvc"
+    ],
+    "Entity Framework": [
+      "entity framework",
+      "ef core"
+    ],
+    "Django": [
+      "django"
+    ],
+    "Flask": [
+      "flask"
+    ],
+    "FastAPI": [
+      "fastapi"
+    ],
+    "Laravel": [
+      "laravel"
+    ],
+    "Symfony": [
+      "symfony"
+    ],
+    "CodeIgniter": [
+      "codeigniter"
+    ],
+    "Ruby on Rails": [
+      "ruby on rails",
+      "rails",
+      "ror"
+    ],
+    "Express.js": [
+      "express",
+      "expressjs",
+      "express.js"
+    ],
+    "NestJS": [
+      "nestjs",
+      "nest.js"
+    ],
+    "TensorFlow": [
+      "tensorflow",
+      "tf"
+    ],
+    "PyTorch": [
+      "pytorch",
+      "torch"
+    ],
+    "Keras": [
+      "keras"
+    ],
+    "jQuery": [
+      "jquery"
+    ],
+    "Bootstrap": [
+      "bootstrap"
+    ],
+    "Tailwind CSS": [
+      "tailwind",
+      "tailwindcss",
+      "tailwind css"
+    ],
+    "RESTful API": [
+      "restful api",
+      "rest api",
+      "restful",
+      "rest"
+    ],
+    "gRPC": [
+      "grpc"
+    ],
+    "GraphQL": [
+      "graphql"
+    ],
+    "Flutter": [
+      "flutter"
+    ],
+    "React Native": [
+      "react native"
+    ],
+    "Xamarin": [
+      "xamarin"
+    ],
+    "Ionic": [
+      "ionic"
+    ],
+    "Redux": [
+      "redux"
+    ],
+    "RxJS": [
+      "rxjs"
+    ],
+    "Pandas": [
+      "pandas"
+    ],
+    "NumPy": [
+      "numpy"
+    ],
+    "Scikit-learn": [
+      "scikit-learn",
+      "sklearn",
+      "scikit learn"
+    ],
+    "Hibernate": [
+      "hibernate"
+    ],
+    "Kotlin Coroutines": [
+      "coroutines"
+    ],
+    "Vuex": [
+      "vuex"
+    ],
+    "Webpack": [
+      "webpack"
+    ],
+    "Vite": [
+      "vite"
+    ],
+    "jUnit": [
+      "junit"
+    ],
+    "Cypress": [
+      "cypress"
+    ],
+    "Jest": [
+      "jest"
+    ]
+  },
+  "database": {
+    "MySQL": [
+      "mysql"
+    ],
+    "PostgreSQL": [
+      "postgresql",
+      "postgres",
+      "postgre sql"
+    ],
+    "MongoDB": [
+      "mongodb",
+      "mongo"
+    ],
+    "Oracle": [
+      "oracle",
+      "oracle db",
+      "oracle database"
+    ],
+    "SQL Server": [
+      "sql server",
+      "mssql",
+      "microsoft sql server",
+      "ms sql"
+    ],
+    "Redis": [
+      "redis"
+    ],
+    "SQLite": [
+      "sqlite"
+    ],
+    "Elasticsearch": [
+      "elasticsearch",
+      "elastic search",
+      "elk"
+    ],
+    "Cassandra": [
+      "cassandra",
+      "apache cassandra"
+    ],
+    "MariaDB": [
+      "mariadb"
+    ],
+    "Firebase": [
+      "firebase",
+      "firestore"
+    ],
+    "DynamoDB": [
+      "dynamodb",
+      "dynamo db"
+    ],
+    "Neo4j": [
+      "neo4j"
+    ],
+    "CouchDB": [
+      "couchdb"
+    ],
+    "Couchbase": [
+      "couchbase"
+    ],
+    "InfluxDB": [
+      "influxdb"
+    ],
+    "Snowflake": [
+      "snowflake"
+    ],
+    "BigQuery": [
+      "bigquery",
+      "big query"
+    ],
+    "Redshift": [
+      "redshift",
+      "amazon redshift"
+    ],
+    "DB2": [
+      "db2",
+      "ibm db2"
+    ],
+    "Microsoft Access": [
+      "microsoft access",
+      "ms access"
+    ],
+    "MSSQL": [
+      "mssql"
+    ],
+    "NoSQL": [
+      "nosql"
+    ]
+  },
+  "cloud_devops": {
+    "AWS": [
+      "aws",
+      "amazon web services"
+    ],
+    "Azure": [
+      "azure",
+      "microsoft azure"
+    ],
+    "GCP": [
+      "gcp",
+      "google cloud",
+      "google cloud platform"
+    ],
+    "Docker": [
+      "docker"
+    ],
+    "Kubernetes": [
+      "kubernetes",
+      "k8s"
+    ],
+    "CI/CD": [
+      "ci/cd",
+      "cicd",
+      "ci cd"
+    ],
+    "Jenkins": [
+      "jenkins"
+    ],
+    "GitLab CI": [
+      "gitlab ci",
+      "gitlab-ci"
+    ],
+    "GitHub Actions": [
+      "github actions"
+    ],
+    "CircleCI": [
+      "circleci",
+      "circle ci"
+    ],
+    "Linux": [
+      "linux",
+      "ubuntu",
+      "centos",
+      "debian",
+      "redhat",
+      "red hat"
+    ],
+    "Unix": [
+      "unix"
+    ],
+    "Windows Server": [
+      "windows server"
+    ],
+    "Git": [
+      "git"
+    ],
+    "GitLab": [
+      "gitlab"
+    ],
+    "GitHub": [
+      "github"
+    ],
+    "Bitbucket": [
+      "bitbucket"
+    ],
+    "SVN": [
+      "svn",
+      "subversion"
+    ],
+    "Jira": [
+      "jira"
+    ],
+    "Confluence": [
+      "confluence"
+    ],
+    "Kafka": [
+      "kafka",
+      "apache kafka"
+    ],
+    "RabbitMQ": [
+      "rabbitmq"
+    ],
+    "ActiveMQ": [
+      "activemq"
+    ],
+    "Terraform": [
+      "terraform"
+    ],
+    "Ansible": [
+      "ansible"
+    ],
+    "Puppet": [
+      "puppet"
+    ],
+    "Chef": [
+      "chef"
+    ],
+    "Nginx": [
+      "nginx"
+    ],
+    "Apache": [
+      "apache http",
+      "apache httpd",
+      "apache server"
+    ],
+    "Prometheus": [
+      "prometheus"
+    ],
+    "Grafana": [
+      "grafana"
+    ],
+    "Helm": [
+      "helm"
+    ],
+    "OpenShift": [
+      "openshift"
+    ],
+    "Vagrant": [
+      "vagrant"
+    ],
+    "ELK Stack": [
+      "elk stack",
+      "logstash",
+      "kibana"
+    ],
+    "Microservices": [
+      "microservices",
+      "microservice",
+      "vi dịch vụ"
+    ],
+    "Serverless": [
+      "serverless",
+      "lambda",
+      "aws lambda"
+    ],
+    "Load Balancing": [
+      "load balancing",
+      "load balancer"
+    ]
+  },
+  "tool_platform": {
+    "Photoshop": [
+      "photoshop",
+      "adobe photoshop",
+      "pts"
+    ],
+    "Illustrator": [
+      "illustrator",
+      "adobe illustrator"
+    ],
+    "Figma": [
+      "figma"
+    ],
+    "Sketch": [
+      "sketch"
+    ],
+    "Adobe XD": [
+      "adobe xd",
+      "xd"
+    ],
+    "InDesign": [
+      "indesign",
+      "adobe indesign"
+    ],
+    "Premiere": [
+      "premiere",
+      "premiere pro",
+      "adobe premiere"
+    ],
+    "After Effects": [
+      "after effects",
+      "after effect",
+      "ae"
+    ],
+    "CorelDRAW": [
+      "coreldraw",
+      "corel draw",
+      "corel"
+    ],
+    "AutoCAD": [
+      "autocad",
+      "auto cad"
+    ],
+    "3ds Max": [
+      "3ds max",
+      "3dsmax"
+    ],
+    "Blender": [
+      "blender"
+    ],
+    "Power BI": [
+      "power bi",
+      "powerbi"
+    ],
+    "Tableau": [
+      "tableau"
+    ],
+    "Google Analytics": [
+      "google analytics",
+      "ga4"
+    ],
+    "Postman": [
+      "postman"
+    ],
+    "Selenium": [
+      "selenium"
+    ],
+    "SoapUI": [
+      "soapui",
+      "soap ui"
+    ],
+    "JMeter": [
+      "jmeter",
+      "apache jmeter"
+    ],
+    "Visual Studio": [
+      "visual studio",
+      "vs2019",
+      "vs2022"
+    ],
+    "VS Code": [
+      "vscode",
+      "vs code",
+      "visual studio code"
+    ],
+    "IntelliJ IDEA": [
+      "intellij",
+      "intellij idea"
+    ],
+    "Eclipse": [
+      "eclipse"
+    ],
+    "Android Studio": [
+      "android studio"
+    ],
+    "Xcode": [
+      "xcode"
+    ],
+    "SAP": [
+      "sap"
+    ],
+    "Salesforce": [
+      "salesforce"
+    ],
+    "WordPress": [
+      "wordpress"
+    ],
+    "Magento": [
+      "magento"
+    ],
+    "Shopify": [
+      "shopify"
+    ],
+    "Odoo": [
+      "odoo"
+    ],
+    "UML": [
+      "uml",
+      "unified modeling language"
+    ],
+    "BPMN": [
+      "bpmn",
+      "business process model and notation",
+      "business process modeling notation"
+    ]
+  },
+  "ai_data_technology": {
+    "Machine Learning": [
+      "machine learning",
+      "học máy",
+      "ml"
+    ],
+    "Deep Learning": [
+      "deep learning",
+      "học sâu",
+      "mạng nơ-ron",
+      "neural network",
+      "neural networks"
+    ],
+    "NLP": [
+      "nlp",
+      "natural language processing",
+      "xử lý ngôn ngữ tự nhiên"
+    ],
+    "Computer Vision": [
+      "computer vision",
+      "thị giác máy tính",
+      "cv"
+    ],
+    "Generative AI": [
+      "generative ai",
+      "gen ai",
+      "genai"
+    ],
+    "LLM": [
+      "llm",
+      "large language model",
+      "large language models"
+    ],
+    "Data Engineering": [
+      "data engineering",
+      "kỹ thuật dữ liệu"
+    ],
+    "Data Analysis": [
+      "data analysis",
+      "phân tích dữ liệu",
+      "data analytics"
+    ],
+    "Data Science": [
+      "data science",
+      "khoa học dữ liệu"
+    ],
+    "Data Pipeline": [
+      "data pipeline"
+    ],
+    "Data Warehouse": [
+      "data warehouse",
+      "dwh"
+    ],
+    "Data Mining": [
+      "data mining",
+      "khai phá dữ liệu"
+    ],
+    "Big Data": [
+      "big data",
+      "dữ liệu lớn"
+    ],
+    "Hadoop": [
+      "hadoop"
+    ],
+    "Spark": [
+      "spark",
+      "apache spark",
+      "pyspark"
+    ],
+    "Airflow": [
+      "airflow",
+      "apache airflow"
+    ],
+    "Kafka Streams": [
+      "kafka streams"
+    ],
+    "ETL": [
+      "etl"
+    ],
+    "OpenCV": [
+      "opencv"
+    ],
+    "Reinforcement Learning": [
+      "reinforcement learning",
+      "học tăng cường"
+    ],
+    "Recommendation System": [
+      "recommendation system",
+      "recommender system",
+      "hệ gợi ý"
+    ],
+    "Statistics": [
+      "statistics",
+      "thống kê"
+    ],
+    "MLOps": [
+      "mlops"
+    ],
+    "Hugging Face": [
+      "hugging face",
+      "huggingface",
+      "transformers"
+    ],
+    "LangChain": [
+      "langchain"
+    ]
+  }
+}
