@@ -1,0 +1,141 @@
+# Chấm điểm, khoảng cách kỹ năng và khuyến nghị (bước 6 đến 12)
+
+[English](analysis.md) | **Tiếng Việt**
+
+Tài liệu này mô tả các bước sau khi đã chạy mô hình ở bước 5: lập đáp án, duyệt tên kỹ năng mới, chấm điểm, trích xuất kỹ năng cho mọi tin, phân tích khoảng cách kỹ năng, khuyến nghị và bảng Power BI. Bước 1 đến 4 nằm trong [`data_collection.vi.md`](data_collection.vi.md), bước 5a và 5b nằm trong [`models.vi.md`](models.vi.md). Mọi lệnh chạy từ thư mục gốc của kho.
+
+Đầu ra được ghi vào thư mục dữ liệu `KLTN_DATA` (mặc định `data/job_postings_2026/`). `skills/` chứa dự đoán, đáp án, danh sách duyệt và kỹ năng của từng tin. `results/` chứa điểm, các bảng phân tích và bản tóm tắt dạng Markdown.
+
+## Thành phần
+
+| Tệp | Chức năng |
+|---|---|
+| `src/analysis/extract_skills.py` | Tạo các cấu hình EXP01 đến EXP07, lập danh sách tên kỹ năng mới cần duyệt, áp một cấu hình cho mọi tin |
+| `src/analysis/evaluate.py` | Lập đáp án từ Label Studio, đo độ đồng thuận giữa hai người gán nhãn, chấm điểm các cấu hình kèm khoảng tin cậy bootstrap |
+| `src/analysis/skill_gap.py` | Cầu, cung từ GitHub, chỉ số khoảng cách, xu hướng, so sánh cùng kỳ, phân tích độ nhạy |
+| `src/analysis/recommend.py` | Khuyến nghị tuyển hay đào tạo cho công ty giả lập theo ba kịch bản |
+| `src/pipeline.py` | Trạng thái từng bước, chạy bước và xuất bảng Power BI |
+
+## Các cấu hình trích xuất
+
+| Cấu hình | Mô tả |
+|---|---|
+| EXP01 | Chỉ dùng từ điển gốc (202 kỹ năng của bộ đánh giá ICAIN) |
+| EXP02 | Chỉ dùng Qwen3-8B |
+| EXP03 | Chỉ dùng PhoBERT |
+| EXP04 | Từ điển cộng mọi kỹ năng ngoài từ điển do Qwen3-8B trả về |
+| EXP05 | EXP04, bỏ các kỹ năng không xuất hiện nguyên văn trong tin |
+| EXP06 | EXP05 cộng kết quả duyệt (từ điển cập nhật và danh sách chặn). Tên chưa duyệt được giữ lại và đánh dấu |
+| EXP06b | EXP06, bỏ các tên chưa duyệt |
+| EXP07 | EXP06 cộng bốn quy tắc bổ sung cho nhóm AI và dữ liệu |
+
+## Các bước
+
+| Bước | Mã bước | Lệnh | Cách chạy | Đầu ra chính |
+|---|---|---|---|---|
+| 6 | `annotate` | Gán nhãn bộ kiểm thử trên Label Studio, sau đó `evaluate.py gold` | Thủ công | `skills/gold/gold_2026.jsonl` |
+| 7a | `review_list` | `extract_skills.py review-list` | Tự động | `skills/review/review_list.csv` |
+| 7b | `review` | Điền cột `decision` trong danh sách duyệt | Thủ công | Danh sách đã duyệt |
+| 8 | `evaluate` | `extract_skills.py build --split test`, sau đó `evaluate.py score --split test` | Tự động | `results/scores_test.md`, `results/config_comparison_test.csv` |
+| 9 | `extract_all` | `extract_skills.py apply --config EXP07` và `--config EXP01` | Tự động | `skills/posting_skills_<config>.csv` |
+| 10 | `skill_gap` | `skill_gap.py` | Tự động | `results/skill_gap.csv`, `trends.csv`, `monthly_trends.csv`, `same_period_comparison.csv`, `gap_sensitivity.csv` |
+| 11 | `recommend` | `recommend.py` | Tự động | `results/pbi_recommendations.csv` và các bảng `pbi_*.csv` khác |
+| 12 | `power_bi` | `pipeline.py run power_bi` | Tự động | `results/power_bi/` kèm `data_dictionary.md` |
+
+Đường dẫn mã nguồn tính từ thư mục `src/`. Các bước tự động cũng chạy được bằng `python src/pipeline.py run <mã bước>`, hoặc chạy hết một lượt bằng `python src/pipeline.py run auto`.
+
+## Bước 6: lập đáp án
+
+1. Tạo tệp Label Studio có nhãn gợi ý: `python src/processing/suggested_labels.py`. Lệnh này đọc nhãn gợi ý trong `evaluation/suggestions/` và ghi ra `evaluation/label_studio_tasks_with_suggestions.json`.
+2. Người gán nhãn thứ nhất nạp tệp đó vào Label Studio (giao diện trong `configs/labelstudio_config.xml`), rà soát và sửa từng nhãn gợi ý. Người thứ hai gán nhãn trên văn bản gốc, không có gợi ý. Đo độ đồng thuận:
+
+   ```bash
+   python src/analysis/evaluate.py gold --annotator1 a.json --annotator2 b.json
+   ```
+
+   Lệnh này ghi `skills/gold/agreement.json` và liệt kê mọi chỗ khác nhau trong `skills/gold/disagreements.csv`.
+3. Sau khi thống nhất các chỗ khác nhau, xuất nhãn cuối cùng và lập tệp đáp án:
+
+   ```bash
+   python src/analysis/evaluate.py gold --final final.json
+   ```
+
+## Bước 7: duyệt tên kỹ năng mới
+
+```bash
+python src/analysis/extract_skills.py review-list
+```
+
+Danh sách gồm các tên kỹ năng Qwen3-8B tìm được ngoài từ điển, **chỉ lấy từ tập phát triển**. Với mỗi tên, điền cột `decision` là `correct` (thêm vào từ điển) hoặc `wrong` (chặn). Có thể sửa tên chuẩn và nhóm ở cột `corrected_canonical` và `corrected_category`. Bộ kiểm thử không bao giờ được dùng để duyệt tên, viết quy tắc hay chỉnh từ điển.
+
+## Bước 8: chấm điểm
+
+```bash
+python src/analysis/extract_skills.py build --split test
+python src/analysis/evaluate.py score --split test --bootstrap 1000
+```
+
+Mỗi cấu hình có precision, recall, micro-F1 và macro-F1, kèm khoảng tin cậy 95% từ 1.000 mẫu bootstrap. Các cặp cấu hình được so sánh trên cùng các mẫu bootstrap. Tùy chọn `--provisional` chấm theo nhãn gợi ý chưa rà soát. Tệp kết quả của tùy chọn này có hậu tố `_provisional` và không dùng để báo cáo.
+
+**Đối chiếu với bài báo ICAIN:**
+
+```bash
+python src/analysis/extract_skills.py build --split icain
+python src/analysis/evaluate.py score --split icain
+```
+
+EXP01 cho đúng micro-F1 của bài báo (0,818). Phần đối chiếu này cần `data/icain/gold/` và `data/icain/predictions/`, hai thư mục không có trong kho mã.
+
+## Bước 10: khoảng cách kỹ năng
+
+- **Cầu:** tỷ lệ tin IT năm 2026 có nhắc tới từng kỹ năng, trích xuất bằng EXP07.
+- **Cung:** tỷ lệ lập trình viên GitHub tại Việt Nam dùng từng ngôn ngữ hoặc chủ đề, theo GitHub Innovation Graph (quý 1 và quý 2/2026). 50 trong 202 kỹ năng của từ điển ghép được với GitHub (29 ngôn ngữ và 21 chủ đề, xem `configs/github_skill_mapping.csv`).
+- **Chỉ số khoảng cách:** tỷ lệ cầu trừ tỷ lệ cung, tính riêng cho ngôn ngữ và chủ đề. Kỹ năng được xem là **căng** khi thuộc nhóm 25% chỉ số cao nhất và chỉ số dương.
+- **Xu hướng:** so nửa sau với nửa đầu năm 2026, kèm khoảng tin cậy 95% bằng bootstrap.
+- **So sánh cùng kỳ:** so năm 2026 với tin IT năm 2025 của VietJobs (`data/icain/it_subset.jsonl`).
+- **Độ nhạy:** tính lại nhãn căng với công thức chỉ số, ngưỡng, nguồn và cấu hình khác.
+
+## Bước 11: khuyến nghị
+
+Với mỗi kỹ năng mà một kịch bản cần, công ty giả lập so số nhân viên đạt mức yêu cầu với số người cần, rồi áp quy tắc đầu tiên phù hợp:
+
+| Quy tắc | Tình huống | Khuyến nghị (giá trị trong bảng) |
+|---|---|---|
+| R1 | Đủ nhân viên đạt mức yêu cầu | Sufficient staff (đủ người) |
+| R2 | Đào tạo kịp và rẻ hơn tuyển | Train (đào tạo), cộng tuyển nếu không đủ người để đào tạo |
+| R3 | Đào tạo kịp nhưng không rẻ hơn | Hire (tuyển) |
+| R4 | Đào tạo không kịp | Hire + long-term training (tuyển kèm đào tạo dài hạn) |
+| R5 | Không ai đào tạo lên được, thị trường không căng | Hire (tuyển) |
+| R6 | Không ai đào tạo lên được, thị trường căng | Hire early (tuyển sớm) |
+| R7 | Chưa có dự án cần, nhu cầu đang tăng | Monitor (theo dõi) |
+| R8 | Chưa có dự án cần, nhu cầu đi ngang hoặc giảm | Not a priority (chưa ưu tiên) |
+
+Điểm ưu tiên chia đều trọng số (mỗi phần một phần ba) cho khoảng thiếu nội bộ, mức căng của thị trường và xu hướng. Kỹ năng không có số liệu cung được tính theo cả hai giả định căng và không căng. Nếu hai kết quả khác nhau, dòng đó được đánh dấu ở cột `caution`.
+
+Ba kịch bản:
+
+| Mã | Kịch bản |
+|---|---|
+| S1 | Mở mảng AI và dữ liệu: khách hàng mới cần đội AI và dữ liệu sau 6 tháng |
+| S2 | Chuyển lên cloud gấp: cần kỹ năng cloud và DevOps trong 2 đến 3 tháng |
+| S3 | Công nghệ cũ giảm nhu cầu: dư người .NET và PHP, trong khi dự án web mới vượt khả năng của nhóm Java và Frontend |
+
+## Bước 12: bảng Power BI
+
+```bash
+python src/pipeline.py run power_bi
+```
+
+Các bảng trong `results/power_bi/` nạp thẳng được vào Power BI. Tệp `data_dictionary.md` trong cùng thư mục liệt kê mọi bảng và cột.
+
+## Tệp cấu hình
+
+| Tệp | Nội dung |
+|---|---|
+| `configs/skills_taxonomy.json` | Từ điển 202 kỹ năng, 6 nhóm, của bộ đánh giá ICAIN |
+| `configs/normalization_map.json` | Bảng quy các cách viết khác về tên kỹ năng chuẩn |
+| `configs/labelstudio_config.xml` | Giao diện gán nhãn Label Studio |
+| `configs/github_skill_mapping.csv` | Bảng ghép kỹ năng trong từ điển với ngôn ngữ hoặc chủ đề GitHub |
+| `configs/related_skills.csv` | 67 cặp kỹ năng gần giống, dùng khi xét đào tạo chuyển đổi |
+| `configs/simulated_company.json` | Công ty giả lập 78 nhân viên: các nhóm, chi phí, thời gian, ba kịch bản. **Mọi số liệu là giả định** |
+| `configs/simulated_employees.csv` | Kỹ năng và mức thành thạo của từng nhân viên, tạo một lần với seed 2026. Xóa tệp để tạo lại sau khi sửa `simulated_company.json` |
