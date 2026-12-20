@@ -29,3 +29,21 @@ preferred-citation:
     name: "University of Economics Ho Chi Minh City (UEH)"
   thesis-type: "Master's thesis"
   year: 2027
+references:
+  - type: conference-paper
+    title: "Benchmarking IT Skill Extraction from Vietnamese Job Postings: A Comparative Study of Rule-Based, Large Language Models, and PhoBERT"
+    authors:
+      - family-names: "Nguyen"
+        given-names: "Q. H."
+      - family-names: "Phung"
+        given-names: "Thi Thanh Hien"
+    publisher:
+      name: "Springer"
+    collection-title: "Lecture Notes in Networks and Systems"
+    conference:
+      name: "International Conference on Artificial Intelligence and Networking (ICAIN-2026)"
+      city: "Dubai"
+      country: "AE"
+      date-start: "2026-11-26"
+      date-end: "2026-11-28"
+    year: 2026

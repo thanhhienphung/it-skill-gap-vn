@@ -15,6 +15,7 @@ Kho mã của đề án tốt nghiệp thạc sĩ *"Ứng dụng xử lý ngôn 
 ## Mục lục
 
 - [Tổng quan](#tổng-quan)
+- [Bài báo liên quan](#bài-báo-liên-quan)
 - [Thuật ngữ chính](#thuật-ngữ-chính)
 - [Nguồn dữ liệu](#nguồn-dữ-liệu)
 - [Quy trình](#quy-trình)
@@ -49,7 +50,18 @@ Doanh nghiệp phần mềm thường phải chọn giữa tuyển và đào t�
 | Cấu hình trích xuất được so sánh | EXP01 đến EXP07 |
 | Kịch bản khuyến nghị | 3 |
 
-Dự án kế thừa bộ đánh giá trích xuất kỹ năng IT của bài báo *Benchmarking IT Skill Extraction from Vietnamese Job Postings* (ICAIN 2026).
+Phần trích xuất kỹ năng kế thừa bài báo khoa học đã qua phản biện mà tác giả đề án là đồng tác giả (xem [Bài báo liên quan](#bài-báo-liên-quan)).
+
+## Bài báo liên quan
+
+> **Benchmarking IT Skill Extraction from Vietnamese Job Postings: A Comparative Study of Rule-Based, Large Language Models, and PhoBERT**  
+> Q. H. Nguyen và Thi Thanh Hien Phung  
+> Hội nghị quốc tế về Trí tuệ nhân tạo và Mạng (**ICAIN-2026**), ngày 26 đến 28/11/2026.  
+> Đơn vị tổ chức: BITS Pilani, Dubai Campus (UAE), phối hợp với Indian Institute of Information Technology, Allahabad (Ấn Độ) và Universal Inovators (Ấn Độ).  
+> Kỷ yếu: Springer, Lecture Notes in Networks and Systems (sắp xuất bản).  
+> [Chứng nhận báo cáo (PDF)](https://thanhhienphung.github.io/cv/assets/docs/ICAIN-2026-Certificate.pdf)
+
+Bài báo xây dựng bộ kiểm thử gồm 286 tin tuyển dụng IT tiếng Việt đã gán nhãn và từ điển 202 kỹ năng, rồi so sánh ba cách tìm kỹ năng trong tin: quy tắc kết hợp từ điển, mô hình ngôn ngữ lớn (Qwen3-8B) và mô hình tiếng Việt được huấn luyện thêm (PhoBERT). Kho mã này dùng lại bộ đánh giá đó với cùng cấu hình mô hình, rồi đi tiếp: áp dụng phương pháp tốt nhất cho 4.907 tin tuyển dụng năm 2026 và chuyển kết quả thành quyết định tuyển dụng hay đào tạo.
 
 ## Thuật ngữ chính
 
@@ -63,6 +75,13 @@ Dự án kế thừa bộ đánh giá trích xuất kỹ năng IT của bài bá
 | Cấu hình (EXP01 đến EXP07) | Một cách trích xuất kỹ năng, từ chỉ dùng từ điển (EXP01) đến phương pháp lai đầy đủ (EXP07) |
 | Bộ đánh giá ICAIN | 286 tin tiếng Việt đã gán nhãn và từ điển 202 kỹ năng của bài báo ICAIN 2026 |
 | Công ty giả lập | Công ty gia công giả định có 78 nhân viên. Mọi chi phí và thời gian là giả định |
+| Đáp án (gold labels) | Các kỹ năng đúng trong mỗi tin của bộ kiểm thử, do người gán. Kết quả của mô hình được so với đáp án này |
+| Zero-shot | Mô hình chỉ nhận hướng dẫn, không có ví dụ huấn luyện |
+| Huấn luyện thêm (fine-tuning) | Huấn luyện tiếp một mô hình có sẵn trên dữ liệu đã gán nhãn cho một việc cụ thể |
+| Điểm F1 | Một con số từ 0 đến 1, kết hợp tỷ lệ kỹ năng tìm ra là đúng (precision) và tỷ lệ kỹ năng đúng được tìm ra (recall). Càng cao càng tốt |
+| Khoảng tin cậy bootstrap | Khoảng giá trị của một điểm số, tính bằng cách chấm lại trên nhiều mẫu lấy ngẫu nhiên từ bộ kiểm thử. Cho biết điểm có thể dao động bao nhiêu do ngẫu nhiên |
+| Phân tích độ nhạy | Chạy lại phân tích khoảng cách với cách đặt khác để kiểm tra kết quả chính không đổi |
+| Seed | Số cố định cho các bước ngẫu nhiên, để mỗi lần chạy cho cùng kết quả |
 
 ## Nguồn dữ liệu
 
@@ -189,7 +208,7 @@ Máy cục bộ và Google Drive giữ **cùng một cấu trúc thư mục** v�
 **Yêu cầu:** Python 3.12 trở lên. Bước 1 đến 4 và bước 6 đến 12 chạy được trên mọi máy. Bước 5a cần GPU NVIDIA có khoảng 8 GB bộ nhớ trở lên, ví dụ GPU T4 miễn phí trên Google Colab.
 
 ```bash
-git clone <repository-url> it-skill-gap-vn
+git clone https://github.com/thanhhienphung/it-skill-gap-vn.git
 cd it-skill-gap-vn
 python -m venv .venv
 # Windows: .venv\Scripts\activate    Linux hoặc macOS: source .venv/bin/activate
@@ -297,7 +316,7 @@ Giấy phép MIT chỉ áp dụng cho mã nguồn, cấu hình và tài liệu t
 
 ## Trích dẫn
 
-Nếu sử dụng mã nguồn này trong nghiên cứu, vui lòng trích dẫn:
+Nếu sử dụng mã nguồn này trong nghiên cứu, vui lòng trích dẫn đề án:
 
 ```bibtex
 @mastersthesis{phung2027skillgap,
@@ -307,6 +326,22 @@ Nếu sử dụng mã nguồn này trong nghiên cứu, vui lòng trích dẫn:
   school = {Trường Đại học Kinh tế TP. Hồ Chí Minh (UEH)},
   type   = {Đề án tốt nghiệp thạc sĩ},
   year   = {2027}
+}
+```
+
+Với bộ đánh giá trích xuất kỹ năng, vui lòng trích dẫn thêm bài báo:
+
+```bibtex
+@inproceedings{phung2026benchmarking,
+  author    = {Nguyen, Q. H. and Phung, Thi Thanh Hien},
+  title     = {Benchmarking IT Skill Extraction from Vietnamese Job Postings: A Comparative Study of Rule-Based, Large Language Models, and PhoBERT},
+  booktitle = {International Conference on Artificial Intelligence and Networking (ICAIN-2026)},
+  series    = {Lecture Notes in Networks and Systems},
+  publisher = {Springer},
+  note      = {To appear},
+  address   = {BITS Pilani, Dubai Campus, UAE},
+  month     = nov,
+  year      = {2026}
 }
 ```
 
