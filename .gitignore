@@ -1,0 +1,32 @@
+# The repository holds code, configuration, documentation and the raw data index only.
+# Job posting text and model weights stay on the local computer or Google Drive (see data/README.md).
+
+# Data: publish only the data guide and the raw record index
+/data/*
+!/data/README.md
+!/data/README.vi.md
+!/data/raw_index.csv
+
+# Model weights
+/models/
+
+# Environments and generated files
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+*.log
+
+# Secrets and local configuration
+.env
+.env.*
+*.pem
+*.key
+
+# Operating system and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

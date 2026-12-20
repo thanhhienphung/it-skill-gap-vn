@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata below."
+type: software
+title: "IT Skill Gap Analysis from Vietnamese Job Postings"
+abstract: >-
+  Code of a master's thesis on extracting IT skills from Vietnamese job postings,
+  measuring the gap between skill demand and supply, and recommending whether a
+  software company should hire or train for each skill.
+authors:
+  - family-names: "Phùng"
+    given-names: "Thị Thanh Hiền"
+    affiliation: "University of Economics Ho Chi Minh City (UEH)"
+license: MIT
+keywords:
+  - skill extraction
+  - skill gap analysis
+  - job postings
+  - Vietnamese NLP
+  - Qwen3
+  - PhoBERT
+  - Power BI
+preferred-citation:
+  type: thesis
+  title: "Ứng dụng xử lý ngôn ngữ tự nhiên và phân tích khoảng cách kỹ năng công nghệ thông tin nhằm hỗ trợ ra quyết định tuyển dụng và đào tạo tại doanh nghiệp phần mềm"
+  authors:
+    - family-names: "Phùng"
+      given-names: "Thị Thanh Hiền"
+  institution:
+    name: "University of Economics Ho Chi Minh City (UEH)"
+  thesis-type: "Master's thesis"
+  year: 2027
