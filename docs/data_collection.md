@@ -134,6 +134,6 @@ The test set can be locked only when all of its conditions pass.
 python src/pipeline.py run lock_test_set --confirm
 ```
 
-- **Development set:** every IT posting from January to August 2026, except test set postings. The dictionary and rules are tuned only on this set.
+- **Development set:** every IT posting from January to August 2026, except test set postings. The dictionary and rules are changed only based on this set.
 - **Test set:** 100 postings from September to December 2026, sampled at random (seed 2026) and spread evenly across sources and months.
 - After selection, the list of posting IDs is locked with a SHA-256 hash in `evaluation/test_set_lock.txt`, and the script refuses to select again.

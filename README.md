@@ -8,13 +8,14 @@
 
 **English** | [Tiếng Việt](README.vi.md)
 
-This repository contains the code of a master's thesis at the University of Economics Ho Chi Minh City (UEH), program in Information and Communication Design Technology (applied track, code 8340405). It turns Vietnamese IT job postings into evidence for one business decision: for each skill a software company needs, should it **hire** new people or **train** its current staff?
+This repository contains the code of a master's thesis at the University of Economics Ho Chi Minh City (UEH), program in Information and Communication Design Technology (applied track, code 8340405). It uses Vietnamese IT job postings to answer one business question: for each skill a software company needs, should it **hire** new people or **train** its current staff?
 
 ---
 
 ## Contents
 
 - [Overview](#overview)
+- [Related publication](#related-publication)
 - [Key terms](#key-terms)
 - [Data sources](#data-sources)
 - [Pipeline](#pipeline)
@@ -32,10 +33,10 @@ This repository contains the code of a master's thesis at the University of Econ
 
 ## Overview
 
-Software companies often choose between hiring and training without market data. This project builds that data from job postings, in five stages:
+Software companies often choose between hiring and training without data about the job market. This project builds that data from job postings, in five stages:
 
-1. **Collect** IT job postings published in Vietnam in 2026 from ten job sites, following `robots.txt` and polite request rates.
-2. **Clean** the postings: keep IT jobs, merge duplicates across sites, remove contact details, and standardise seniority and location.
+1. **Collect** IT job postings published in Vietnam in 2026 from ten job sites, following the rules in `robots.txt` and sending requests slowly.
+2. **Clean** the postings: keep IT jobs, merge duplicates across sites, remove contact details, and use one name for each job level and each location.
 3. **Extract skills** from each posting. The main method combines a skill dictionary, the large language model Qwen3-8B and filtering rules. It is compared with the PhoBERT model on a locked test set.
 4. **Measure the skill gap**: demand comes from job postings, supply comes from the GitHub Innovation Graph. The analysis adds monthly trends, a same-period comparison with 2025 and a sensitivity analysis.
 5. **Recommend** hiring or training for a simulated software outsourcing company in three scenarios, and export tables for a Power BI dashboard.
@@ -49,7 +50,18 @@ Software companies often choose between hiring and training without market data.
 | Extraction configurations compared | EXP01 to EXP07 |
 | Business scenarios for recommendations | 3 |
 
-The project extends the IT skill extraction benchmark of the paper *Benchmarking IT Skill Extraction from Vietnamese Job Postings* (ICAIN 2026).
+The skill extraction part builds on an earlier peer-reviewed paper co-authored by the thesis author (see [Related publication](#related-publication)).
+
+## Related publication
+
+> **Benchmarking IT Skill Extraction from Vietnamese Job Postings: A Comparative Study of Rule-Based, Large Language Models, and PhoBERT**  
+> Q. H. Nguyen and Thi Thanh Hien Phung  
+> International Conference on Artificial Intelligence and Networking (**ICAIN-2026**), 26 to 28 November 2026.  
+> Organized by BITS Pilani, Dubai Campus (UAE), with the Indian Institute of Information Technology, Allahabad (India) and Universal Inovators (India).  
+> Proceedings: Springer, Lecture Notes in Networks and Systems (to appear).  
+> [Presentation certificate (PDF)](https://thanhhienphung.github.io/cv/assets/docs/ICAIN-2026-Certificate.pdf)
+
+The paper built a test set of 286 labelled Vietnamese IT job postings and a dictionary of 202 skills, and compared three ways to find skills in a posting: rules with a dictionary, a large language model (Qwen3-8B) and a fine-tuned Vietnamese model (PhoBERT). This repository reuses that benchmark with the same model settings, then goes further: it applies the best method to 4,907 job postings from 2026 and turns the results into hiring and training decisions.
 
 ## Key terms
 
@@ -58,11 +70,18 @@ The project extends the IT skill extraction benchmark of the paper *Benchmarking
 | Demand | Share of 2026 IT job postings that mention a skill |
 | Supply | Share of GitHub developers in Vietnam who use a language or topic (GitHub Innovation Graph) |
 | Skill gap index | Demand share minus supply share. A skill is **tight** when it is in the top 25% of the index and the index is positive |
-| Development set | IT postings from January to August 2026. The skill dictionary and rules are tuned only on this set |
+| Development set | IT postings from January to August 2026. The skill dictionary and rules are changed only based on this set |
 | Test set | 100 postings from September to December 2026, locked with a SHA-256 hash and used once for the final scores |
 | Configuration (EXP01 to EXP07) | One way to extract skills, from dictionary only (EXP01) to the full hybrid method (EXP07) |
 | ICAIN benchmark | 286 labelled Vietnamese postings and the 202 skill dictionary from the ICAIN 2026 paper |
 | Simulated company | A fictional outsourcing company with 78 employees. All costs and times are assumptions |
+| Gold labels | The correct skills in each test posting, marked by people. Model output is compared with them |
+| Zero-shot | The model gets only instructions and no training examples |
+| Fine-tuning | Extra training of a ready-made model on labelled examples for one task |
+| F1 score | One number from 0 to 1 that combines how many found skills are correct (precision) and how many correct skills are found (recall). Higher is better |
+| Bootstrap confidence interval | A range for a score, made by scoring many random resamples of the test set. It shows how much the score could change by chance |
+| Sensitivity analysis | Running the gap analysis again with other settings to check that the main result does not change |
+| Seed | A fixed number for random steps, so every run gives the same result |
 
 ## Data sources
 
@@ -189,7 +208,7 @@ The local computer and Google Drive keep **the same folder structure** as this r
 **Requirements:** Python 3.12 or later. Steps 1 to 4 and 6 to 12 run on any computer. Step 5a needs an NVIDIA GPU with about 8 GB of memory or more, for example the free T4 GPU on Google Colab.
 
 ```bash
-git clone <repository-url> it-skill-gap-vn
+git clone https://github.com/thanhhienphung/it-skill-gap-vn.git
 cd it-skill-gap-vn
 python -m venv .venv
 # Windows: .venv\Scripts\activate    Linux or macOS: source .venv/bin/activate
@@ -269,7 +288,7 @@ Every command can be resumed after an interruption. Postings with a prediction a
 
 - **Fixed models:** Qwen3-8B at revision `b968826d9c46dd6066d109eabc6255188de91218`, 4-bit NF4, `temperature = 0`, thinking mode off, at most 1,024 output tokens. This matches the ICAIN paper so that results are comparable.
 - **PhoBERT:** 8 epochs, learning rate 3e-5, batch size 16, maximum length 256 tokens, 5 seeds `[42, 13, 123, 7, 2024]`, plus a sliding window mode for long postings.
-- **Time-based split:** the development set has postings from January to August 2026. The test set has 100 postings from September to December 2026. The test set is locked with a SHA-256 hash and used only for the final scores. The dictionary and rules are tuned only on the development set.
+- **Time-based split:** the development set has postings from January to August 2026. The test set has 100 postings from September to December 2026. The test set is locked with a SHA-256 hash and used only for the final scores. The dictionary and rules are changed only based on the development set.
 - **Fixed random seeds:** every sampling step uses a seed set in the code (seed 2026 for the test set, the development sample, the bootstrap and the simulated company).
 - **Statistics:** 95% confidence intervals from 1,000 bootstrap samples. Pairs of configurations are compared on the same bootstrap samples.
 
@@ -297,7 +316,7 @@ The MIT License covers only the code, configuration and documentation in this re
 
 ## Citation
 
-If you use this code in your research, please cite:
+If you use this code in your research, please cite the thesis:
 
 ```bibtex
 @mastersthesis{phung2027skillgap,
@@ -307,6 +326,22 @@ If you use this code in your research, please cite:
   school = {University of Economics Ho Chi Minh City (UEH)},
   type   = {Master's thesis},
   year   = {2027}
+}
+```
+
+For the skill extraction benchmark, please also cite the paper:
+
+```bibtex
+@inproceedings{phung2026benchmarking,
+  author    = {Nguyen, Q. H. and Phung, Thi Thanh Hien},
+  title     = {Benchmarking IT Skill Extraction from Vietnamese Job Postings: A Comparative Study of Rule-Based, Large Language Models, and PhoBERT},
+  booktitle = {International Conference on Artificial Intelligence and Networking (ICAIN-2026)},
+  series    = {Lecture Notes in Networks and Systems},
+  publisher = {Springer},
+  note      = {To appear},
+  address   = {BITS Pilani, Dubai Campus, UAE},
+  month     = nov,
+  year      = {2026}
 }
 ```
 
