@@ -1,0 +1,8 @@
+# Model runs (step 5a Qwen3-8B, step 5b PhoBERT).
+# Install PyTorch first: a CUDA build for an NVIDIA GPU (https://pytorch.org/get-started/locally/), or the default
+# CPU build to run PhoBERT without a GPU. Google Colab already includes PyTorch with CUDA.
+transformers>=4.51
+accelerate>=1.0
+bitsandbytes>=0.45
+datasets>=2.20
+huggingface_hub>=0.25
