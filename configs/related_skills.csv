@@ -1,0 +1,68 @@
+﻿skill_a,skill_b,reason
+Java,Kotlin,Same JVM platform
+Java,Spring Boot,Main Java framework
+Java,Scala,Same JVM platform
+Java,C#,Similar syntax and object-oriented programming
+C#,.NET,Main .NET language
+C#,ASP.NET,C# web framework
+.NET,ASP.NET,Same ecosystem
+.NET,.NET Core,Newer version of .NET
+JavaScript,TypeScript,TypeScript extends JavaScript
+JavaScript,React,JavaScript library
+JavaScript,Node.js,Server-side JavaScript
+JavaScript,Vue.js,JavaScript library
+TypeScript,Angular,Angular is written in TypeScript
+TypeScript,NestJS,NestJS is written in TypeScript
+React,React Native,Same way of building user interfaces
+React,Next.js,Framework based on React
+Vue.js,React,Both are web UI libraries
+Angular,React,Both are web UI libraries
+Node.js,NestJS,Node.js framework
+Node.js,Express.js,Node.js framework
+PHP,Laravel,Main PHP framework
+Laravel,Symfony,Both are PHP frameworks
+PHP,Node.js,Both build server-side web applications
+Python,Django,Python web framework
+Python,Flask,Python web framework
+Python,FastAPI,Python web framework
+Python,Pandas,Python data library
+Python,NumPy,Python data library
+Python,Scikit-learn,Python machine learning library
+Python,Machine Learning,Machine learning is mostly done in Python
+Python,Data Engineering,Data processing is mostly done in Python
+Pandas,Data Analysis,Data analysis tool
+SQL,Data Analysis,Data querying
+SQL,Data Engineering,Data querying and processing
+Machine Learning,Deep Learning,Deep learning is a branch of machine learning
+Machine Learning,Scikit-learn,Machine learning library
+Machine Learning,LLM,Same machine learning foundation
+Deep Learning,PyTorch,Deep learning library
+Deep Learning,TensorFlow,Deep learning library
+Deep Learning,LLM,LLMs are deep learning models
+PyTorch,TensorFlow,Both are deep learning libraries
+Spark,Data Engineering,Big data processing tool
+Airflow,Data Engineering,Data workflow orchestration tool
+Docker,Kubernetes,Kubernetes orchestrates Docker containers
+Linux,Docker,Docker runs on Linux
+Linux,Shell,Shell commands on Linux
+Jenkins,CI/CD,CI/CD tool
+GitLab CI,CI/CD,CI/CD tool
+GitHub Actions,CI/CD,CI/CD tool
+AWS,Azure,Both are cloud platforms
+AWS,GCP,Both are cloud platforms
+Azure,GCP,Both are cloud platforms
+AWS,Terraform,Infrastructure as code on the cloud
+Kubernetes,Helm,Deployment tool for Kubernetes
+Prometheus,Grafana,Often used together for monitoring
+Linux,Prometheus,Monitoring of Linux systems
+MySQL,PostgreSQL,Both are relational databases
+MySQL,SQL Server,Both are relational databases
+SQL Server,PostgreSQL,Both are relational databases
+Oracle,PostgreSQL,Both are relational databases
+Selenium,Cypress,Both are test automation tools
+Flutter,React Native,Both build cross-platform mobile apps
+Dart,Flutter,Language of Flutter
+Kotlin,Swift,Both are mobile app languages
+Swift,Objective-C,Both build iOS apps
+Power BI,Tableau,Both are data visualisation tools
+SQL,Power BI,Data querying for reports

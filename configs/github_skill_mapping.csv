@@ -1,0 +1,203 @@
+﻿skill,category,github_table,github_name,note
+Python,programming_language,languages,Python,
+Java,programming_language,languages,Java,
+JavaScript,programming_language,languages,JavaScript,
+TypeScript,programming_language,languages,TypeScript,
+C#,programming_language,languages,C#,
+C++,programming_language,languages,C++,
+C,programming_language,languages,C,
+PHP,programming_language,languages,PHP,
+Go,programming_language,languages,Go,
+Ruby,programming_language,languages,Ruby,
+Kotlin,programming_language,languages,Kotlin,
+Swift,programming_language,languages,Swift,
+SQL,programming_language,,,"No supply data: GitHub counts SQL files in repositories, not people who know SQL"
+PL/SQL,programming_language,,,"No supply data: GitHub counts SQL files in repositories, not people who know SQL"
+T-SQL,programming_language,,,"No supply data: GitHub counts SQL files in repositories, not people who know SQL"
+R,programming_language,languages,R,
+Scala,programming_language,languages,Scala,
+Rust,programming_language,languages,Rust,
+Dart,programming_language,languages,Dart,
+Objective-C,programming_language,languages,Objective-C,
+Perl,programming_language,languages,Perl,
+MATLAB,programming_language,languages,MATLAB,
+Groovy,programming_language,languages,Groovy,
+Shell,programming_language,languages,Shell,"GitHub counts Shell by script files in repositories, which can exceed the number of people who actually write Shell"
+PowerShell,programming_language,languages,PowerShell,
+VB.NET,programming_language,languages,Visual Basic .NET,GitHub name differs from the dictionary name
+VBA,programming_language,,,No supply data: not in the GitHub data for Vietnam in 2026
+Assembly,programming_language,languages,Assembly,
+Solidity,programming_language,languages,Solidity,
+Elixir,programming_language,languages,Elixir,
+Haskell,programming_language,languages,Haskell,
+Lua,programming_language,languages,Lua,
+ABAP,programming_language,,,No supply data: not in the GitHub data for Vietnam in 2026
+COBOL,programming_language,,,No supply data: not in the GitHub data for Vietnam in 2026
+F#,programming_language,languages,F#,
+React,framework_library,topics,react|reactjs,Two topics combined
+Angular,framework_library,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+Vue.js,framework_library,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+Node.js,framework_library,topics,nodejs,
+Next.js,framework_library,topics,nextjs,
+Nuxt.js,framework_library,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+Svelte,framework_library,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+Spring Boot,framework_library,topics,spring-boot,
+Spring,framework_library,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+.NET,framework_library,topics,dotnet,"Topic dotnet. .NET Core and ASP.NET have no topic of their own and are not mapped, to avoid double counting"
+.NET Core,framework_library,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+ASP.NET,framework_library,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+Entity Framework,framework_library,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+Django,framework_library,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+Flask,framework_library,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+FastAPI,framework_library,topics,fastapi,
+Laravel,framework_library,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+Symfony,framework_library,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+CodeIgniter,framework_library,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+Ruby on Rails,framework_library,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+Express.js,framework_library,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+NestJS,framework_library,topics,nestjs,
+TensorFlow,framework_library,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+PyTorch,framework_library,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+Keras,framework_library,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+jQuery,framework_library,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+Bootstrap,framework_library,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+Tailwind CSS,framework_library,topics,tailwindcss,
+RESTful API,framework_library,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+gRPC,framework_library,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+GraphQL,framework_library,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+Flutter,framework_library,topics,flutter,
+React Native,framework_library,topics,react-native,
+Xamarin,framework_library,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+Ionic,framework_library,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+Redux,framework_library,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+RxJS,framework_library,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+Pandas,framework_library,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+NumPy,framework_library,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+Scikit-learn,framework_library,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+Hibernate,framework_library,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+Kotlin Coroutines,framework_library,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+Vuex,framework_library,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+Webpack,framework_library,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+Vite,framework_library,topics,vite,
+jUnit,framework_library,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+Cypress,framework_library,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+Jest,framework_library,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+MySQL,database,topics,mysql,
+PostgreSQL,database,topics,postgresql,
+MongoDB,database,topics,mongodb,
+Oracle,database,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+SQL Server,database,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+Redis,database,topics,redis,
+SQLite,database,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+Elasticsearch,database,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+Cassandra,database,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+MariaDB,database,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+Firebase,database,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+DynamoDB,database,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+Neo4j,database,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+CouchDB,database,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+Couchbase,database,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+InfluxDB,database,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+Snowflake,database,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+BigQuery,database,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+Redshift,database,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+DB2,database,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+Microsoft Access,database,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+MSSQL,database,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+NoSQL,database,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+AWS,cloud_devops,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+Azure,cloud_devops,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+GCP,cloud_devops,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+Docker,cloud_devops,topics,docker,
+Kubernetes,cloud_devops,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+CI/CD,cloud_devops,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+Jenkins,cloud_devops,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+GitLab CI,cloud_devops,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+GitHub Actions,cloud_devops,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+CircleCI,cloud_devops,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+Linux,cloud_devops,topics,linux,
+Unix,cloud_devops,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+Windows Server,cloud_devops,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+Git,cloud_devops,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+GitLab,cloud_devops,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+GitHub,cloud_devops,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+Bitbucket,cloud_devops,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+SVN,cloud_devops,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+Jira,cloud_devops,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+Confluence,cloud_devops,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+Kafka,cloud_devops,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+RabbitMQ,cloud_devops,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+ActiveMQ,cloud_devops,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+Terraform,cloud_devops,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+Ansible,cloud_devops,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+Puppet,cloud_devops,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+Chef,cloud_devops,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+Nginx,cloud_devops,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+Apache,cloud_devops,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+Prometheus,cloud_devops,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+Grafana,cloud_devops,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+Helm,cloud_devops,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+OpenShift,cloud_devops,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+Vagrant,cloud_devops,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+ELK Stack,cloud_devops,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+Microservices,cloud_devops,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+Serverless,cloud_devops,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+Load Balancing,cloud_devops,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+Photoshop,tool_platform,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+Illustrator,tool_platform,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+Figma,tool_platform,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+Sketch,tool_platform,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+Adobe XD,tool_platform,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+InDesign,tool_platform,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+Premiere,tool_platform,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+After Effects,tool_platform,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+CorelDRAW,tool_platform,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+AutoCAD,tool_platform,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+3ds Max,tool_platform,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+Blender,tool_platform,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+Power BI,tool_platform,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+Tableau,tool_platform,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+Google Analytics,tool_platform,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+Postman,tool_platform,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+Selenium,tool_platform,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+SoapUI,tool_platform,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+JMeter,tool_platform,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+Visual Studio,tool_platform,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+VS Code,tool_platform,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+IntelliJ IDEA,tool_platform,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+Eclipse,tool_platform,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+Android Studio,tool_platform,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+Xcode,tool_platform,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+SAP,tool_platform,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+Salesforce,tool_platform,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+WordPress,tool_platform,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+Magento,tool_platform,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+Shopify,tool_platform,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+Odoo,tool_platform,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+UML,tool_platform,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+BPMN,tool_platform,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+Machine Learning,ai_data_technology,topics,machine-learning,
+Deep Learning,ai_data_technology,topics,deep-learning,
+NLP,ai_data_technology,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+Computer Vision,ai_data_technology,topics,computer-vision,
+Generative AI,ai_data_technology,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+LLM,ai_data_technology,topics,llm,
+Data Engineering,ai_data_technology,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+Data Analysis,ai_data_technology,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+Data Science,ai_data_technology,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+Data Pipeline,ai_data_technology,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+Data Warehouse,ai_data_technology,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+Data Mining,ai_data_technology,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+Big Data,ai_data_technology,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+Hadoop,ai_data_technology,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+Spark,ai_data_technology,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+Airflow,ai_data_technology,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+Kafka Streams,ai_data_technology,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+ETL,ai_data_technology,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+OpenCV,ai_data_technology,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+Reinforcement Learning,ai_data_technology,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+Recommendation System,ai_data_technology,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+Statistics,ai_data_technology,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+MLOps,ai_data_technology,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+Hugging Face,ai_data_technology,,,No supply data: GitHub only publishes the most popular topics for Vietnam
+LangChain,ai_data_technology,,,No supply data: GitHub only publishes the most popular topics for Vietnam

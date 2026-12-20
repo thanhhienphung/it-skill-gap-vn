@@ -1,0 +1,11 @@
+<View>
+  <Labels name="label" toName="text">
+    <Label value="programming_language" background="#FF6B6B"/>
+    <Label value="framework_library" background="#4ECDC4"/>
+    <Label value="database" background="#FFD93D"/>
+    <Label value="cloud_devops" background="#6BCB77"/>
+    <Label value="tool_platform" background="#4D96FF"/>
+    <Label value="ai_data_technology" background="#B983FF"/>
+  </Labels>
+  <Text name="text" value="$text"/>
+</View>

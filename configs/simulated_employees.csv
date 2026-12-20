@@ -1,0 +1,437 @@
+﻿employee_id,team,skill,level
+EMP001,Java,Java,2
+EMP001,Java,PostgreSQL,2
+EMP001,Java,Git,4
+EMP001,Java,Docker,3
+EMP001,Java,Microservices,1
+EMP001,Java,Linux,1
+EMP002,Java,Java,2
+EMP002,Java,Spring Boot,4
+EMP002,Java,MySQL,3
+EMP002,Java,PostgreSQL,2
+EMP002,Java,Git,4
+EMP002,Java,Linux,1
+EMP003,Java,Java,2
+EMP003,Java,Spring Boot,3
+EMP003,Java,MySQL,2
+EMP003,Java,Git,4
+EMP003,Java,Docker,3
+EMP003,Java,Microservices,2
+EMP003,Java,Linux,2
+EMP004,Java,Java,5
+EMP004,Java,MySQL,4
+EMP004,Java,Git,4
+EMP004,Java,Microservices,2
+EMP004,Java,Linux,1
+EMP005,Java,Java,3
+EMP005,Java,PostgreSQL,3
+EMP005,Java,Git,4
+EMP005,Java,Docker,2
+EMP006,Java,Java,5
+EMP006,Java,Spring Boot,4
+EMP006,Java,Git,4
+EMP006,Java,Docker,2
+EMP006,Java,Microservices,3
+EMP006,Java,Linux,2
+EMP007,Java,Java,5
+EMP007,Java,Spring Boot,3
+EMP007,Java,PostgreSQL,1
+EMP007,Java,Git,4
+EMP007,Java,Linux,1
+EMP008,Java,Java,5
+EMP008,Java,Spring Boot,3
+EMP008,Java,PostgreSQL,1
+EMP008,Java,Docker,1
+EMP008,Java,Microservices,3
+EMP008,Java,Linux,3
+EMP009,Java,Java,3
+EMP009,Java,PostgreSQL,1
+EMP009,Java,Git,4
+EMP009,Java,Docker,1
+EMP009,Java,Microservices,2
+EMP009,Java,Linux,1
+EMP010,Java,Java,5
+EMP010,Java,Spring Boot,2
+EMP010,Java,MySQL,2
+EMP010,Java,PostgreSQL,3
+EMP010,Java,Git,4
+EMP010,Java,Docker,3
+EMP010,Java,Microservices,1
+EMP010,Java,Linux,3
+EMP011,Java,Java,5
+EMP011,Java,Spring Boot,2
+EMP011,Java,MySQL,3
+EMP011,Java,PostgreSQL,3
+EMP011,Java,Docker,1
+EMP011,Java,Microservices,1
+EMP012,Java,Java,4
+EMP012,Java,Spring Boot,3
+EMP012,Java,PostgreSQL,1
+EMP012,Java,Git,3
+EMP012,Java,Docker,1
+EMP012,Java,Microservices,2
+EMP012,Java,Linux,1
+EMP013,Java,Java,5
+EMP013,Java,Spring Boot,3
+EMP013,Java,MySQL,2
+EMP013,Java,PostgreSQL,2
+EMP013,Java,Git,3
+EMP013,Java,Docker,3
+EMP013,Java,Microservices,3
+EMP013,Java,Linux,3
+EMP014,Java,Java,2
+EMP014,Java,Spring Boot,2
+EMP014,Java,MySQL,2
+EMP014,Java,PostgreSQL,3
+EMP014,Java,Docker,3
+EMP014,Java,Microservices,3
+EMP014,Java,Linux,1
+EMP015,Java,Java,3
+EMP015,Java,Spring Boot,4
+EMP015,Java,PostgreSQL,3
+EMP015,Java,Docker,2
+EMP015,Java,Microservices,1
+EMP015,Java,Linux,1
+EMP016,Java,Java,4
+EMP016,Java,Spring Boot,3
+EMP016,Java,MySQL,2
+EMP016,Java,PostgreSQL,2
+EMP016,Java,Git,4
+EMP016,Java,Linux,1
+EMP017,.NET,C#,4
+EMP017,.NET,.NET,3
+EMP017,.NET,SQL Server,2
+EMP017,.NET,Entity Framework,3
+EMP017,.NET,Git,3
+EMP017,.NET,Azure,2
+EMP018,.NET,C#,3
+EMP018,.NET,.NET,4
+EMP018,.NET,ASP.NET,2
+EMP018,.NET,SQL Server,3
+EMP018,.NET,Entity Framework,2
+EMP018,.NET,Git,3
+EMP018,.NET,Azure,1
+EMP019,.NET,C#,2
+EMP019,.NET,.NET,4
+EMP019,.NET,ASP.NET,2
+EMP019,.NET,SQL Server,3
+EMP019,.NET,Entity Framework,2
+EMP019,.NET,Git,4
+EMP020,.NET,C#,4
+EMP020,.NET,.NET,2
+EMP020,.NET,ASP.NET,2
+EMP020,.NET,SQL Server,2
+EMP020,.NET,Entity Framework,3
+EMP020,.NET,Git,4
+EMP020,.NET,Azure,2
+EMP021,.NET,C#,2
+EMP021,.NET,ASP.NET,2
+EMP021,.NET,SQL Server,3
+EMP021,.NET,Azure,2
+EMP022,.NET,C#,4
+EMP022,.NET,.NET,5
+EMP022,.NET,SQL Server,3
+EMP022,.NET,Entity Framework,1
+EMP022,.NET,Git,4
+EMP022,.NET,Azure,1
+EMP023,.NET,C#,4
+EMP023,.NET,.NET,2
+EMP023,.NET,ASP.NET,2
+EMP023,.NET,SQL Server,2
+EMP023,.NET,Entity Framework,1
+EMP023,.NET,Git,4
+EMP023,.NET,Azure,1
+EMP024,.NET,C#,5
+EMP024,.NET,.NET,5
+EMP024,.NET,ASP.NET,2
+EMP024,.NET,SQL Server,2
+EMP024,.NET,Entity Framework,3
+EMP024,.NET,Git,4
+EMP025,.NET,C#,3
+EMP025,.NET,.NET,4
+EMP025,.NET,ASP.NET,3
+EMP025,.NET,SQL Server,3
+EMP025,.NET,Entity Framework,3
+EMP025,.NET,Git,3
+EMP025,.NET,Azure,2
+EMP026,.NET,C#,4
+EMP026,.NET,.NET,2
+EMP026,.NET,ASP.NET,2
+EMP026,.NET,SQL Server,2
+EMP026,.NET,Entity Framework,1
+EMP027,.NET,C#,4
+EMP027,.NET,ASP.NET,3
+EMP027,.NET,SQL Server,2
+EMP027,.NET,Entity Framework,2
+EMP027,.NET,Git,4
+EMP028,.NET,C#,4
+EMP028,.NET,.NET,5
+EMP028,.NET,ASP.NET,2
+EMP028,.NET,Azure,1
+EMP029,.NET,C#,2
+EMP029,.NET,.NET,4
+EMP029,.NET,ASP.NET,4
+EMP029,.NET,SQL Server,2
+EMP029,.NET,Entity Framework,3
+EMP029,.NET,Git,3
+EMP030,.NET,C#,3
+EMP030,.NET,ASP.NET,2
+EMP030,.NET,SQL Server,3
+EMP030,.NET,Entity Framework,2
+EMP030,.NET,Git,3
+EMP030,.NET,Azure,2
+EMP031,PHP,PHP,4
+EMP031,PHP,Laravel,3
+EMP031,PHP,MySQL,4
+EMP031,PHP,JavaScript,3
+EMP031,PHP,Git,3
+EMP032,PHP,PHP,2
+EMP032,PHP,Laravel,4
+EMP032,PHP,MySQL,2
+EMP032,PHP,jQuery,4
+EMP032,PHP,Git,3
+EMP033,PHP,PHP,2
+EMP033,PHP,Laravel,2
+EMP033,PHP,MySQL,4
+EMP033,PHP,JavaScript,2
+EMP033,PHP,jQuery,3
+EMP033,PHP,Git,3
+EMP034,PHP,PHP,4
+EMP034,PHP,Laravel,3
+EMP034,PHP,MySQL,3
+EMP034,PHP,JavaScript,2
+EMP034,PHP,Git,4
+EMP035,PHP,PHP,4
+EMP035,PHP,Laravel,2
+EMP035,PHP,JavaScript,3
+EMP035,PHP,jQuery,2
+EMP035,PHP,Git,4
+EMP036,PHP,PHP,4
+EMP036,PHP,Laravel,4
+EMP036,PHP,MySQL,3
+EMP036,PHP,JavaScript,2
+EMP036,PHP,jQuery,3
+EMP036,PHP,Git,4
+EMP037,PHP,PHP,4
+EMP037,PHP,Laravel,4
+EMP037,PHP,MySQL,2
+EMP037,PHP,JavaScript,2
+EMP037,PHP,jQuery,3
+EMP038,PHP,PHP,5
+EMP038,PHP,Laravel,4
+EMP038,PHP,MySQL,2
+EMP038,PHP,JavaScript,2
+EMP038,PHP,jQuery,2
+EMP038,PHP,Git,4
+EMP039,PHP,PHP,5
+EMP039,PHP,Laravel,4
+EMP039,PHP,MySQL,3
+EMP039,PHP,JavaScript,3
+EMP040,PHP,PHP,3
+EMP040,PHP,Laravel,4
+EMP040,PHP,MySQL,3
+EMP040,PHP,JavaScript,2
+EMP040,PHP,jQuery,4
+EMP040,PHP,Git,4
+EMP041,Frontend,JavaScript,5
+EMP041,Frontend,TypeScript,3
+EMP041,Frontend,Angular,1
+EMP041,Frontend,Vue.js,1
+EMP041,Frontend,Node.js,3
+EMP042,Frontend,JavaScript,3
+EMP042,Frontend,TypeScript,3
+EMP042,Frontend,React,4
+EMP042,Frontend,Angular,1
+EMP042,Frontend,Vue.js,1
+EMP042,Frontend,Node.js,1
+EMP043,Frontend,JavaScript,3
+EMP043,Frontend,React,4
+EMP043,Frontend,Angular,2
+EMP043,Frontend,Vue.js,2
+EMP043,Frontend,Node.js,3
+EMP043,Frontend,Git,3
+EMP044,Frontend,JavaScript,4
+EMP044,Frontend,React,4
+EMP044,Frontend,Angular,1
+EMP044,Frontend,Git,4
+EMP045,Frontend,JavaScript,4
+EMP045,Frontend,TypeScript,3
+EMP045,Frontend,React,3
+EMP045,Frontend,Vue.js,2
+EMP045,Frontend,Node.js,2
+EMP046,Frontend,JavaScript,4
+EMP046,Frontend,TypeScript,3
+EMP046,Frontend,React,4
+EMP046,Frontend,Angular,1
+EMP046,Frontend,Vue.js,2
+EMP046,Frontend,Git,4
+EMP047,Frontend,JavaScript,5
+EMP047,Frontend,TypeScript,4
+EMP047,Frontend,Angular,2
+EMP047,Frontend,Vue.js,2
+EMP047,Frontend,Node.js,1
+EMP048,Frontend,JavaScript,3
+EMP048,Frontend,TypeScript,4
+EMP048,Frontend,React,3
+EMP048,Frontend,Angular,3
+EMP048,Frontend,Node.js,1
+EMP048,Frontend,Git,3
+EMP049,Frontend,JavaScript,4
+EMP049,Frontend,TypeScript,4
+EMP049,Frontend,React,4
+EMP049,Frontend,Angular,2
+EMP049,Frontend,Vue.js,3
+EMP049,Frontend,Node.js,3
+EMP049,Frontend,Git,3
+EMP050,Frontend,JavaScript,5
+EMP050,Frontend,TypeScript,2
+EMP050,Frontend,React,2
+EMP050,Frontend,Angular,3
+EMP050,Frontend,Vue.js,3
+EMP050,Frontend,Git,4
+EMP051,Frontend,JavaScript,3
+EMP051,Frontend,TypeScript,4
+EMP051,Frontend,React,2
+EMP051,Frontend,Angular,1
+EMP051,Frontend,Vue.js,1
+EMP051,Frontend,Node.js,2
+EMP051,Frontend,Git,4
+EMP052,Frontend,JavaScript,3
+EMP052,Frontend,TypeScript,4
+EMP052,Frontend,React,4
+EMP052,Frontend,Angular,3
+EMP052,Frontend,Vue.js,1
+EMP052,Frontend,Git,3
+EMP053,Mobile,Kotlin,2
+EMP053,Mobile,Swift,3
+EMP053,Mobile,Flutter,1
+EMP053,Mobile,Dart,1
+EMP053,Mobile,Git,4
+EMP054,Mobile,Kotlin,2
+EMP054,Mobile,Swift,4
+EMP054,Mobile,Flutter,1
+EMP054,Mobile,Dart,2
+EMP054,Mobile,React Native,2
+EMP055,Mobile,Kotlin,3
+EMP055,Mobile,Swift,4
+EMP055,Mobile,Dart,2
+EMP055,Mobile,React Native,1
+EMP055,Mobile,Git,3
+EMP056,Mobile,Kotlin,3
+EMP056,Mobile,Swift,2
+EMP056,Mobile,Flutter,1
+EMP056,Mobile,Dart,1
+EMP057,Mobile,Kotlin,4
+EMP057,Mobile,Flutter,3
+EMP057,Mobile,Dart,2
+EMP057,Mobile,React Native,2
+EMP057,Mobile,Git,4
+EMP058,Mobile,Kotlin,3
+EMP058,Mobile,Swift,2
+EMP058,Mobile,Flutter,1
+EMP058,Mobile,Dart,2
+EMP058,Mobile,React Native,3
+EMP058,Mobile,Git,3
+EMP059,Mobile,Kotlin,4
+EMP059,Mobile,Swift,3
+EMP059,Mobile,Dart,2
+EMP059,Mobile,React Native,3
+EMP060,Mobile,Kotlin,3
+EMP060,Mobile,Swift,1
+EMP060,Mobile,Flutter,1
+EMP060,Mobile,Dart,2
+EMP060,Mobile,React Native,2
+EMP060,Mobile,Git,4
+EMP061,QA,Selenium,4
+EMP061,QA,Postman,4
+EMP061,QA,JMeter,1
+EMP061,QA,Python,1
+EMP061,QA,SQL,3
+EMP061,QA,Jira,3
+EMP062,QA,Selenium,2
+EMP062,QA,Postman,3
+EMP062,QA,JMeter,2
+EMP062,QA,Python,2
+EMP062,QA,Jira,4
+EMP063,QA,Selenium,3
+EMP063,QA,Postman,4
+EMP063,QA,JMeter,2
+EMP063,QA,Python,1
+EMP063,QA,SQL,2
+EMP063,QA,Jira,4
+EMP064,QA,Selenium,2
+EMP064,QA,Postman,3
+EMP064,QA,JMeter,1
+EMP064,QA,Python,1
+EMP064,QA,SQL,3
+EMP064,QA,Jira,4
+EMP065,QA,Selenium,4
+EMP065,QA,Postman,3
+EMP065,QA,Python,2
+EMP065,QA,Jira,3
+EMP066,QA,Selenium,2
+EMP066,QA,Python,1
+EMP066,QA,SQL,2
+EMP066,QA,Jira,3
+EMP067,QA,Selenium,3
+EMP067,QA,Postman,3
+EMP067,QA,Python,3
+EMP068,QA,Selenium,3
+EMP068,QA,Postman,3
+EMP068,QA,JMeter,3
+EMP068,QA,Python,3
+EMP068,QA,SQL,2
+EMP069,QA,Selenium,2
+EMP069,QA,Postman,4
+EMP069,QA,JMeter,1
+EMP069,QA,Python,1
+EMP069,QA,SQL,2
+EMP069,QA,Jira,3
+EMP070,QA,Selenium,3
+EMP070,QA,Postman,3
+EMP070,QA,JMeter,3
+EMP070,QA,Python,1
+EMP070,QA,SQL,2
+EMP070,QA,Jira,3
+EMP071,DevOps,Docker,4
+EMP071,DevOps,Linux,3
+EMP071,DevOps,Jenkins,3
+EMP071,DevOps,CI/CD,3
+EMP071,DevOps,AWS,2
+EMP071,DevOps,Kubernetes,1
+EMP071,DevOps,Shell,4
+EMP072,DevOps,Docker,4
+EMP072,DevOps,Linux,5
+EMP072,DevOps,Jenkins,3
+EMP072,DevOps,CI/CD,3
+EMP072,DevOps,AWS,2
+EMP072,DevOps,Shell,4
+EMP073,DevOps,Docker,4
+EMP073,DevOps,Jenkins,3
+EMP073,DevOps,CI/CD,4
+EMP073,DevOps,AWS,2
+EMP073,DevOps,Shell,4
+EMP074,DevOps,Docker,4
+EMP074,DevOps,Linux,4
+EMP074,DevOps,Jenkins,3
+EMP074,DevOps,CI/CD,4
+EMP074,DevOps,AWS,3
+EMP074,DevOps,Kubernetes,2
+EMP075,Data,Python,3
+EMP075,Data,SQL,3
+EMP075,Data,Power BI,4
+EMP075,Data,Data Analysis,3
+EMP075,Data,Machine Learning,1
+EMP076,Data,Python,3
+EMP076,Data,SQL,4
+EMP076,Data,Pandas,2
+EMP076,Data,Power BI,4
+EMP076,Data,Data Analysis,3
+EMP077,Data,Python,4
+EMP077,Data,Pandas,4
+EMP077,Data,Power BI,4
+EMP077,Data,Data Analysis,2
+EMP078,Data,Python,3
+EMP078,Data,Power BI,3
+EMP078,Data,Data Analysis,3
+EMP078,Data,Machine Learning,2

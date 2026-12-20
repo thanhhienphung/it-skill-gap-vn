@@ -1,0 +1,514 @@
+{
+  "_note": "Assumptions of the simulated software outsourcing company (thesis appendix C). Every cost and time figure is an assumption of the author without a published source. Compare them with public market reports (TopDev, ITviec, Navigos) before use, and record the source in the matching 'source' field. A real company only needs to replace this file and simulated_employees.csv.",
+  "currency": "VND",
+  "proficiency_scale": {
+    "1": "beginner",
+    "2": "can work with guidance",
+    "3": "can work independently",
+    "4": "proficient",
+    "5": "can mentor others"
+  },
+  "teams": [
+    {
+      "team": "Java",
+      "headcount": 16,
+      "skill": {
+        "Java": [
+          2,
+          5
+        ],
+        "Spring Boot": [
+          2,
+          4
+        ],
+        "MySQL": [
+          2,
+          4
+        ],
+        "PostgreSQL": [
+          1,
+          3
+        ],
+        "Git": [
+          3,
+          4
+        ],
+        "Docker": [
+          1,
+          3
+        ],
+        "Microservices": [
+          1,
+          3
+        ],
+        "Linux": [
+          1,
+          3
+        ]
+      }
+    },
+    {
+      "team": ".NET",
+      "headcount": 14,
+      "skill": {
+        "C#": [
+          2,
+          5
+        ],
+        ".NET": [
+          2,
+          5
+        ],
+        "ASP.NET": [
+          2,
+          4
+        ],
+        "SQL Server": [
+          2,
+          4
+        ],
+        "Entity Framework": [
+          1,
+          3
+        ],
+        "Git": [
+          3,
+          4
+        ],
+        "Azure": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "team": "PHP",
+      "headcount": 10,
+      "skill": {
+        "PHP": [
+          2,
+          5
+        ],
+        "Laravel": [
+          2,
+          4
+        ],
+        "MySQL": [
+          2,
+          4
+        ],
+        "JavaScript": [
+          2,
+          3
+        ],
+        "jQuery": [
+          2,
+          4
+        ],
+        "Git": [
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "team": "Frontend",
+      "headcount": 12,
+      "skill": {
+        "JavaScript": [
+          3,
+          5
+        ],
+        "TypeScript": [
+          2,
+          4
+        ],
+        "React": [
+          2,
+          4
+        ],
+        "Angular": [
+          1,
+          3
+        ],
+        "Vue.js": [
+          1,
+          3
+        ],
+        "Node.js": [
+          1,
+          3
+        ],
+        "Git": [
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "team": "Mobile",
+      "headcount": 8,
+      "skill": {
+        "Kotlin": [
+          2,
+          4
+        ],
+        "Swift": [
+          1,
+          4
+        ],
+        "Flutter": [
+          1,
+          3
+        ],
+        "Dart": [
+          1,
+          3
+        ],
+        "React Native": [
+          1,
+          3
+        ],
+        "Git": [
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "team": "QA",
+      "headcount": 10,
+      "skill": {
+        "Selenium": [
+          2,
+          4
+        ],
+        "Postman": [
+          3,
+          4
+        ],
+        "JMeter": [
+          1,
+          3
+        ],
+        "Python": [
+          1,
+          3
+        ],
+        "SQL": [
+          2,
+          3
+        ],
+        "Jira": [
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "team": "DevOps",
+      "headcount": 4,
+      "skill": {
+        "Docker": [
+          3,
+          4
+        ],
+        "Linux": [
+          3,
+          5
+        ],
+        "Jenkins": [
+          2,
+          4
+        ],
+        "CI/CD": [
+          2,
+          4
+        ],
+        "AWS": [
+          2,
+          3
+        ],
+        "Kubernetes": [
+          1,
+          2
+        ],
+        "Shell": [
+          2,
+          4
+        ]
+      }
+    },
+    {
+      "team": "Data",
+      "headcount": 4,
+      "skill": {
+        "Python": [
+          3,
+          4
+        ],
+        "SQL": [
+          3,
+          4
+        ],
+        "Pandas": [
+          2,
+          4
+        ],
+        "Power BI": [
+          2,
+          4
+        ],
+        "Data Analysis": [
+          2,
+          4
+        ],
+        "Machine Learning": [
+          1,
+          2
+        ]
+      }
+    }
+  ],
+  "skill_coverage_rate": 0.8,
+  "hiring_cost_per_person": {
+    "default": 40000000,
+    "ai_data_technology": 70000000,
+    "cloud_devops": 60000000,
+    "source": "assumption"
+  },
+  "hiring_months": {
+    "default": 2.0,
+    "ai_data_technology": 3.0,
+    "cloud_devops": 3.0,
+    "source": "assumption"
+  },
+  "tight_market_multiplier": {
+    "cost": 1.3,
+    "time": 1.5,
+    "source": "assumption, varied in the sensitivity analysis"
+  },
+  "training_cost_per_month": 8000000,
+  "training_months_per_level": {
+    "default": 1.0,
+    "ai_data_technology": 2.0,
+    "cloud_devops": 1.5,
+    "source": "assumption"
+  },
+  "start_level_from_related_skill": 1,
+  "min_level_of_related_skill": 3,
+  "priority_weights": {
+    "internal_gap": 0.3333,
+    "tightness": 0.3333,
+    "trend": 0.3333
+  },
+  "scenario": {
+    "S1": {
+      "name": "Launch an AI/data practice",
+      "description": "A new client needs an AI/data team in 6 months. The company has a few people who know Python but no AI experience.",
+      "demand": [
+        [
+          "Python",
+          5,
+          3,
+          6
+        ],
+        [
+          "Machine Learning",
+          4,
+          3,
+          6
+        ],
+        [
+          "Deep Learning",
+          2,
+          3,
+          6
+        ],
+        [
+          "PyTorch",
+          2,
+          3,
+          6
+        ],
+        [
+          "Pandas",
+          3,
+          3,
+          6
+        ],
+        [
+          "SQL",
+          3,
+          3,
+          6
+        ],
+        [
+          "Data Engineering",
+          2,
+          3,
+          6
+        ],
+        [
+          "Spark",
+          2,
+          3,
+          6
+        ],
+        [
+          "Airflow",
+          1,
+          3,
+          6
+        ],
+        [
+          "LLM",
+          2,
+          3,
+          6
+        ],
+        [
+          "FastAPI",
+          2,
+          3,
+          6
+        ],
+        [
+          "Docker",
+          2,
+          3,
+          6
+        ]
+      ],
+      "surplus_skills": []
+    },
+    "S2": {
+      "name": "Urgent cloud migration",
+      "description": "The current project needs cloud and DevOps skills within 2 to 3 months.",
+      "demand": [
+        [
+          "AWS",
+          4,
+          3,
+          2.5
+        ],
+        [
+          "Docker",
+          6,
+          3,
+          2
+        ],
+        [
+          "Kubernetes",
+          4,
+          3,
+          3
+        ],
+        [
+          "Terraform",
+          2,
+          3,
+          3
+        ],
+        [
+          "CI/CD",
+          4,
+          3,
+          2
+        ],
+        [
+          "Jenkins",
+          2,
+          3,
+          2
+        ],
+        [
+          "Linux",
+          4,
+          3,
+          2
+        ],
+        [
+          "Prometheus",
+          1,
+          3,
+          3
+        ],
+        [
+          "Grafana",
+          1,
+          3,
+          3
+        ]
+      ],
+      "surplus_skills": []
+    },
+    "S3": {
+      "name": "Declining demand for legacy technology",
+      "description": "Demand for .NET and PHP is falling and the .NET and PHP projects are ending. The company has surplus staff in these areas and has won new web projects larger than the capacity of the current Java and Frontend teams.",
+      "demand": [
+        [
+          "React",
+          14,
+          3,
+          4
+        ],
+        [
+          "TypeScript",
+          12,
+          3,
+          4
+        ],
+        [
+          "Node.js",
+          8,
+          3,
+          4
+        ],
+        [
+          "NestJS",
+          4,
+          3,
+          4
+        ],
+        [
+          "Java",
+          20,
+          3,
+          4
+        ],
+        [
+          "Spring Boot",
+          16,
+          3,
+          4
+        ],
+        [
+          "Python",
+          4,
+          3,
+          4
+        ],
+        [
+          "AWS",
+          4,
+          3,
+          4
+        ]
+      ],
+      "surplus_skills": [
+        ".NET",
+        "C#",
+        "ASP.NET",
+        "PHP",
+        "Laravel"
+      ]
+    }
+  },
+  "_demand_columns": [
+    "skill",
+    "n_needed",
+    "required_level",
+    "needed_in_months"
+  ]
+}
