@@ -29,6 +29,8 @@ Tài liệu này mô tả các bước sau khi đã chạy mô hình ở bước
 | EXP06b | EXP06, bỏ các tên chưa duyệt |
 | EXP07 | EXP06 cộng bốn quy tắc bổ sung cho nhóm AI và dữ liệu |
 
+**Cấu hình chính** là cấu hình dùng cho phân tích khoảng cách kỹ năng, khuyến nghị và Power BI (bước 9 đến 12). Cấu hình này đặt ở biến `MAIN_CONFIG` trong `src/common.py` và là **EXP06**: trên bộ kiểm thử, EXP07 không cho điểm cao hơn EXP06, nên đề án giữ cấu hình đơn giản hơn.
+
 ## Các bước
 
 | Bước | Mã bước | Lệnh | Cách chạy | Đầu ra chính |
@@ -37,7 +39,7 @@ Tài liệu này mô tả các bước sau khi đã chạy mô hình ở bước
 | 7a | `review_list` | `extract_skills.py review-list` | Tự động | `skills/review/review_list.csv` |
 | 7b | `review` | Điền cột `decision` trong danh sách duyệt | Thủ công | Danh sách đã duyệt |
 | 8 | `evaluate` | `extract_skills.py build --split test`, sau đó `evaluate.py score --split test` | Tự động | `results/scores_test.md`, `results/config_comparison_test.csv` |
-| 9 | `extract_all` | `extract_skills.py apply --config EXP07` và `--config EXP01` | Tự động | `skills/posting_skills_<config>.csv` |
+| 9 | `extract_all` | `extract_skills.py apply --config EXP06` (cấu hình chính) và `--config EXP01` | Tự động | `skills/posting_skills_<config>.csv` |
 | 10 | `skill_gap` | `skill_gap.py` | Tự động | `results/skill_gap.csv`, `trends.csv`, `monthly_trends.csv`, `same_period_comparison.csv`, `gap_sensitivity.csv` |
 | 11 | `recommend` | `recommend.py` | Tự động | `results/pbi_recommendations.csv` và các bảng `pbi_*.csv` khác |
 | 12 | `power_bi` | `pipeline.py run power_bi` | Tự động | `results/power_bi/` kèm `data_dictionary.md` |
@@ -88,7 +90,7 @@ EXP01 cho đúng micro-F1 của bài báo (0,818). Phần đối chiếu này c�
 
 ## Bước 10: khoảng cách kỹ năng
 
-- **Cầu:** tỷ lệ tin IT năm 2026 có nhắc tới từng kỹ năng, trích xuất bằng EXP07.
+- **Cầu:** tỷ lệ tin IT năm 2026 có nhắc tới từng kỹ năng, trích xuất bằng cấu hình chính (EXP06).
 - **Cung:** tỷ lệ lập trình viên GitHub tại Việt Nam dùng từng ngôn ngữ hoặc chủ đề, theo GitHub Innovation Graph (quý 1 và quý 2/2026). 50 trong 202 kỹ năng của từ điển ghép được với GitHub (29 ngôn ngữ và 21 chủ đề, xem `configs/github_skill_mapping.csv`).
 - **Chỉ số khoảng cách:** tỷ lệ cầu trừ tỷ lệ cung, tính riêng cho ngôn ngữ và chủ đề. Kỹ năng được xem là **căng** khi thuộc nhóm 25% chỉ số cao nhất và chỉ số dương.
 - **Xu hướng:** so nửa sau với nửa đầu năm 2026, kèm khoảng tin cậy 95% bằng bootstrap.

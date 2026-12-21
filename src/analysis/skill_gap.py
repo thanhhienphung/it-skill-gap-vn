@@ -2,12 +2,12 @@
 """Demand, supply, skill gap index, trends and sensitivity analysis (thesis section 3.6).
 
 Inputs:
-  skills/posting_skills_EXP07.csv (and _EXP01.csv for sensitivity)   from extract_skills.py apply
+  skills/posting_skills_<MAIN_CONFIG>.csv (and _EXP01.csv for sensitivity)   from extract_skills.py apply
   processed/it_postings_2026.jsonl                                    from merge_clean.py
   data/github_innovation_graph/{languages,topics}.csv                 (Vietnam, 2026 Q1 and Q2)
   configs/github_skill_mapping.csv                                    (thesis appendix B)
   data/icain/it_subset.jsonl                                          (VietJobs 2025, same-period comparison)
-Usage: python src/analysis/skill_gap.py [--config EXP07] [--quarters 2026Q1,2026Q2] [--bootstrap 1000]
+Usage: python src/analysis/skill_gap.py [--config EXP06] [--quarters 2026Q1,2026Q2] [--bootstrap 1000]
 Output (results/, UTF-8 CSV with BOM for Power BI):
   demand.csv, supply_github.csv, skill_gap.csv (every variant), gap_sensitivity.csv,
   monthly_trends.csv, trends.csv, same_period_comparison.csv, skill_gap_summary.md
@@ -21,7 +21,7 @@ import pandas as pd
 
 import sys  # noqa: E402
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # src/ for common, icain_utils
-from common import GITHUB_DIR, ICAIN_DIR, CATEGORY_LABELS, CONFIG_DIR, icain_utils, read_jsonl, data_path
+from common import MAIN_CONFIG, GITHUB_DIR, ICAIN_DIR, CATEGORY_LABELS, CONFIG_DIR, icain_utils, read_jsonl, data_path
 
 MAIN_SOURCES = ("topcv", "careerviet")  # the two sites sampled evenly over the whole year (section 3.2.1)
 
@@ -133,7 +133,7 @@ def compare_two_groups(XA, XB, skill_list, n_boot, seed, labels=("rising", "fall
 # --------------------------------------------------------------------------- #
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--config", dest="config", default="EXP07", help="skill extraction configuration")
+    ap.add_argument("--config", dest="config", default=MAIN_CONFIG, help="skill extraction configuration")
     ap.add_argument("--quarters", dest="quarters", default="2026Q1,2026Q2", help="GitHub quarters used as supply")
     ap.add_argument("--bootstrap", dest="n_boot", type=int, default=1000, help="number of bootstrap samples")
     ap.add_argument("--demand-period", dest="demand_period", default="all", choices=["all", "two_sources"],

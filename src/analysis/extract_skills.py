@@ -10,7 +10,7 @@ Splits (--split):
 Usage (from the repository root):
   python src/analysis/extract_skills.py build --split test      Output: skills/predictions/<split>/EXP01..EXP07.jsonl
   python src/analysis/extract_skills.py review-list             Output: skills/review/review_list.csv (Qwen on dev)
-  python src/analysis/extract_skills.py apply --config EXP07    Output: skills/posting_skills_<config>.csv
+  python src/analysis/extract_skills.py apply --config EXP06    Output: skills/posting_skills_<config>.csv
 
 Model predictions come from src/models/run_models.py: skills/predictions/<split>/qwen.jsonl and phobert.jsonl.
 For split icain the predictions of the paper are used (data/icain/predictions/qwen.jsonl, phobert.jsonl).
@@ -33,7 +33,7 @@ from collections import Counter, defaultdict
 
 import sys  # noqa: E402
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # src/ for common, icain_utils
-from common import (SPLIT_FILES, load_split, DATA_DIR, ICAIN_DIR, icain_utils, read_csv, read_jsonl, write_csv, write_jsonl,
+from common import (MAIN_CONFIG, SPLIT_FILES, load_split, DATA_DIR, ICAIN_DIR, icain_utils, read_csv, read_jsonl, write_csv, write_jsonl,
                     data_path, taxonomy_aliases, load_base_taxonomy)
 
 REVIEW_FILE = os.path.join(DATA_DIR, "skills", "review", "review_list.csv")
@@ -373,7 +373,7 @@ def main():
     a.add_argument("--split", dest="split", choices=["icain", "dev", "test"], required=True)
     sub.add_parser("review-list", help="list new skill names found by Qwen3-8B on the development set")
     b = sub.add_parser("apply", help="extract skills from every 2026 IT posting with one configuration")
-    b.add_argument("--config", dest="config", default="EXP07", choices=["EXP01", "EXP06", "EXP07"])
+    b.add_argument("--config", dest="config", default=MAIN_CONFIG, choices=["EXP01", "EXP06", "EXP07"])
     args = ap.parse_args()
     {"build": cmd_build, "review-list": cmd_review_list, "apply": cmd_apply}[args.cmd](args)
 

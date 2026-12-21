@@ -23,6 +23,10 @@ CODE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(CODE)
 DATA_DIR = os.environ.get("KLTN_DATA") or os.path.join(ROOT, "data", "job_postings_2026")
 PY = sys.executable
+sys.path.insert(0, CODE)
+from common import MAIN_CONFIG  # noqa: E402
+
+MAIN_SKILLS_FILE = f"posting_skills_{MAIN_CONFIG}.csv"
 
 
 def f(*parts):
@@ -111,14 +115,14 @@ STEPS = [
          ready=lambda: exists("skills", "gold", "gold_2026.jsonl") and exists("skills", "predictions", "test", "qwen.jsonl")
          and review_done(),
          done=lambda: exists("results", "scores_test.md")),
-    dict(code="extract_all", title="9. Extract skills from every posting (EXP07, and EXP01 for comparison)", kind="auto",
-         commands=[[PY, "analysis/extract_skills.py", "apply", "--config", "EXP07"],
+    dict(code="extract_all", title=f"9. Extract skills from every posting ({MAIN_CONFIG}, and EXP01 for comparison)", kind="auto",
+         commands=[[PY, "analysis/extract_skills.py", "apply", "--config", MAIN_CONFIG],
                    [PY, "analysis/extract_skills.py", "apply", "--config", "EXP01"]],
          ready=lambda: exists("processed", "it_postings_2026.jsonl"),
-         done=lambda: exists("skills", "posting_skills_EXP07.csv"),
+         done=lambda: exists("skills", MAIN_SKILLS_FILE),
          hint="Best run after step 7b so that the updated dictionary is used."),
     dict(code="skill_gap", title="10. Supply and demand gap, trends, same-period comparison, sensitivity", kind="auto",
-         commands=[[PY, "analysis/skill_gap.py"]], ready=lambda: exists("skills", "posting_skills_EXP07.csv"),
+         commands=[[PY, "analysis/skill_gap.py"]], ready=lambda: exists("skills", MAIN_SKILLS_FILE),
          done=lambda: exists("results", "skill_gap.csv")),
     dict(code="recommend", title="11. Training or hiring recommendations for the simulated company", kind="auto",
          commands=[[PY, "analysis/recommend.py"]], ready=lambda: exists("results", "skill_gap.csv"),
@@ -134,7 +138,7 @@ STEP_BY_CODE = {s["code"]: s for s in STEPS}
 # --------------------------------------------------------------------------- #
 TABLE_DESCRIPTIONS = {
     "postings.csv": "One row per 2026 IT posting (without the posting text): source, month, seniority, province, company.",
-    "posting_skills_EXP07.csv": "One row per (posting, skill) pair from the main configuration EXP07. Joins to postings on column id.",
+    MAIN_SKILLS_FILE: f"One row per (posting, skill) pair from the main configuration {MAIN_CONFIG}. Joins to postings on column id.",
     "demand.csv": "Demand for each skill: number and share of postings that mention it.",
     "demand_by_source.csv": "Demand for each skill, split by source.",
     "demand_by_level.csv": "Number of postings that mention each skill, by standardised seniority.",
@@ -164,12 +168,12 @@ def export_power_bi():
         w.writerow(["id", "source", "month", "seniority", "province", "company", "title", "url"])
         for t in postings:
             w.writerow([t.get(c) for c in columns])
-    sources = {"posting_skills_EXP07.csv": f("skills", "posting_skills_EXP07.csv")}
+    sources = {MAIN_SKILLS_FILE: f("skills", MAIN_SKILLS_FILE)}
     sources.update({name: f("results", name) for name in TABLE_DESCRIPTIONS
-                    if name not in ("postings.csv", "posting_skills_EXP07.csv")})
+                    if name not in ("postings.csv", MAIN_SKILLS_FILE)})
     L = ["# Power BI data dictionary", "",
          "Open Power BI Desktop, select Get data > Text/CSV and load each file in this folder (UTF-8 encoding).",
-         "Main relationship: postings[id] 1-n posting_skills_EXP07[id]. Skill tables join on column skill.", ""]
+         f"Main relationship: postings[id] 1-n {MAIN_SKILLS_FILE[:-4]}[id]. Skill tables join on column skill.", ""]
     for name, description in TABLE_DESCRIPTIONS.items():
         src = os.path.join(out, name) if name == "postings.csv" else sources.get(name)
         if not src or not os.path.exists(src):
