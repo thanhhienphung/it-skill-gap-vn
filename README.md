@@ -289,7 +289,7 @@ Every command can be resumed after an interruption. Postings with a prediction a
 - **Fixed models:** Qwen3-8B at revision `b968826d9c46dd6066d109eabc6255188de91218`, 4-bit NF4, `temperature = 0`, thinking mode off, at most 1,024 output tokens. This matches the ICAIN paper so that results are comparable.
 - **PhoBERT:** 8 epochs, learning rate 3e-5, batch size 16, maximum length 256 tokens, 5 seeds `[42, 13, 123, 7, 2024]`, plus a sliding window mode for long postings.
 - **Time-based split:** the development set has postings from January to August 2026. The test set has 100 postings from September to December 2026. The test set is locked with a SHA-256 hash and used only for the final scores. The dictionary and rules are changed only based on the development set.
-- **Fixed random seeds:** every sampling step uses a seed set in the code (seed 2026 for the test set, the development sample, the bootstrap and the simulated company).
+- **Fixed random seeds:** every sampling step uses a seed set in the code (seed 2026 for the test set, the bootstrap and the simulated company).
 - **Statistics:** 95% confidence intervals from 1,000 bootstrap samples. Pairs of configurations are compared on the same bootstrap samples.
 
 ## Data ethics
