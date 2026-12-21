@@ -29,6 +29,8 @@ Outputs are written to the data folder `KLTN_DATA` (default `data/job_postings_2
 | EXP06b | EXP06 without the names not yet reviewed |
 | EXP07 | EXP06 plus four extra rules for the AI and data group |
 
+The **main configuration** is the one used for the skill gap, the recommendations and Power BI (steps 9 to 12). It is set by `MAIN_CONFIG` in `src/common.py` and is **EXP06**: on the test set, EXP07 does not score higher than EXP06, so the simpler configuration is kept.
+
 ## Steps
 
 | Step | Code | Command | Runs | Main output |
@@ -37,7 +39,7 @@ Outputs are written to the data folder `KLTN_DATA` (default `data/job_postings_2
 | 7a | `review_list` | `extract_skills.py review-list` | Automatic | `skills/review/review_list.csv` |
 | 7b | `review` | Fill column `decision` in the review list | Manual | Reviewed list |
 | 8 | `evaluate` | `extract_skills.py build --split test`, then `evaluate.py score --split test` | Automatic | `results/scores_test.md`, `results/config_comparison_test.csv` |
-| 9 | `extract_all` | `extract_skills.py apply --config EXP07` and `--config EXP01` | Automatic | `skills/posting_skills_<config>.csv` |
+| 9 | `extract_all` | `extract_skills.py apply --config EXP06` (main configuration) and `--config EXP01` | Automatic | `skills/posting_skills_<config>.csv` |
 | 10 | `skill_gap` | `skill_gap.py` | Automatic | `results/skill_gap.csv`, `trends.csv`, `monthly_trends.csv`, `same_period_comparison.csv`, `gap_sensitivity.csv` |
 | 11 | `recommend` | `recommend.py` | Automatic | `results/pbi_recommendations.csv` and the other `pbi_*.csv` tables |
 | 12 | `power_bi` | `pipeline.py run power_bi` | Automatic | `results/power_bi/` with `data_dictionary.md` |
@@ -88,7 +90,7 @@ EXP01 gives the same micro-F1 as the paper (0.818). This check needs `data/icain
 
 ## Step 10: skill gap
 
-- **Demand:** share of 2026 IT postings that mention each skill, extracted with EXP07.
+- **Demand:** share of 2026 IT postings that mention each skill, extracted with the main configuration (EXP06).
 - **Supply:** share of GitHub developers in Vietnam who use each language or topic, from the GitHub Innovation Graph (first and second quarter of 2026). 50 of the 202 dictionary skills can be matched to GitHub (29 languages and 21 topics, see `configs/github_skill_mapping.csv`).
 - **Gap index:** demand share minus supply share, computed separately for languages and topics. A skill is **tight** when it is in the top 25% of the index and the index is positive.
 - **Trend:** second half of 2026 compared with the first half, with a 95% bootstrap confidence interval.

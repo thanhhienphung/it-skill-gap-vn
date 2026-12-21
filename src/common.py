@@ -27,6 +27,10 @@ import icain_utils  # noqa: E402  (taxonomy matching, BIO encoding and evaluatio
 CONFIG_DIR = os.path.join(REPO_ROOT, "configs")
 DATA_DIR = os.environ.get("KLTN_DATA") or os.path.join(REPO_ROOT, "data", "job_postings_2026")
 GITHUB_DIR = os.path.join(REPO_ROOT, "data", "github_innovation_graph")
+
+# Skill extraction configuration used for the gap analysis, the recommendations and Power BI.
+# EXP06 is chosen from the test set scores (results/scores_test.md).
+MAIN_CONFIG = "EXP06"
 ICAIN_DIR = os.path.join(REPO_ROOT, "data", "icain")
 
 CATEGORIES = icain_utils.CFG["CATEGORIES"]
