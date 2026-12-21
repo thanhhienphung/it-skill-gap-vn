@@ -96,12 +96,12 @@ STEPS = [
          done=lambda: exists("skills", "predictions", "test", "phobert.jsonl"),
          hint="Run notebooks/step5b_phobert_colab.ipynb, or python src/models/run_models.py phobert and "
               "phobert-sliding (see docs/models.md)."),
-    dict(code="annotate", title="6. Annotate the test set and build the gold labels", kind="manual",
+    dict(code="annotate", title="6. Review the test set labels and build the gold labels", kind="manual",
          ready=lambda: exists("evaluation", "label_studio_tasks.json"),
          done=lambda: exists("skills", "gold", "gold_2026.jsonl"),
-         hint="Label Studio: import evaluation/label_studio_config.xml and label_studio_tasks.json, annotate "
-              "independently, export JSON, run python src/analysis/evaluate.py gold --annotator1 a.json "
-              "--annotator2 b.json, resolve disagreements, then python src/analysis/evaluate.py gold --final c.json"),
+         hint="Run python src/processing/suggested_labels.py, review every suggested label in Label Studio "
+              "(configs/labelstudio_config.xml), export JSON, then python src/analysis/evaluate.py gold --final final.json "
+              "(see docs/analysis.md, step 6)"),
     dict(code="review_list", title="7a. List new skill names for review", kind="auto",
          commands=[[PY, "analysis/extract_skills.py", "review-list"]],
          ready=lambda: exists("skills", "predictions", "dev", "qwen.jsonl"),

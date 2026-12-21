@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Turn SUGGESTED labels (written per posting with the ICAIN annotation guideline) into a Label Studio file with
-pre-filled suggestions for the FIRST annotator to check and correct. The second annotator does NOT use this file and
-labels the raw text.
+pre-filled suggestions, to be reviewed and corrected in Label Studio. An optional second annotator labels the raw
+text without this file.
 
 Input : evaluation/suggestions/*.json   each file: {"<posting id>": [["<verbatim span>", "<group>"], ...], ...}
 Output: evaluation/label_studio_tasks_with_suggestions.json   (import into Label Studio, shown under Predictions)

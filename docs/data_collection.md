@@ -18,7 +18,7 @@ This guide covers how job postings are collected, cleaned, checked and split. St
 | `src/processing/merge_clean.py` | Merge every source, clean text, keep 2026 IT postings, merge duplicates, write statistics |
 | `src/processing/quality_check.py` | Check data quality against fixed thresholds (pass or fail) |
 | `src/processing/split_dataset.py` | Split the development set and the test set by time, lock the test set, write Label Studio tasks |
-| `src/processing/suggested_labels.py` | Add suggested labels to the Label Studio tasks for the first annotator to check |
+| `src/processing/suggested_labels.py` | Add suggested labels to the Label Studio tasks for review |
 
 ## Outputs
 

@@ -11,7 +11,7 @@ Outputs are written to the data folder `KLTN_DATA` (default `data/job_postings_2
 | File | Purpose |
 |---|---|
 | `src/analysis/extract_skills.py` | Build configurations EXP01 to EXP07, list new skill names for review, apply a configuration to every posting |
-| `src/analysis/evaluate.py` | Build gold labels from Label Studio, measure agreement between annotators, score configurations with bootstrap confidence intervals |
+| `src/analysis/evaluate.py` | Build gold labels from Label Studio, optionally measure agreement between two annotators, score configurations with bootstrap confidence intervals |
 | `src/analysis/skill_gap.py` | Demand, GitHub supply, gap index, trends, same-period comparison, sensitivity analysis |
 | `src/analysis/recommend.py` | Hiring or training recommendations for the simulated company in three scenarios |
 | `src/pipeline.py` | Step status, step runner and Power BI export |
@@ -35,7 +35,7 @@ The **main configuration** is the one used for the skill gap, the recommendation
 
 | Step | Code | Command | Runs | Main output |
 |---|---|---|---|---|
-| 6 | `annotate` | Label the test set in Label Studio, then `evaluate.py gold` | Manual | `skills/gold/gold_2026.jsonl` |
+| 6 | `annotate` | Review suggested labels in Label Studio, then `evaluate.py gold --final` | Manual | `skills/gold/gold_2026.jsonl` |
 | 7a | `review_list` | `extract_skills.py review-list` | Automatic | `skills/review/review_list.csv` |
 | 7b | `review` | Fill column `decision` in the review list | Manual | Reviewed list |
 | 8 | `evaluate` | `extract_skills.py build --split test`, then `evaluate.py score --split test` | Automatic | `results/scores_test.md`, `results/config_comparison_test.csv` |
@@ -48,19 +48,25 @@ Script paths are relative to `src/`. The automatic steps can also be run with `p
 
 ## Step 6: gold labels
 
-1. Build the Label Studio file with suggested labels: `python src/processing/suggested_labels.py`. It reads the suggested labels in `evaluation/suggestions/` and writes `evaluation/label_studio_tasks_with_suggestions.json`.
-2. The first annotator imports that file into Label Studio (interface in `configs/labelstudio_config.xml`) and checks and corrects every suggestion. The second annotator labels the plain text without suggestions. Measure their agreement:
+The gold labels follow the ICAIN annotation guideline: a skill is marked only when the posting names it, with the exact words of the posting and one of the six skill groups.
+
+1. Write suggested labels for each test posting into `evaluation/suggestions/`, then build the Label Studio file with the suggestions filled in:
 
    ```bash
-   python src/analysis/evaluate.py gold --annotator1 a.json --annotator2 b.json
+   python src/processing/suggested_labels.py
    ```
 
-   This writes `skills/gold/agreement.json` and lists every difference in `skills/gold/disagreements.csv`.
-3. After the differences are resolved, export the final labels and build the gold file:
+   This writes `evaluation/label_studio_tasks_with_suggestions.json`. Open it in Label Studio (interface in `configs/labelstudio_config.xml`).
+2. Review every posting in two passes: check each suggested skill against the guideline, then add, fix or remove labels.
+3. Export the final labels and build the gold file:
 
    ```bash
    python src/analysis/evaluate.py gold --final final.json
    ```
+
+   This writes `skills/gold/gold_2026.jsonl` (100 postings, 1,244 labelled skills). The test set is then locked and used only for the final scoring.
+
+If a second person labels the same postings without suggestions, `python src/analysis/evaluate.py gold --annotator1 a.json --annotator2 b.json` measures their agreement and lists every difference in `skills/gold/disagreements.csv`.
 
 ## Step 7: review new skill names
 
