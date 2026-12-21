@@ -1,0 +1,13 @@
+{
+  "id": "<username>/kltn-step5a-qwen",
+  "title": "kltn-step5a-qwen",
+  "code_file": "run_step5a.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": ["<username>/kltn-skill-gap-bundle"],
+  "competition_sources": [],
+  "kernel_sources": []
+}
