@@ -10,6 +10,11 @@
 # Model weights
 /models/
 
+# Kaggle run folders (see docs/run_on_kaggle.md)
+/kaggle_bundle/
+/kaggle_kernel/
+/kaggle_output/
+
 # Environments and generated files
 .venv/
 venv/

@@ -78,13 +78,14 @@ PhoBERT chỉ đọc tối đa 256 token mỗi lần. Tin năm 2026 dài hơn nh
 
 Bước kiểm tra trên bộ ICAIN xác nhận việc huấn luyện giống bài báo: micro-F1 trung bình của 5 seed trên bộ kiểm thử ICAIN cần gần 0,610.
 
-## Chạy trên Google Colab
+## Chạy khi máy không có GPU
 
-1. Chép kho lên Google Drive với cùng cấu trúc thư mục, chép trọng số vào `models/pretrained/`.
-2. Mở notebook của bước cần chạy trong Colab.
-3. Chọn **Runtime > Change runtime type > T4 GPU**.
-4. Chạy các ô từ trên xuống. Các ô đầu gắn Google Drive, cài thư viện và chạy `check`.
-5. Chép `data/job_postings_2026/skills/predictions/` về kho ở máy. Với bước 5b, chép thêm hai tệp `*_icain_check.json` trong `skills/models/`. Các mô hình đã huấn luyện để lại trên Drive.
+| Nền tảng | Bước | Hướng dẫn |
+|---|---|---|
+| Google Colab | 5a và 5b | [run_on_colab.vi.md](run_on_colab.vi.md) |
+| Kaggle | 5a | [run_on_kaggle.vi.md](run_on_kaggle.vi.md) |
+
+Cả hai hướng dẫn trình bày cách chuẩn bị, các lệnh cần chạy, cách xử lý khi phiên bị dừng và cách chép kết quả về máy.
 
 ## Chạy tiếp khi bị ngắt
 
