@@ -289,7 +289,7 @@ Mọi lệnh chạy tiếp được sau khi bị ngắt. Tin đã có dự đoá
 - **Mô hình cố định:** Qwen3-8B tại revision `b968826d9c46dd6066d109eabc6255188de91218`, nén 4-bit NF4, `temperature = 0`, tắt chế độ suy luận, tối đa 1.024 token đầu ra. Cấu hình này giữ đúng như bài báo ICAIN để kết quả so sánh được.
 - **PhoBERT:** 8 epoch, learning rate 3e-5, batch 16, độ dài tối đa 256 token, 5 seed `[42, 13, 123, 7, 2024]`, có thêm chế độ cửa sổ trượt cho tin dài.
 - **Chia dữ liệu theo thời gian:** tập phát triển gồm tin tháng 1 đến tháng 8/2026. Bộ kiểm thử gồm 100 tin tháng 9 đến tháng 12/2026, được khóa bằng mã SHA-256 và chỉ dùng cho lần chấm điểm cuối. Từ điển và quy tắc chỉ được điều chỉnh trên tập phát triển.
-- **Ngẫu nhiên có kiểm soát:** mọi bước lấy mẫu dùng seed cố định trong mã nguồn (seed 2026 cho bộ kiểm thử, mẫu tập phát triển, bootstrap và công ty giả lập).
+- **Ngẫu nhiên có kiểm soát:** mọi bước lấy mẫu dùng seed cố định trong mã nguồn (seed 2026 cho bộ kiểm thử, bootstrap và công ty giả lập).
 - **Thống kê:** khoảng tin cậy 95% bằng 1.000 mẫu bootstrap. Các cặp cấu hình được so sánh trên cùng các mẫu bootstrap.
 
 ## Đạo đức dữ liệu
