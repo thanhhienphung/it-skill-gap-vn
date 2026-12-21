@@ -78,13 +78,14 @@ Outputs:
 
 The ICAIN check confirms that training matches the paper: the mean micro-F1 of the 5 seeds on the ICAIN test set should be close to 0.610.
 
-## Running on Google Colab
+## Running without a local GPU
 
-1. Copy the repository to Google Drive with the same folders, and the weights to `models/pretrained/`.
-2. Open the notebook of the step in Colab.
-3. Select **Runtime > Change runtime type > T4 GPU**.
-4. Run the cells from top to bottom. The first cells mount Google Drive, install the libraries and run `check`.
-5. Copy `data/job_postings_2026/skills/predictions/` back to your local repository. For step 5b, also copy the two `*_icain_check.json` files from `skills/models/`. The trained models stay on Drive.
+| Platform | Steps | Guide |
+|---|---|---|
+| Google Colab | 5a and 5b | [run_on_colab.md](run_on_colab.md) |
+| Kaggle | 5a | [run_on_kaggle.md](run_on_kaggle.md) |
+
+Both guides cover setup, the commands to run, what to do when a session stops and how to copy the results back to your computer.
 
 ## Resuming
 
