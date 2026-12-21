@@ -159,7 +159,7 @@ Each step has a short code for `python src/pipeline.py run <code>`:
 | 4 | `lock_test_set` | Select and lock the test set of about 100 postings | `processing/split_dataset.py` | Once, with `--confirm` |
 | 5a | `qwen` | Extract skills with Qwen3-8B (zero-shot) | `models/run_models.py` | GPU: [Colab](docs/run_on_colab.md) or [Kaggle](docs/run_on_kaggle.md) |
 | 5b | `phobert` | Fine-tune PhoBERT and extract skills | `models/run_models.py` | GPU recommended: [Colab](docs/run_on_colab.md) |
-| 6 | `annotate` | Label the test set and build the gold labels | `analysis/evaluate.py` | Manual (Label Studio) |
+| 6 | `annotate` | Review the suggested labels of the test set and build the gold labels | `analysis/evaluate.py` | Manual (Label Studio) |
 | 7a | `review_list` | List new skill names found on the development set | `analysis/extract_skills.py` | Automatic |
 | 7b | `review` | Mark each new skill name as correct or wrong | `skills/review/review_list.csv` | Manual |
 | 8 | `evaluate` | Score EXP01 to EXP07 with bootstrap confidence intervals | `analysis/evaluate.py` | Automatic |

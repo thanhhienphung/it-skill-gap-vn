@@ -8,8 +8,8 @@
     within each source, across months. The set is LOCKED and used once for the final scoring.
   - September to December postings that are not in the test set are not part of the development set. They are used
     only for the demand analysis.
-- Writes Label Studio tasks with the raw text and NO pre-filled labels (unlike the ICAIN paper), so that two
-  annotators label independently.
+- Writes Label Studio tasks with the raw text and no pre-filled labels. Suggested labels are added in a separate
+  file by processing/suggested_labels.py.
 
 Usage: python src/processing/split_dataset.py [--n 100] [--seed 2026]
 """

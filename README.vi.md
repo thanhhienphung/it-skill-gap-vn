@@ -159,7 +159,7 @@ Mỗi bước có một mã ngắn để chạy bằng `python src/pipeline.py r
 | 4 | `lock_test_set` | Chọn và khóa bộ kiểm thử khoảng 100 tin | `processing/split_dataset.py` | Một lần, kèm `--confirm` |
 | 5a | `qwen` | Trích xuất kỹ năng bằng Qwen3-8B (zero-shot) | `models/run_models.py` | GPU: [Colab](docs/run_on_colab.vi.md) hoặc [Kaggle](docs/run_on_kaggle.vi.md) |
 | 5b | `phobert` | Huấn luyện PhoBERT và trích xuất kỹ năng | `models/run_models.py` | Nên dùng GPU: [Colab](docs/run_on_colab.vi.md) |
-| 6 | `annotate` | Gán nhãn bộ kiểm thử và lập đáp án | `analysis/evaluate.py` | Thủ công (Label Studio) |
+| 6 | `annotate` | Rà soát nhãn gợi ý của bộ kiểm thử và lập đáp án | `analysis/evaluate.py` | Thủ công (Label Studio) |
 | 7a | `review_list` | Lập danh sách tên kỹ năng mới tìm thấy trên tập phát triển | `analysis/extract_skills.py` | Tự động |
 | 7b | `review` | Duyệt từng tên kỹ năng mới là đúng hay sai | `skills/review/review_list.csv` | Thủ công |
 | 8 | `evaluate` | Chấm điểm EXP01 đến EXP07, khoảng tin cậy bootstrap | `analysis/evaluate.py` | Tự động |

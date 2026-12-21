@@ -18,7 +18,7 @@ Tài liệu này mô tả cách thu thập, làm sạch, kiểm tra và chia d�
 | `src/processing/merge_clean.py` | Hợp nhất mọi nguồn, làm sạch, giữ tin IT 2026, gom tin trùng, lập thống kê |
 | `src/processing/quality_check.py` | Kiểm tra chất lượng dữ liệu theo ngưỡng định trước (đạt hoặc chưa đạt) |
 | `src/processing/split_dataset.py` | Chia tập phát triển và bộ kiểm thử theo thời gian, khóa bộ kiểm thử, xuất tệp Label Studio |
-| `src/processing/suggested_labels.py` | Đưa nhãn gợi ý vào tệp Label Studio để người gán nhãn thứ nhất rà soát |
+| `src/processing/suggested_labels.py` | Đưa nhãn gợi ý vào tệp Label Studio để rà soát |
 
 ## Đầu ra
 

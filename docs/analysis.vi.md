@@ -11,7 +11,7 @@ Tài liệu này mô tả các bước sau khi đã chạy mô hình ở bước
 | Tệp | Chức năng |
 |---|---|
 | `src/analysis/extract_skills.py` | Tạo các cấu hình EXP01 đến EXP07, lập danh sách tên kỹ năng mới cần duyệt, áp một cấu hình cho mọi tin |
-| `src/analysis/evaluate.py` | Lập đáp án từ Label Studio, đo độ đồng thuận giữa hai người gán nhãn, chấm điểm các cấu hình kèm khoảng tin cậy bootstrap |
+| `src/analysis/evaluate.py` | Lập đáp án từ Label Studio, có thể đo độ đồng thuận nếu có hai người gán nhãn, chấm điểm các cấu hình kèm khoảng tin cậy bootstrap |
 | `src/analysis/skill_gap.py` | Cầu, cung từ GitHub, chỉ số khoảng cách, xu hướng, so sánh cùng kỳ, phân tích độ nhạy |
 | `src/analysis/recommend.py` | Khuyến nghị tuyển hay đào tạo cho công ty giả lập theo ba kịch bản |
 | `src/pipeline.py` | Trạng thái từng bước, chạy bước và xuất bảng Power BI |
@@ -35,7 +35,7 @@ Tài liệu này mô tả các bước sau khi đã chạy mô hình ở bước
 
 | Bước | Mã bước | Lệnh | Cách chạy | Đầu ra chính |
 |---|---|---|---|---|
-| 6 | `annotate` | Gán nhãn bộ kiểm thử trên Label Studio, sau đó `evaluate.py gold` | Thủ công | `skills/gold/gold_2026.jsonl` |
+| 6 | `annotate` | Rà soát nhãn gợi ý trên Label Studio, sau đó `evaluate.py gold --final` | Thủ công | `skills/gold/gold_2026.jsonl` |
 | 7a | `review_list` | `extract_skills.py review-list` | Tự động | `skills/review/review_list.csv` |
 | 7b | `review` | Điền cột `decision` trong danh sách duyệt | Thủ công | Danh sách đã duyệt |
 | 8 | `evaluate` | `extract_skills.py build --split test`, sau đó `evaluate.py score --split test` | Tự động | `results/scores_test.md`, `results/config_comparison_test.csv` |
@@ -48,19 +48,25 @@ Tài liệu này mô tả các bước sau khi đã chạy mô hình ở bước
 
 ## Bước 6: lập đáp án
 
-1. Tạo tệp Label Studio có nhãn gợi ý: `python src/processing/suggested_labels.py`. Lệnh này đọc nhãn gợi ý trong `evaluation/suggestions/` và ghi ra `evaluation/label_studio_tasks_with_suggestions.json`.
-2. Người gán nhãn thứ nhất nạp tệp đó vào Label Studio (giao diện trong `configs/labelstudio_config.xml`), rà soát và sửa từng nhãn gợi ý. Người thứ hai gán nhãn trên văn bản gốc, không có gợi ý. Đo độ đồng thuận:
+Đáp án theo hướng dẫn gán nhãn của ICAIN: chỉ đánh dấu kỹ năng khi tin tuyển dụng nêu tên, giữ nguyên chữ trong tin và gán vào một trong sáu nhóm kỹ năng.
+
+1. Ghi nhãn gợi ý cho từng tin của bộ kiểm thử vào `evaluation/suggestions/`, sau đó tạo tệp Label Studio có sẵn nhãn gợi ý:
 
    ```bash
-   python src/analysis/evaluate.py gold --annotator1 a.json --annotator2 b.json
+   python src/processing/suggested_labels.py
    ```
 
-   Lệnh này ghi `skills/gold/agreement.json` và liệt kê mọi chỗ khác nhau trong `skills/gold/disagreements.csv`.
-3. Sau khi thống nhất các chỗ khác nhau, xuất nhãn cuối cùng và lập tệp đáp án:
+   Lệnh này ghi ra `evaluation/label_studio_tasks_with_suggestions.json`. Mở tệp này trong Label Studio (giao diện trong `configs/labelstudio_config.xml`).
+2. Rà soát từng tin qua hai lượt: đối chiếu từng kỹ năng gợi ý với hướng dẫn, rồi thêm, sửa hoặc bỏ nhãn.
+3. Xuất nhãn cuối cùng và lập tệp đáp án:
 
    ```bash
    python src/analysis/evaluate.py gold --final final.json
    ```
+
+   Lệnh này ghi `skills/gold/gold_2026.jsonl` (100 tin, 1.244 lượt kỹ năng). Sau đó bộ kiểm thử được khóa và chỉ dùng cho lần chấm điểm cuối.
+
+Nếu có thêm một người gán nhãn độc lập trên văn bản gốc, lệnh `python src/analysis/evaluate.py gold --annotator1 a.json --annotator2 b.json` đo độ đồng thuận và liệt kê mọi chỗ khác nhau trong `skills/gold/disagreements.csv`.
 
 ## Bước 7: duyệt tên kỹ năng mới
 
