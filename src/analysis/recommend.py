@@ -124,14 +124,14 @@ def decide(cfg, staff, related, skill, n_needed, level, needed_in, tight, used):
     if not cand:
         if tight is None:
             return dict(res, n_hired=short, recommendation="Hire / Hire early",
-                        rule="R5/R6: nobody can be trained up, and without supply data it is unknown whether "
-                             "the market is tight"), []
+                        rule="R5/R6: nobody is available to be trained up, and without supply data it is unknown "
+                             "whether the market is tight"), []
         if tight:
             return dict(res, n_hired=short, recommendation="Hire early",
-                        rule="R6: nobody can be trained up and the market is tight: hire early and accept a higher "
-                             "cost, short-term outsourcing is possible"), []
+                        rule="R6: nobody is available to be trained up and the market is tight: hire early and accept "
+                             "a higher cost, short-term outsourcing is possible"), []
         return dict(res, n_hired=short, recommendation="Hire",
-                    rule="R5: nobody can be trained up, the market is not tight"), []
+                    rule="R5: nobody is available to be trained up, the market is not tight"), []
     # Training time and cost follow the slowest person in the selected group
     per_level_cfg = cfg["training_months_per_level"]
     per_level = per_level_cfg.get(CATEGORY_OF[skill], per_level_cfg["default"]) \
@@ -156,8 +156,20 @@ def scenario_recommendations(cfg, staff, related, sc_id, market):
     sc = cfg["scenario"][sc_id]
     w = cfg["priority_weights"]
     no_market = market.get("no_market", False)
+
+    def priority(skill, n_needed, level):
+        """Priority score (section 3.7.2). It does not depend on who is trained for the other skills."""
+        n_ok = staff[(staff.skill == skill) & (staff.level >= level)].employee_id.nunique()
+        tightness = market["tightness_01"].get(skill, 0.5) if skill in market["tight"] and not no_market else 0.5
+        return (w["internal_gap"] * max(0, n_needed - n_ok) / n_needed + w["tightness"] * tightness
+                + w["trend"] * TREND_SCORE[market["trend"].get(skill, "unclear")])
+
+    # One person is trained for one skill only. Skills with a higher priority score choose first; on a tie, the
+    # skill needed earlier, then the order in the configuration file.
+    position = {n[0]: i for i, n in enumerate(sc["demand"])}
+    ordered = sorted(sc["demand"], key=lambda n: (-round(priority(n[0], n[1], n[2]), 6), n[3], position[n[0]]))
     rows, used = [], set()
-    for skill, n_needed, level, needed_in in sc["demand"]:
+    for skill, n_needed, level, needed_in in ordered:
         has_supply = skill in market["tight"]
         if no_market:
             tight = False
@@ -177,9 +189,7 @@ def scenario_recommendations(cfg, staff, related, sc_id, market):
             res, used_now = decide(cfg, staff, related, skill, n_needed, level, needed_in, tight, set(used))
             caution = ""
         used |= set(used_now)
-        internal_gap = res["n_short"] / n_needed
-        tightness = 0.5 if (tight is None or no_market) else market["tightness_01"].get(skill, 0.5)
-        score = w["internal_gap"] * internal_gap + w["tightness"] * tightness + w["trend"] * TREND_SCORE[trend]
+        score = priority(skill, n_needed, level)
         market_txt = ("market data not used" if no_market else
                       ("no supply data" if tight is None else
                        f"market {'tight' if tight else 'not tight'} (index {market['gap_index'][skill]:+.3f})")
@@ -195,6 +205,7 @@ def scenario_recommendations(cfg, staff, related, sc_id, market):
                          category_name=CATEGORY_LABELS[CATEGORY_OF[skill]], type="project_need", n_needed=n_needed,
                          required_level=level, needed_in_months=needed_in, tight=("" if tight is None else tight),
                          trend=trend, priority_score=round(score, 3), explanation=explanation, caution=caution))
+    rows.sort(key=lambda r: position[r["skill"]])
     # Skills the market needs without a current project: monitor or not a priority (last two rows of Table 3.7)
     project_skills = {n[0] for n in sc["demand"]}
     demand = pd.read_csv(data_path("results", "demand.csv"), encoding="utf-8-sig")
@@ -303,11 +314,15 @@ def main():
             changed_under[k].append(name)
         for sc_id in cfg["scenario"]:
             ck = [k for k in common_keys if k[0] == sc_id]
+            # Skills without a project (monitor / not a priority) depend on the trend only, so the stability of the
+            # recommendations is measured on the skills the projects need.
+            pk = [k for k in ck if main_by_key[k]["type"] == "project_need"]
+            n_changed = sum(1 for k in changed if k in pk)
             a = pd.Series([main_by_key[k]["priority_score"] for k in ck]).rank()
             b = pd.Series([m[k]["priority_score"] for k in ck]).rank()
             sens.append({"variant": name, "scenario": sc_id, "n_skills": len(ck),
-                         "share_same_recommendation": round(1 - sum(1 for k in changed if k[0] == sc_id)
-                                                            / max(1, len(ck)), 3),
+                         "n_project_skills": len(pk), "n_project_changed": n_changed,
+                         "share_same_recommendation": round(1 - n_changed / max(1, len(pk)), 3),
                          "spearman_priority": round(a.corr(b), 3) if len(ck) > 2 else None,
                          "skills_changed": "; ".join(f"{k[1]}: {main_by_key[k]['recommendation']} to "
                                                      f"{m[k]['recommendation']}" for k in changed if k[0] == sc_id)})
