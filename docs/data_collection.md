@@ -96,7 +96,7 @@ This writes `data/raw_index.csv` with one line per raw record: source, posting I
 
 ### Collection rules
 
-- Read `robots.txt` and skip every disallowed path.
+- `crawl.py` (eight Vietnamese sites) reads `robots.txt` and skips every disallowed path. `jobspy_collect.py` (Indeed, LinkedIn) has no such check.
 - Use one thread. Wait 4 seconds between requests (7 seconds for TopCV) plus a random extra delay. Wait and retry on HTTP 429.
 - `crawl.py` states its research purpose in the User-Agent.
 - Remove emails, phone numbers and contact lines **before storage**. Contact names are not stored.

@@ -33,7 +33,7 @@ This repository contains the code of a master's thesis at the University of Econ
 
 Software companies often choose between hiring and training without data about the job market. This project builds that data from job postings, in five stages:
 
-1. **Collect** IT job postings published in Vietnam in 2026 from ten job sites, following the rules in `robots.txt` and sending requests slowly.
+1. **Collect** IT job postings published in Vietnam in 2026 from ten job sites, sending requests slowly. Eight Vietnamese sites are read by the project's crawler, which follows `robots.txt`. Indeed and LinkedIn are collected with the JobSpy library.
 2. **Clean** the postings: keep IT jobs, merge duplicates across sites, remove contact details, and use one name for each job level and each location.
 3. **Extract skills** from each posting. The main method combines a skill dictionary, the large language model Qwen3-8B and filtering rules. It is compared with the PhoBERT model on a locked test set.
 4. **Measure the skill gap**: demand comes from job postings, supply comes from the GitHub Innovation Graph. The analysis adds monthly trends, a same-period comparison with 2025 and a sensitivity analysis.
@@ -298,7 +298,8 @@ The local computer and Google Drive keep **the same folder structure** as this r
 
 ## Data ethics
 
-- Only public job postings are collected. The crawler reads and follows `robots.txt`, uses one thread with randomised pauses between requests, and states its research purpose in the User-Agent. It does not bypass anti-bot protection.
+- Only public job postings are collected. For the eight Vietnamese sites, the crawler reads and follows `robots.txt`, uses one thread with randomised pauses between requests, and states its research purpose in the User-Agent. It does not bypass anti-bot protection.
+- Indeed and LinkedIn postings are collected with the JobSpy library, without the `robots.txt` check above. LinkedIn's terms do not allow automated collection. This is a known limitation of the data. Removing the LinkedIn postings (249 of 4,907) does not change the list of tight skills.
 - Emails, phone numbers and contact lines of recruiters are removed **before storage**. Contact names are not stored.
 - The text of the job postings is not published in this repository. Only the record index and aggregated results are published.
 - The company in the recommendations is simulated. All cost and time figures in `configs/simulated_company.json` are assumptions.

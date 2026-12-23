@@ -96,7 +96,7 @@ Lệnh này tạo `data/raw_index.csv`, mỗi bản ghi thô một dòng gồm n
 
 ### Nguyên tắc thu thập
 
-- Đọc `robots.txt` và bỏ qua mọi đường dẫn bị cấm.
+- `crawl.py` (tám trang trong nước) đọc `robots.txt` và bỏ qua mọi đường dẫn bị cấm. `jobspy_collect.py` (Indeed, LinkedIn) không có bước này.
 - Một luồng. Giãn cách 4 giây giữa các lần truy cập (TopCV 7 giây) cộng thêm một khoảng ngẫu nhiên. Tự chờ và thử lại khi gặp lỗi 429.
 - `crawl.py` ghi rõ mục đích nghiên cứu trong User-Agent.
 - Xóa email, số điện thoại và dòng liên hệ **trước khi lưu**. Không lưu tên người liên hệ.
