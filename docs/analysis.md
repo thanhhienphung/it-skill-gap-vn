@@ -85,6 +85,20 @@ python src/analysis/evaluate.py score --split test --bootstrap 1000
 
 Each configuration gets precision, recall, micro-F1 and macro-F1 with 95% confidence intervals from 1,000 bootstrap samples. Pairs of configurations are compared on the same bootstrap samples. `--provisional` scores against the unreviewed suggested labels instead. Its output files get the suffix `_provisional` and are not reported.
 
+**Names that look like ordinary words.** The ICAIN matcher reads the "c" of the Vietnamese word "các" as the language C, "khoa học máy tính" (computer science) as Machine Learning and "assembly line" as the Assembly language. `src/analysis/name_matching.py` adds checks for these names. Option `--matching` selects the matcher:
+
+| `--matching` | Used for | Result |
+|---|---|---|
+| `icain` (default of `build`) | Comparison of EXP01 to EXP07, reproduction of the ICAIN paper | `results/scores_test.md` |
+| `checked` (default of `apply`) | Skill gap, recommendations, Power BI | `results/scores_test_checked.md` |
+
+```bash
+python src/analysis/extract_skills.py build --split test --matching checked
+python src/analysis/evaluate.py score --split test --matching checked
+```
+
+Micro-F1 of EXP06 rises from 0.755 to 0.786, and EXP01 on the 286 ICAIN postings from 0.818 to 0.857. The rules were written on the development set, after the first scoring.
+
 **Check against the ICAIN paper:**
 
 ```bash
@@ -96,7 +110,7 @@ EXP01 gives the same micro-F1 as the paper (0.818). This check needs `data/icain
 
 ## Step 10: skill gap
 
-- **Demand:** share of 2026 IT postings that mention each skill, extracted with the main configuration (EXP06).
+- **Demand:** share of 2026 IT postings that mention each skill, extracted with the main configuration (EXP06, `--matching checked`). Qwen3-8B has not been run on every posting, so this step uses only the dictionary updated after the review.
 - **Supply:** share of GitHub developers in Vietnam who use each language or topic, from the GitHub Innovation Graph (first and second quarter of 2026). 50 of the 202 dictionary skills can be matched to GitHub (29 languages and 21 topics, see `configs/github_skill_mapping.csv`).
 - **Gap index:** demand share minus supply share, computed separately for languages and topics. A skill is **tight** when it is in the top 25% of the index and the index is positive.
 - **Trend:** second half of 2026 compared with the first half, with a 95% bootstrap confidence interval.

@@ -23,6 +23,11 @@ Configurations (thesis table 3.5):
           flagged "pending_review".
   EXP06b = EXP06 without unreviewed names (secondary report)
   EXP07 = EXP06 plus four rules for the AI and data group (thesis section 3.4.3)
+
+Dictionary matching (--matching):
+  icain   : the matcher of the ICAIN paper. Used for the comparison of EXP01 to EXP07 (default of build)
+  checked : name_matching.py, with checks for names that look like ordinary words. Used for the gap analysis
+            (default of apply). build writes to skills/predictions/<split>_checked/
 """
 import argparse
 import copy
@@ -35,6 +40,9 @@ import sys  # noqa: E402
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # src/ for common, icain_utils
 from common import (MAIN_CONFIG, SPLIT_FILES, load_split, DATA_DIR, ICAIN_DIR, icain_utils, read_csv, read_jsonl, write_csv, write_jsonl,
                     data_path, taxonomy_aliases, load_base_taxonomy)
+import name_matching
+
+MATCHERS = {"icain": icain_utils.gazetteer_match, "checked": name_matching.match}
 
 REVIEW_FILE = os.path.join(DATA_DIR, "skills", "review", "review_list.csv")
 
@@ -239,9 +247,10 @@ def normalize_new(x):
     return y
 
 
-def build_configurations(doc, gaz1, a2c1, gaz2, a2c2, blocked, qwen_predictions, phobert_predictions):
+def build_configurations(doc, gaz1, a2c1, gaz2, a2c2, blocked, qwen_predictions, phobert_predictions,
+                         match=icain_utils.gazetteer_match):
     text = doc["text"]
-    dict_ents = icain_utils.gazetteer_match(text, gaz1)
+    dict_ents = match(text, gaz1)
     out = {"EXP01": dict_ents}
     qwen = None if qwen_predictions is None else qwen_predictions.get(doc["id"], [])
     if phobert_predictions is not None:
@@ -255,7 +264,7 @@ def build_configurations(doc, gaz1, a2c1, gaz2, a2c2, blocked, qwen_predictions,
     new_verbatim = [x for x in new if appears_verbatim(text, x)]
     out["EXP05"] = dict_ents + new_verbatim
     # EXP06: dictionary version 2 plus new skills (verbatim check passed) that are not in dictionary 2 and not blocked
-    dict2_ents = icain_utils.gazetteer_match(text, gaz2)
+    dict2_ents = match(text, gaz2)
     new2 = []
     for x in remove_overlaps(dict2_ents, new_verbatim):
         key_t, key_c = x["text"].strip().lower(), x["canonical"].strip().lower()
@@ -280,10 +289,12 @@ def cmd_build(args):
           f"PhoBERT: {'yes' if phobert else 'MISSING'} | review: {len(added)} added, {len(blocked)} blocked")
     results = defaultdict(list)
     for d in docs:
-        for config, ents in build_configurations(d, gaz1, a2c1, gaz2, a2c2, blocked, qwen, phobert).items():
+        for config, ents in build_configurations(d, gaz1, a2c1, gaz2, a2c2, blocked, qwen, phobert,
+                                                  MATCHERS[args.matching]).items():
             results[config].append({"id": d["id"], "entities": ents})
+    folder = args.split + ("_checked" if args.matching == "checked" else "")
     for config, rows in sorted(results.items()):
-        write_jsonl(rows, data_path("skills", "predictions", args.split, f"{config}.jsonl"))
+        write_jsonl(rows, data_path("skills", "predictions", folder, f"{config}.jsonl"))
         print(f"  {config}: {sum(len(r['entities']) for r in rows)} skill mentions")
     json.dump(tax2, open(data_path("skills", "skill_dictionary_v2.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
@@ -345,17 +356,18 @@ def cmd_apply(args):
     gaz = icain_utils.build_gazetteer(tax)
     qwen_all = load_predictions("all", "qwen") if args.config in ("EXP06", "EXP07") else None
     a2c = taxonomy_aliases(tax)
+    category = {canon: cat for cat, skills in tax.items() for canon in skills}  # one category per skill
     rows = []
     for d in docs:
         text = d["text"]
-        ents = icain_utils.gazetteer_match(text, gaz)
+        ents = MATCHERS[args.matching](text, gaz)
         if qwen_all is not None:  # Qwen was run on every posting: add unreviewed new skills (verbatim check passed)
             new = [normalize_new(x) for x in icain_utils.repair_offsets(text, [dict(x) for x in qwen_all.get(d["id"], [])])
                    if is_new_skill(x, a2c) and appears_verbatim(text, x)]
             ents += [x for x in remove_overlaps(ents, new) if x["canonical"].lower() not in blocked and x["text"].lower() not in blocked]
         if args.config == "EXP07":
             ents = filter_generic_ai(text, add_ai_skills(text, ents))
-        for canon, cat in sorted({(x["canonical"], x.get("category", "UNK")) for x in ents}):
+        for canon, cat in sorted({(x["canonical"], category.get(x["canonical"], x.get("category", "UNK"))) for x in ents}):
             rows.append({"id": d["id"], "source": d.get("source"), "month": d.get("estimated_month"),
                          "seniority": d.get("seniority_std") or d.get("seniority"), "province": d.get("province"),
                          "skill": canon, "category": cat})
@@ -371,9 +383,11 @@ def main():
     sub = ap.add_subparsers(dest="cmd", required=True)
     a = sub.add_parser("build", help="write EXP01 to EXP07 predictions for one split")
     a.add_argument("--split", dest="split", choices=["icain", "dev", "test"], required=True)
+    a.add_argument("--matching", choices=sorted(MATCHERS), default="icain", help="dictionary matcher")
     sub.add_parser("review-list", help="list new skill names found by Qwen3-8B on the development set")
     b = sub.add_parser("apply", help="extract skills from every 2026 IT posting with one configuration")
     b.add_argument("--config", dest="config", default=MAIN_CONFIG, choices=["EXP01", "EXP06", "EXP07"])
+    b.add_argument("--matching", choices=sorted(MATCHERS), default="checked", help="dictionary matcher")
     args = ap.parse_args()
     {"build": cmd_build, "review-list": cmd_review_list, "apply": cmd_apply}[args.cmd](args)
 

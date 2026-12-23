@@ -111,7 +111,9 @@ STEPS = [
          hint="Open skills/review/review_list.csv and set column decision to correct or wrong on every row."),
     dict(code="evaluate", title="8. Score EXP01 to EXP07 on the test set", kind="auto",
          commands=[[PY, "analysis/extract_skills.py", "build", "--split", "test"],
-                   [PY, "analysis/evaluate.py", "score", "--split", "test"]],
+                   [PY, "analysis/evaluate.py", "score", "--split", "test"],
+                   [PY, "analysis/extract_skills.py", "build", "--split", "test", "--matching", "checked"],
+                   [PY, "analysis/evaluate.py", "score", "--split", "test", "--matching", "checked"]],
          ready=lambda: exists("skills", "gold", "gold_2026.jsonl") and exists("skills", "predictions", "test", "qwen.jsonl")
          and review_done(),
          done=lambda: exists("results", "scores_test.md")),

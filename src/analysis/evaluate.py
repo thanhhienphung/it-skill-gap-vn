@@ -111,7 +111,8 @@ def cmd_score(args):
     text_by_id = {d["id"]: d["text"] for d in gold_docs}
     ids = sorted(gold)
     seen = set(taxonomy_aliases(load_base_taxonomy()))  # skills "in the base dictionary"
-    pred_dir = data_path("skills", "predictions", args.split, "x")[:-1]
+    checked = "_checked" if args.matching == "checked" else ""
+    pred_dir = data_path("skills", "predictions", args.split + checked, "x")[:-1]
     configs = [c for c in CONFIG_ORDER if os.path.exists(os.path.join(pred_dir, f"{c}.jsonl"))]
     pred = {c: {d["id"]: d["entities"] for d in read_jsonl(os.path.join(pred_dir, f"{c}.jsonl"))} for c in configs}
 
@@ -160,7 +161,7 @@ def cmd_score(args):
                                     "metric": {"micro": "Micro-F1", "macro": "Macro-F1", "p": "Precision"}[metric],
                                     "mean_difference": round(sum(d) / len(d), 4), "ci95": f"{lo:.3f}-{hi:.3f}",
                                     "conclusion": "clear difference" if lo > 0 or hi < 0 else "no clear difference"})
-    suffix = "_provisional" if args.provisional else ""
+    suffix = checked + ("_provisional" if args.provisional else "")
     write_csv(rows, data_path("results", f"scores_{args.split}{suffix}.csv"))
     write_csv(comparisons, data_path("results", f"config_comparison_{args.split}{suffix}.csv"))
     L = [f"# Scores: split {args.split} ({len(ids)} postings, {args.bootstrap} bootstrap samples)", ""] + (
@@ -187,6 +188,8 @@ def main():
     a.add_argument("--final", help="Label Studio JSON export after disagreements are resolved")
     b = sub.add_parser("score", help="score every configuration found in skills/predictions/<split>/")
     b.add_argument("--split", choices=["icain", "test"], required=True)
+    b.add_argument("--matching", choices=["icain", "checked"], default="icain",
+                   help="dictionary matcher used by extract_skills.py build (checked: files with the _checked suffix)")
     b.add_argument("--bootstrap", type=int, default=1000, help="number of bootstrap samples")
     b.add_argument("--provisional", action="store_true",
                    help="score against unreviewed suggested labels (output files get the _provisional suffix)")

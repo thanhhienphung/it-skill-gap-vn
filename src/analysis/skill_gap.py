@@ -251,6 +251,7 @@ def main():
     trend.to_csv(data_path("results", "trends.csv"), index=False, encoding="utf-8-sig")
 
     # ---- 4. Near same-period comparison: VietJobs 2025 versus TopCV July to October 2026 (section 3.3.2) ----
+    import name_matching
     from extract_skills import add_ai_skills, load_review_decisions, filter_generic_ai, updated_taxonomy
     from common import load_base_taxonomy
     vj = read_jsonl(os.path.join(ICAIN_DIR, "it_subset.jsonl"))
@@ -260,7 +261,7 @@ def main():
     rows = []
     for d in vj:
         text = f"{d.get('job_title') or ''}\n{d.get('text') or ''}"
-        ents = icain_utils.gazetteer_match(text, gaz)
+        ents = name_matching.match(text, gaz)
         if args.config == "EXP07":
             ents = filter_generic_ai(text, add_ai_skills(text, ents))
         rows += [{"id": "vj:" + d["id"], "skill": s} for s in {e["canonical"] for e in ents}]

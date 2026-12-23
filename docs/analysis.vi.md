@@ -85,6 +85,20 @@ python src/analysis/evaluate.py score --split test --bootstrap 1000
 
 Mỗi cấu hình có precision, recall, micro-F1 và macro-F1, kèm khoảng tin cậy 95% từ 1.000 mẫu bootstrap. Các cặp cấu hình được so sánh trên cùng các mẫu bootstrap. Tùy chọn `--provisional` chấm theo nhãn gợi ý chưa rà soát. Tệp kết quả của tùy chọn này có hậu tố `_provisional` và không dùng để báo cáo.
 
+**Tránh nhầm tên kỹ năng với từ thông thường.** Bộ so khớp của ICAIN đọc chữ "c" trong "các" thành ngôn ngữ C, "khoa học máy tính" thành Machine Learning và "assembly line" thành ngôn ngữ Assembly. `src/analysis/name_matching.py` thêm các kiểm tra cho những tên này. Tùy chọn `--matching` chọn bộ so khớp:
+
+| `--matching` | Dùng cho | Kết quả |
+|---|---|---|
+| `icain` (mặc định của `build`) | So sánh EXP01 đến EXP07, tái lập bài ICAIN | `results/scores_test.md` |
+| `checked` (mặc định của `apply`) | Phân tích khoảng cách, khuyến nghị, Power BI | `results/scores_test_checked.md` |
+
+```bash
+python src/analysis/extract_skills.py build --split test --matching checked
+python src/analysis/evaluate.py score --split test --matching checked
+```
+
+Micro-F1 của EXP06 tăng từ 0,755 lên 0,786; EXP01 trên 286 tin của ICAIN tăng từ 0,818 lên 0,857. Quy tắc được viết trên tập phát triển, sau lần chấm điểm đầu tiên.
+
 **Đối chiếu với bài báo ICAIN:**
 
 ```bash
@@ -96,7 +110,7 @@ EXP01 cho đúng micro-F1 của bài báo (0,818). Phần đối chiếu này c�
 
 ## Bước 10: khoảng cách kỹ năng
 
-- **Cầu:** tỷ lệ tin IT năm 2026 có nhắc tới từng kỹ năng, trích xuất bằng cấu hình chính (EXP06).
+- **Cầu:** tỷ lệ tin IT năm 2026 có nhắc tới từng kỹ năng, trích xuất bằng cấu hình chính (EXP06, `--matching checked`). Qwen3-8B chưa chạy cho mọi tin, nên bước này chỉ dùng từ điển đã cập nhật sau khi duyệt.
 - **Cung:** tỷ lệ lập trình viên GitHub tại Việt Nam dùng từng ngôn ngữ hoặc chủ đề, theo GitHub Innovation Graph (quý 1 và quý 2/2026). 50 trong 202 kỹ năng của từ điển ghép được với GitHub (29 ngôn ngữ và 21 chủ đề, xem `configs/github_skill_mapping.csv`).
 - **Chỉ số khoảng cách:** tỷ lệ cầu trừ tỷ lệ cung, tính riêng cho ngôn ngữ và chủ đề. Kỹ năng được xem là **căng** khi thuộc nhóm 25% chỉ số cao nhất và chỉ số dương.
 - **Xu hướng:** so nửa sau với nửa đầu năm 2026, kèm khoảng tin cậy 95% bằng bootstrap.
