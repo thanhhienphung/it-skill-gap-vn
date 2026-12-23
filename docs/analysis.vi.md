@@ -1,4 +1,4 @@
-# Chấm điểm, khoảng cách kỹ năng và khuyến nghị (bước 6 đến 12)
+# Chấm điểm, khoảng cách kỹ năng và khuyến nghị (bước 6 đến 13)
 
 [English](analysis.md) | **Tiếng Việt**
 
@@ -14,6 +14,8 @@ Tài liệu này mô tả các bước sau khi đã chạy mô hình ở bước
 | `src/analysis/evaluate.py` | Lập đáp án từ Label Studio, có thể đo độ đồng thuận nếu có hai người gán nhãn, chấm điểm các cấu hình kèm khoảng tin cậy bootstrap |
 | `src/analysis/skill_gap.py` | Cầu, cung từ GitHub, chỉ số khoảng cách, xu hướng, so sánh cùng kỳ, phân tích độ nhạy |
 | `src/analysis/recommend.py` | Khuyến nghị tuyển hay đào tạo cho công ty giả lập theo ba kịch bản |
+| `src/dashboard/dashboard_tables.py` | Bảng hiển thị tiếng Việt cho dashboard |
+| `src/dashboard/build_dashboard.py` | Mô hình dữ liệu và bốn trang của dashboard Power BI |
 | `src/pipeline.py` | Trạng thái từng bước, chạy bước và xuất bảng Power BI |
 
 ## Các cấu hình trích xuất
@@ -29,7 +31,7 @@ Tài liệu này mô tả các bước sau khi đã chạy mô hình ở bước
 | EXP06b | EXP06, bỏ các tên chưa duyệt |
 | EXP07 | EXP06 cộng bốn quy tắc bổ sung cho nhóm AI và dữ liệu |
 
-**Cấu hình chính** là cấu hình dùng cho phân tích khoảng cách kỹ năng, khuyến nghị và Power BI (bước 9 đến 12). Cấu hình này đặt ở biến `MAIN_CONFIG` trong `src/common.py` và là **EXP06**: trên bộ kiểm thử, EXP07 không cho điểm cao hơn EXP06, nên đề án giữ cấu hình đơn giản hơn.
+**Cấu hình chính** là cấu hình dùng cho phân tích khoảng cách kỹ năng, khuyến nghị và Power BI (bước 9 đến 13). Cấu hình này đặt ở biến `MAIN_CONFIG` trong `src/common.py` và là **EXP06**: trên bộ kiểm thử, EXP07 không cho điểm cao hơn EXP06, nên đề án giữ cấu hình đơn giản hơn.
 
 ## Các bước
 
@@ -43,6 +45,7 @@ Tài liệu này mô tả các bước sau khi đã chạy mô hình ở bước
 | 10 | `skill_gap` | `skill_gap.py` | Tự động | `results/skill_gap.csv`, `trends.csv`, `monthly_trends.csv`, `same_period_comparison.csv`, `gap_sensitivity.csv` |
 | 11 | `recommend` | `recommend.py` | Tự động | `results/pbi_recommendations.csv` và các bảng `pbi_*.csv` khác |
 | 12 | `power_bi` | `pipeline.py run power_bi` | Tự động | `results/power_bi/` kèm `data_dictionary.md` |
+| 13 | `dashboard` | `build_dashboard.py` | Tự động | `dashboard/skill_gap_dashboard.pbip` |
 
 Đường dẫn mã nguồn tính từ thư mục `src/`. Các bước tự động cũng chạy được bằng `python src/pipeline.py run <mã bước>`, hoặc chạy hết một lượt bằng `python src/pipeline.py run auto`.
 
@@ -151,6 +154,26 @@ python src/pipeline.py run power_bi
 ```
 
 Các bảng trong `results/power_bi/` nạp thẳng được vào Power BI. Tệp `data_dictionary.md` trong cùng thư mục liệt kê mọi bảng và cột.
+
+## Bước 13: dashboard Power BI
+
+```bash
+python src/pipeline.py run dashboard
+```
+
+Lệnh này ghi một dự án Power BI vào `data/job_postings_2026/dashboard/`. Cần có Power BI Desktop (miễn phí, chạy trên Windows).
+
+1. Mở `skill_gap_dashboard.pbip`, chọn **Refresh now**.
+2. Chọn **File > Save as**, chọn kiểu `.pbix`. Tệp này chứa sẵn dữ liệu và mở được trên mọi máy có Power BI Desktop.
+
+| Trang | Câu hỏi được trả lời |
+|---|---|
+| 1. Thị trường | Thị trường cần kỹ năng nào, kỹ năng nào đang tăng? |
+| 2. Khoảng cách cung – cầu | Kỹ năng nào khó tuyển? Ngưỡng 20%, 25% hoặc 33% |
+| 3. Năng lực nội bộ | Công ty giả lập có đủ người cho dự án không? |
+| 4. Khuyến nghị | Nên tuyển hay đào tạo, và vì sao? Bấm vào một dòng để đọc giải thích |
+
+Mọi con số do Python tính ở bước 9 đến 12. Dashboard chỉ lọc, đếm và hiển thị. Mỗi lần chạy, báo cáo được ghi lại từ đầu, nên hãy sửa bố cục trong `build_dashboard.py`. Lệnh này không đổi tệp `.pbix`: cần lưu lại tệp sau mỗi lần chạy. Power BI không phân biệt chữ hoa và chữ thường, nên "Draw.io" và "draw.io" là một kỹ năng trên dashboard (1.002 kỹ năng thay vì 1.003).
 
 ## Tệp cấu hình
 

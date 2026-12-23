@@ -19,7 +19,7 @@ flowchart LR
     A[Máy của bạn<br/>bước 1 đến 4] -->|chép repository| B[Google Drive]
     B --> C[Notebook Colab<br/>GPU T4]
     C -->|dự đoán| B
-    B -->|chép dự đoán về| D[Máy của bạn<br/>bước 6 đến 12]
+    B -->|chép dự đoán về| D[Máy của bạn<br/>bước 6 đến 13]
 ```
 
 Notebook đọc và ghi thẳng vào thư mục repository trên Google Drive. Không có gì lưu trong runtime của Colab, nên khi mất kết nối thì phần đã chạy xong vẫn còn.

@@ -37,7 +37,7 @@ Doanh nghiệp phần mềm thường phải chọn giữa tuyển và đào t�
 2. **Làm sạch**: giữ tin IT, gom tin trùng giữa các trang, xóa thông tin liên hệ, chuẩn hóa cấp bậc và tỉnh/thành.
 3. **Trích xuất kỹ năng** từ từng tin. Phương pháp chính kết hợp từ điển kỹ năng, mô hình ngôn ngữ lớn Qwen3-8B và các quy tắc lọc, được so sánh với mô hình PhoBERT trên một bộ kiểm thử đã khóa.
 4. **Đo khoảng cách kỹ năng**: cầu lấy từ tin tuyển dụng, cung lấy từ GitHub Innovation Graph. Phân tích có thêm xu hướng theo tháng, so sánh cùng kỳ với năm 2025 và phân tích độ nhạy.
-5. **Khuyến nghị** tuyển hay đào tạo cho một công ty phần mềm gia công giả lập theo ba kịch bản, xuất bảng dữ liệu cho dashboard Power BI.
+5. **Khuyến nghị** tuyển hay đào tạo cho một công ty phần mềm gia công giả lập theo ba kịch bản, hiển thị kết quả trên dashboard Power BI.
 
 | Hạng mục | Giá trị |
 |---|---:|
@@ -103,7 +103,7 @@ Mọi lệnh chạy từ thư mục gốc của kho.
 |---|---|---|
 | 1 đến 4: thu thập, làm sạch, kiểm tra, khóa bộ kiểm thử | Máy của bạn | [Thu thập dữ liệu](docs/data_collection.vi.md) |
 | 5: mô hình trích xuất kỹ năng (GPU) | Google Colab hoặc Kaggle | [Hướng dẫn Colab](docs/run_on_colab.vi.md), [Hướng dẫn Kaggle](docs/run_on_kaggle.vi.md) |
-| 6 đến 12: đáp án, chấm điểm, khoảng cách kỹ năng, khuyến nghị | Máy của bạn | [Phân tích](docs/analysis.vi.md) |
+| 6 đến 13: đáp án, chấm điểm, khoảng cách kỹ năng, khuyến nghị, dashboard | Máy của bạn | [Phân tích](docs/analysis.vi.md) |
 
 Các lệnh dùng nhiều nhất:
 
@@ -121,6 +121,7 @@ python src/pipeline.py run lock_test_set --confirm # khóa bộ kiểm thử (m�
 | Tóm tắt khoảng cách kỹ năng | `data/job_postings_2026/results/skill_gap_summary.md` |
 | Khuyến nghị tuyển dụng và đào tạo | `data/job_postings_2026/results/recommendation_summary.md` |
 | Bảng Power BI và từ điển dữ liệu | `data/job_postings_2026/results/power_bi/` |
+| Dashboard Power BI (4 trang, tiếng Việt) | `data/job_postings_2026/dashboard/` |
 
 Báo cáo, tên cột và các giá trị mã trong bảng kết quả viết bằng tiếng Anh. Danh sách bảng Power BI và các cột nằm trong `results/power_bi/data_dictionary.md`.
 
@@ -147,6 +148,7 @@ flowchart LR
     G --> H[10 Khoảng cách<br/>kỹ năng]
     H --> I[11 Khuyến nghị]
     I --> J[12 Bảng Power BI]
+    J --> K[13 Dashboard]
 ```
 
 Mỗi bước có một mã ngắn để chạy bằng `python src/pipeline.py run <mã bước>`:
@@ -167,6 +169,7 @@ Mỗi bước có một mã ngắn để chạy bằng `python src/pipeline.py r
 | 10 | `skill_gap` | Chỉ số khoảng cách, xu hướng, so cùng kỳ, độ nhạy | `analysis/skill_gap.py` | Tự động |
 | 11 | `recommend` | Khuyến nghị tuyển hay đào tạo cho công ty giả lập | `analysis/recommend.py` | Tự động |
 | 12 | `power_bi` | Bảng Power BI và từ điển dữ liệu | `pipeline.py` | Tự động |
+| 13 | `dashboard` | Dashboard Power BI dạng tệp dự án (PBIP) | `dashboard/build_dashboard.py` | Tự động |
 
 Đường dẫn mã nguồn tính từ thư mục `src/`.
 
@@ -219,7 +222,8 @@ it-skill-gap-vn/
 │   ├── collection/               Bước 1: crawler, JobSpy, đọc JobPosting, danh mục dữ liệu thô
 │   ├── processing/               Bước 2 đến 4: hợp nhất, làm sạch, kiểm tra chất lượng, chia dữ liệu
 │   ├── models/                   Bước 5: Qwen3-8B và PhoBERT
-│   └── analysis/                 Bước 6 đến 11: trích xuất, chấm điểm, khoảng cách, khuyến nghị
+│   ├── analysis/                 Bước 6 đến 11: trích xuất, chấm điểm, khoảng cách, khuyến nghị
+│   └── dashboard/                Bước 13: dashboard Power BI
 ├── notebooks/
 │   ├── step5a_qwen3_colab.ipynb  Bước 5a trên Google Colab
 │   ├── step5b_phobert_colab.ipynb
@@ -230,7 +234,7 @@ it-skill-gap-vn/
 │   ├── models.md                 Bước 5a và 5b
 │   ├── run_on_colab.md           Bước 5 trên Google Colab
 │   ├── run_on_kaggle.md          Bước 5a trên Kaggle
-│   ├── analysis.md               Bước 6 đến 12
+│   ├── analysis.md               Bước 6 đến 13
 │   └── images/                   Hình dùng trong tài liệu
 ├── data/
 │   ├── README.md                 Cấu trúc dữ liệu và đồng bộ với Google Drive
@@ -264,7 +268,7 @@ Máy cục bộ và Google Drive giữ **cùng một cấu trúc thư mục** v�
 | [Mô hình trích xuất kỹ năng](docs/models.vi.md) | 5a và 5b | [English](docs/models.md) |
 | [Chạy bước 5 trên Google Colab](docs/run_on_colab.vi.md) | 5a và 5b | [English](docs/run_on_colab.md) |
 | [Chạy bước 5a trên Kaggle](docs/run_on_kaggle.vi.md) | 5a | [English](docs/run_on_kaggle.md) |
-| [Chấm điểm, khoảng cách kỹ năng và khuyến nghị](docs/analysis.vi.md) | 6 đến 12 | [English](docs/analysis.md) |
+| [Chấm điểm, khoảng cách kỹ năng và khuyến nghị](docs/analysis.vi.md) | 6 đến 13 | [English](docs/analysis.md) |
 | [Cấu trúc dữ liệu và đồng bộ Google Drive](data/README.vi.md) | Tất cả | [English](data/README.md) |
 
 ## Thuật ngữ chính

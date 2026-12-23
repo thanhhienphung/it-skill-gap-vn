@@ -37,7 +37,7 @@ Software companies often choose between hiring and training without data about t
 2. **Clean** the postings: keep IT jobs, merge duplicates across sites, remove contact details, and use one name for each job level and each location.
 3. **Extract skills** from each posting. The main method combines a skill dictionary, the large language model Qwen3-8B and filtering rules. It is compared with the PhoBERT model on a locked test set.
 4. **Measure the skill gap**: demand comes from job postings, supply comes from the GitHub Innovation Graph. The analysis adds monthly trends, a same-period comparison with 2025 and a sensitivity analysis.
-5. **Recommend** hiring or training for a simulated software outsourcing company in three scenarios, and export tables for a Power BI dashboard.
+5. **Recommend** hiring or training for a simulated software outsourcing company in three scenarios, and show the results in a Power BI dashboard.
 
 | Item | Value |
 |---|---:|
@@ -103,7 +103,7 @@ Run every command from the repository root.
 |---|---|---|
 | 1 to 4: collect, clean, check, lock the test set | Your computer | [Data collection guide](docs/data_collection.md) |
 | 5: skill extraction models (GPU) | Google Colab or Kaggle | [Colab guide](docs/run_on_colab.md), [Kaggle guide](docs/run_on_kaggle.md) |
-| 6 to 12: labels, scores, skill gap, recommendations | Your computer | [Analysis guide](docs/analysis.md) |
+| 6 to 13: labels, scores, skill gap, recommendations, dashboard | Your computer | [Analysis guide](docs/analysis.md) |
 
 The most used commands:
 
@@ -121,6 +121,7 @@ python src/pipeline.py run lock_test_set --confirm # lock the test set (once)
 | Skill gap summary | `data/job_postings_2026/results/skill_gap_summary.md` |
 | Hiring and training recommendations | `data/job_postings_2026/results/recommendation_summary.md` |
 | Power BI tables and data dictionary | `data/job_postings_2026/results/power_bi/` |
+| Power BI dashboard (4 pages, in Vietnamese) | `data/job_postings_2026/dashboard/` |
 
 Reports, table columns and code values are in English. Each Power BI table and its columns are listed in `results/power_bi/data_dictionary.md`.
 
@@ -147,6 +148,7 @@ flowchart LR
     G --> H[10 Skill gap]
     H --> I[11 Recommendations]
     I --> J[12 Power BI tables]
+    J --> K[13 Dashboard]
 ```
 
 Each step has a short code for `python src/pipeline.py run <code>`:
@@ -167,6 +169,7 @@ Each step has a short code for `python src/pipeline.py run <code>`:
 | 10 | `skill_gap` | Gap index, trends, same-period comparison, sensitivity | `analysis/skill_gap.py` | Automatic |
 | 11 | `recommend` | Hiring or training recommendations for the simulated company | `analysis/recommend.py` | Automatic |
 | 12 | `power_bi` | Power BI tables and data dictionary | `pipeline.py` | Automatic |
+| 13 | `dashboard` | Power BI dashboard as a project file (PBIP) | `dashboard/build_dashboard.py` | Automatic |
 
 Script paths are relative to `src/`.
 
@@ -219,7 +222,8 @@ it-skill-gap-vn/
 │   ├── collection/               Step 1: crawler, JobSpy, JobPosting parser, raw data index
 │   ├── processing/               Steps 2 to 4: merge, clean, quality check, data split
 │   ├── models/                   Step 5: Qwen3-8B and PhoBERT
-│   └── analysis/                 Steps 6 to 11: extraction, scoring, skill gap, recommendations
+│   ├── analysis/                 Steps 6 to 11: extraction, scoring, skill gap, recommendations
+│   └── dashboard/                Step 13: Power BI dashboard
 ├── notebooks/
 │   ├── step5a_qwen3_colab.ipynb  Step 5a on Google Colab
 │   ├── step5b_phobert_colab.ipynb
@@ -230,7 +234,7 @@ it-skill-gap-vn/
 │   ├── models.md                 Steps 5a and 5b
 │   ├── run_on_colab.md           Step 5 on Google Colab
 │   ├── run_on_kaggle.md          Step 5a on Kaggle
-│   ├── analysis.md               Steps 6 to 12
+│   ├── analysis.md               Steps 6 to 13
 │   └── images/                   Figures used in the documentation
 ├── data/
 │   ├── README.md                 Data layout and Google Drive sync
@@ -264,7 +268,7 @@ The local computer and Google Drive keep **the same folder structure** as this r
 | [Skill extraction models](docs/models.md) | 5a and 5b | [Tiếng Việt](docs/models.vi.md) |
 | [Run step 5 on Google Colab](docs/run_on_colab.md) | 5a and 5b | [Tiếng Việt](docs/run_on_colab.vi.md) |
 | [Run step 5a on Kaggle](docs/run_on_kaggle.md) | 5a | [Tiếng Việt](docs/run_on_kaggle.vi.md) |
-| [Scoring, skill gap and recommendations](docs/analysis.md) | 6 to 12 | [Tiếng Việt](docs/analysis.vi.md) |
+| [Scoring, skill gap and recommendations](docs/analysis.md) | 6 to 13 | [Tiếng Việt](docs/analysis.vi.md) |
 | [Data layout and Google Drive sync](data/README.md) | All | [Tiếng Việt](data/README.vi.md) |
 
 ## Key terms

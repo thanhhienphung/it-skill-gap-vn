@@ -29,8 +29,9 @@ data/
 │   │   ├── models/                        Mô hình PhoBERT đã huấn luyện và điểm đối chiếu ICAIN
 │   │   ├── skill_dictionary_v2.json       Từ điển kỹ năng sau khi duyệt
 │   │   └── posting_skills_<config>.csv    Bước 9: kỹ năng của từng tin
-│   └── results/                           Bước 8 và 10 đến 12: điểm, khoảng cách, xu hướng, khuyến nghị
-│       └── power_bi/                      Bảng nạp vào Power BI, kèm data_dictionary.md
+│   ├── results/                           Bước 8 và 10 đến 12: điểm, khoảng cách, xu hướng, khuyến nghị
+│   │   └── power_bi/                      Bảng nạp vào Power BI, kèm data_dictionary.md
+│   └── dashboard/                         Bước 13: dashboard Power BI (dự án .pbip và tệp .pbix)
 ├── github_innovation_graph/               developers.csv, languages.csv, topics.csv (nguồn cung kỹ năng)
 ├── icain/                                 Bộ đánh giá ICAIN: gold/, predictions/, it_subset.jsonl
 └── backups/                               Bản sao lưu trước các lần chạy lại lớn (chỉ ở máy)

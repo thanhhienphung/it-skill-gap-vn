@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Pipeline runner: from raw job postings to Power BI tables, one step at a time.
+"""Pipeline runner: from raw job postings to the Power BI dashboard, one step at a time.
 
   python src/pipeline.py                       show the status of every step
   python src/pipeline.py run <step>            run one automatic step, for example: run clean
@@ -132,6 +132,10 @@ STEPS = [
     dict(code="power_bi", title="12. Power BI tables and data dictionary", kind="auto",
          commands="export_power_bi", ready=lambda: exists("results", "pbi_recommendations.csv"),
          done=lambda: exists("results", "power_bi", "data_dictionary.md")),
+    dict(code="dashboard", title="13. Power BI dashboard (project file)", kind="auto",
+         commands=[[PY, "dashboard/build_dashboard.py"]],
+         ready=lambda: exists("results", "power_bi", "data_dictionary.md"),
+         done=lambda: exists("dashboard", "skill_gap_dashboard.pbip")),
 ]
 STEP_BY_CODE = {s["code"]: s for s in STEPS}
 
@@ -254,7 +258,7 @@ def main():
         sys.exit(run_step(STEP_BY_CODE[args.step], args.confirm))
     for s in STEPS:  # auto: run every ready automatic step, stop at the first manual step that is not done
         if s["done"]() and s["code"] not in ("clean", "quality_check", "extract_all", "skill_gap", "recommend",
-                                             "power_bi", "evaluate"):
+                                             "power_bi", "dashboard", "evaluate"):
             continue
         if s["kind"] != "auto":
             if not s["done"]():

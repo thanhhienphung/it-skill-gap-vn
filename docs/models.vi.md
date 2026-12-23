@@ -2,7 +2,7 @@
 
 [English](models.md) | **Tiếng Việt**
 
-Bước 5 chạy hai mô hình trên cùng các tin tuyển dụng. Mỗi mô hình là một bước riêng, có notebook riêng, nên có thể chạy vào ngày khác nhau hoặc trên máy khác nhau. Bước 1 đến 4 nằm trong [`data_collection.vi.md`](data_collection.vi.md), bước 6 đến 12 nằm trong [`analysis.vi.md`](analysis.vi.md).
+Bước 5 chạy hai mô hình trên cùng các tin tuyển dụng. Mỗi mô hình là một bước riêng, có notebook riêng, nên có thể chạy vào ngày khác nhau hoặc trên máy khác nhau. Bước 1 đến 4 nằm trong [`data_collection.vi.md`](data_collection.vi.md), bước 6 đến 13 nằm trong [`analysis.vi.md`](analysis.vi.md).
 
 | | Bước 5a: Qwen3-8B | Bước 5b: PhoBERT |
 |---|---|---|
