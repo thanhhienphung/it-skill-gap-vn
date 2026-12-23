@@ -33,7 +33,7 @@ Kho mã của đề án tốt nghiệp thạc sĩ *"Ứng dụng xử lý ngôn 
 
 Doanh nghiệp phần mềm thường phải chọn giữa tuyển và đào tạo mà không có số liệu thị trường. Dự án tạo ra số liệu đó từ tin tuyển dụng qua năm giai đoạn:
 
-1. **Thu thập** tin tuyển dụng IT đăng tại Việt Nam năm 2026 từ mười trang tuyển dụng, tuân thủ `robots.txt` và giới hạn tốc độ truy cập.
+1. **Thu thập** tin tuyển dụng IT đăng tại Việt Nam năm 2026 từ mười trang tuyển dụng, có giới hạn tốc độ truy cập. Tám trang trong nước được đọc bằng crawler của đề án, có tuân thủ `robots.txt`. Indeed và LinkedIn được lấy qua thư viện JobSpy.
 2. **Làm sạch**: giữ tin IT, gom tin trùng giữa các trang, xóa thông tin liên hệ, chuẩn hóa cấp bậc và tỉnh/thành.
 3. **Trích xuất kỹ năng** từ từng tin. Phương pháp chính kết hợp từ điển kỹ năng, mô hình ngôn ngữ lớn Qwen3-8B và các quy tắc lọc, được so sánh với mô hình PhoBERT trên một bộ kiểm thử đã khóa.
 4. **Đo khoảng cách kỹ năng**: cầu lấy từ tin tuyển dụng, cung lấy từ GitHub Innovation Graph. Phân tích có thêm xu hướng theo tháng, so sánh cùng kỳ với năm 2025 và phân tích độ nhạy.
@@ -298,7 +298,8 @@ Máy cục bộ và Google Drive giữ **cùng một cấu trúc thư mục** v�
 
 ## Đạo đức dữ liệu
 
-- Chỉ thu thập tin tuyển dụng công khai. Crawler đọc và tuân thủ `robots.txt`, chạy một luồng với khoảng nghỉ ngẫu nhiên giữa các lần truy cập, và ghi rõ mục đích nghiên cứu trong User-Agent. Crawler không vượt các lớp chống truy cập tự động.
+- Chỉ thu thập tin tuyển dụng công khai. Với tám trang trong nước, crawler đọc và tuân thủ `robots.txt`, chạy một luồng với khoảng nghỉ ngẫu nhiên giữa các lần truy cập, và ghi rõ mục đích nghiên cứu trong User-Agent. Crawler không vượt các lớp chống truy cập tự động.
+- Tin Indeed và LinkedIn được lấy qua thư viện JobSpy, không có bước kiểm tra `robots.txt` như trên. Điều khoản của LinkedIn không cho phép thu thập tự động. Đây là một hạn chế đã biết của dữ liệu. Bỏ các tin LinkedIn (249 trên 4.907 tin) thì danh sách kỹ năng căng không đổi.
 - Email, số điện thoại và dòng liên hệ của người tuyển dụng bị xóa **trước khi lưu**. Tên người liên hệ không được lưu.
 - Nội dung tin tuyển dụng không được công bố trong kho này. Kho chỉ công bố danh mục bản ghi và số liệu tổng hợp.
 - Công ty trong phần khuyến nghị là công ty giả lập. Mọi số liệu chi phí và thời gian trong `configs/simulated_company.json` là giả định.
