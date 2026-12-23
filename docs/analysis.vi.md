@@ -127,12 +127,14 @@ Với mỗi kỹ năng mà một kịch bản cần, công ty giả lập so s�
 | R2 | Đào tạo kịp và rẻ hơn tuyển | Train (đào tạo), cộng tuyển nếu không đủ người để đào tạo |
 | R3 | Đào tạo kịp nhưng không rẻ hơn | Hire (tuyển) |
 | R4 | Đào tạo không kịp | Hire + long-term training (tuyển kèm đào tạo dài hạn) |
-| R5 | Không ai đào tạo lên được, thị trường không căng | Hire (tuyển) |
-| R6 | Không ai đào tạo lên được, thị trường căng | Hire early (tuyển sớm) |
+| R5 | Không còn ai đào tạo lên được, thị trường không căng | Hire (tuyển) |
+| R6 | Không còn ai đào tạo lên được, thị trường căng | Hire early (tuyển sớm) |
 | R7 | Chưa có dự án cần, nhu cầu đang tăng | Monitor (theo dõi) |
 | R8 | Chưa có dự án cần, nhu cầu đi ngang hoặc giảm | Not a priority (chưa ưu tiên) |
 
 Điểm ưu tiên chia đều trọng số (mỗi phần một phần ba) cho khoảng thiếu nội bộ, mức căng của thị trường và xu hướng. Kỹ năng không có số liệu cung được tính theo cả hai giả định căng và không căng. Nếu hai kết quả khác nhau, dòng đó được đánh dấu ở cột `caution`.
+
+Trong một kịch bản, mỗi người chỉ được đào tạo cho một kỹ năng. Kỹ năng có điểm ưu tiên cao hơn chọn trước; nếu bằng điểm thì kỹ năng cần sớm hơn, rồi đến thứ tự trong `configs/simulated_company.json`. Trong `pbi_recommendation_sensitivity.csv`, `share_same_recommendation` chỉ tính trên kỹ năng dự án cần (`n_project_skills`); hệ số Spearman tính trên mọi kỹ năng trong danh sách (`n_skills`).
 
 Ba kịch bản:
 

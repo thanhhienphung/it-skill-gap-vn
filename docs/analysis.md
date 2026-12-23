@@ -127,12 +127,14 @@ For each skill a scenario needs, the simulated company compares the number of qu
 | R2 | Training is in time and cheaper than hiring | Train (plus hire if not enough people can be trained) |
 | R3 | Training is in time but not cheaper | Hire |
 | R4 | Training is not in time | Hire + long-term training |
-| R5 | Nobody can be trained up, the market is not tight | Hire |
-| R6 | Nobody can be trained up, the market is tight | Hire early |
+| R5 | Nobody is available to be trained up, the market is not tight | Hire |
+| R6 | Nobody is available to be trained up, the market is tight | Hire early |
 | R7 | No project needs the skill yet, demand is rising | Monitor |
 | R8 | No project needs the skill yet, demand is flat or falling | Not a priority |
 
 The priority score gives equal weight (one third each) to the internal shortage, market tightness and trend. Skills without supply data are evaluated as both tight and not tight. If the two results differ, the row is marked in column `caution`.
+
+One person is trained for one skill only per scenario. Skills with a higher priority score choose first; on a tie, the skill needed earlier, then the order in `configs/simulated_company.json`. In `pbi_recommendation_sensitivity.csv`, `share_same_recommendation` counts only the skills the projects need (`n_project_skills`); the Spearman correlation uses all listed skills (`n_skills`).
 
 The three scenarios are:
 
