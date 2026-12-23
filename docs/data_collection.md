@@ -2,7 +2,7 @@
 
 **English** | [Tiếng Việt](data_collection.vi.md)
 
-This guide covers how job postings are collected, cleaned, checked and split. Steps 5a and 5b are in [`models.md`](models.md), and steps 6 to 12 in [`analysis.md`](analysis.md). Run every command from the repository root.
+This guide covers how job postings are collected, cleaned, checked and split. Steps 5a and 5b are in [`models.md`](models.md), and steps 6 to 13 in [`analysis.md`](analysis.md). Run every command from the repository root.
 
 ## Scripts
 

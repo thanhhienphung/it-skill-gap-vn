@@ -19,7 +19,7 @@ flowchart LR
     A[Your computer<br/>steps 1 to 4] -->|copy repository| B[Google Drive]
     B --> C[Colab notebook<br/>T4 GPU]
     C -->|predictions| B
-    B -->|copy predictions back| D[Your computer<br/>steps 6 to 12]
+    B -->|copy predictions back| D[Your computer<br/>steps 6 to 13]
 ```
 
 The notebooks read and write the repository folder on Google Drive. Nothing is kept inside the Colab runtime, so a lost connection loses no finished work.

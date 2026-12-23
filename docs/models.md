@@ -2,7 +2,7 @@
 
 **English** | [Tiếng Việt](models.vi.md)
 
-Step 5 runs two models on the same postings. Each model is a separate step with its own notebook, so they can run on different days or different machines. Steps 1 to 4 are in [`data_collection.md`](data_collection.md), and steps 6 to 12 in [`analysis.md`](analysis.md).
+Step 5 runs two models on the same postings. Each model is a separate step with its own notebook, so they can run on different days or different machines. Steps 1 to 4 are in [`data_collection.md`](data_collection.md), and steps 6 to 13 in [`analysis.md`](analysis.md).
 
 | | Step 5a: Qwen3-8B | Step 5b: PhoBERT |
 |---|---|---|

@@ -1,4 +1,4 @@
-# Scoring, skill gap and recommendations (steps 6 to 12)
+# Scoring, skill gap and recommendations (steps 6 to 13)
 
 **English** | [Tiếng Việt](analysis.vi.md)
 
@@ -14,6 +14,8 @@ Outputs are written to the data folder `KLTN_DATA` (default `data/job_postings_2
 | `src/analysis/evaluate.py` | Build gold labels from Label Studio, optionally measure agreement between two annotators, score configurations with bootstrap confidence intervals |
 | `src/analysis/skill_gap.py` | Demand, GitHub supply, gap index, trends, same-period comparison, sensitivity analysis |
 | `src/analysis/recommend.py` | Hiring or training recommendations for the simulated company in three scenarios |
+| `src/dashboard/dashboard_tables.py` | Vietnamese display tables for the dashboard |
+| `src/dashboard/build_dashboard.py` | Data model and four report pages of the Power BI dashboard |
 | `src/pipeline.py` | Step status, step runner and Power BI export |
 
 ## Extraction configurations
@@ -29,7 +31,7 @@ Outputs are written to the data folder `KLTN_DATA` (default `data/job_postings_2
 | EXP06b | EXP06 without the names not yet reviewed |
 | EXP07 | EXP06 plus four extra rules for the AI and data group |
 
-The **main configuration** is the one used for the skill gap, the recommendations and Power BI (steps 9 to 12). It is set by `MAIN_CONFIG` in `src/common.py` and is **EXP06**: on the test set, EXP07 does not score higher than EXP06, so the simpler configuration is kept.
+The **main configuration** is the one used for the skill gap, the recommendations and Power BI (steps 9 to 13). It is set by `MAIN_CONFIG` in `src/common.py` and is **EXP06**: on the test set, EXP07 does not score higher than EXP06, so the simpler configuration is kept.
 
 ## Steps
 
@@ -43,6 +45,7 @@ The **main configuration** is the one used for the skill gap, the recommendation
 | 10 | `skill_gap` | `skill_gap.py` | Automatic | `results/skill_gap.csv`, `trends.csv`, `monthly_trends.csv`, `same_period_comparison.csv`, `gap_sensitivity.csv` |
 | 11 | `recommend` | `recommend.py` | Automatic | `results/pbi_recommendations.csv` and the other `pbi_*.csv` tables |
 | 12 | `power_bi` | `pipeline.py run power_bi` | Automatic | `results/power_bi/` with `data_dictionary.md` |
+| 13 | `dashboard` | `build_dashboard.py` | Automatic | `dashboard/skill_gap_dashboard.pbip` |
 
 Script paths are relative to `src/`. The automatic steps can also be run with `python src/pipeline.py run <code>`, or all together with `python src/pipeline.py run auto`.
 
@@ -151,6 +154,26 @@ python src/pipeline.py run power_bi
 ```
 
 The tables in `results/power_bi/` are ready to load into Power BI. `data_dictionary.md` in the same folder lists every table and column.
+
+## Step 13: Power BI dashboard
+
+```bash
+python src/pipeline.py run dashboard
+```
+
+This writes a Power BI Project to `data/job_postings_2026/dashboard/`. It needs Power BI Desktop (free, Windows).
+
+1. Open `skill_gap_dashboard.pbip` and select **Refresh now**.
+2. Select **File > Save as** and choose the type `.pbix`. This single file holds the data and opens on any computer with Power BI Desktop.
+
+| Page | Question it answers |
+|---|---|
+| 1. Thị trường | Which skills does the market ask for, and which are rising? |
+| 2. Khoảng cách cung – cầu | Which skills are hard to hire? Threshold of 20%, 25% or 33% |
+| 3. Năng lực nội bộ | Does the simulated company have enough people for its projects? |
+| 4. Khuyến nghị | Hire or train, and why? Select a row to read the explanation |
+
+Python computes every figure in steps 9 to 12. The dashboard only filters, counts and displays them. Each run writes the report again, so change the layout in `build_dashboard.py`. The script does not change the `.pbix` file: save it again after each run. Power BI ignores letter case, so "Draw.io" and "draw.io" are one skill in the dashboard (1,002 skills instead of 1,003).
 
 ## Configuration files
 

@@ -29,8 +29,9 @@ data/
 │   │   ├── models/                        Trained PhoBERT models and ICAIN check scores
 │   │   ├── skill_dictionary_v2.json       Skill dictionary after review
 │   │   └── posting_skills_<config>.csv    Step 9: skills of each posting
-│   └── results/                           Steps 8 and 10 to 12: scores, skill gap, trends, recommendations
-│       └── power_bi/                      Tables for Power BI, with data_dictionary.md
+│   ├── results/                           Steps 8 and 10 to 12: scores, skill gap, trends, recommendations
+│   │   └── power_bi/                      Tables for Power BI, with data_dictionary.md
+│   └── dashboard/                         Step 13: Power BI dashboard (.pbip project and .pbix file)
 ├── github_innovation_graph/               developers.csv, languages.csv, topics.csv (skill supply)
 ├── icain/                                 ICAIN benchmark: gold/, predictions/, it_subset.jsonl
 └── backups/                               Copies made before large re-runs (local computer only)

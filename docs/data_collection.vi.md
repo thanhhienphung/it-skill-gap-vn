@@ -2,7 +2,7 @@
 
 [English](data_collection.md) | **Tiếng Việt**
 
-Tài liệu này mô tả cách thu thập, làm sạch, kiểm tra và chia dữ liệu tin tuyển dụng. Bước 5a và 5b nằm trong [`models.vi.md`](models.vi.md), bước 6 đến 12 nằm trong [`analysis.vi.md`](analysis.vi.md). Mọi lệnh chạy từ thư mục gốc của kho.
+Tài liệu này mô tả cách thu thập, làm sạch, kiểm tra và chia dữ liệu tin tuyển dụng. Bước 5a và 5b nằm trong [`models.vi.md`](models.vi.md), bước 6 đến 13 nằm trong [`analysis.vi.md`](analysis.vi.md). Mọi lệnh chạy từ thư mục gốc của kho.
 
 ## Thành phần
 
