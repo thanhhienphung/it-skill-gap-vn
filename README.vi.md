@@ -303,7 +303,7 @@ Máy cục bộ và Google Drive giữ **cùng một cấu trúc thư mục** v�
 ## Đạo đức dữ liệu
 
 - Chỉ thu thập tin tuyển dụng công khai. Với tám trang trong nước, crawler đọc và tuân thủ `robots.txt`, chạy một luồng với khoảng nghỉ ngẫu nhiên giữa các lần truy cập, và ghi rõ mục đích nghiên cứu trong User-Agent. Crawler không vượt các lớp chống truy cập tự động.
-- Tin Indeed và LinkedIn được lấy qua thư viện JobSpy, không có bước kiểm tra `robots.txt` như trên. Điều khoản của LinkedIn không cho phép thu thập tự động. Đây là một hạn chế đã biết của dữ liệu. Bỏ các tin LinkedIn (249 trên 4.907 tin) thì danh sách kỹ năng căng không đổi.
+- Tin Indeed và LinkedIn được lấy qua thư viện JobSpy, không có bước kiểm tra `robots.txt` như trên. Điều khoản của LinkedIn không cho phép thu thập tự động. Đây là một hạn chế đã biết của dữ liệu. Bỏ các tin LinkedIn (249 trên 4.907 tin) thì 11 trong 13 kỹ năng căng không đổi, hai kỹ năng sát ngưỡng đổi chỗ.
 - Email, số điện thoại và dòng liên hệ của người tuyển dụng bị xóa **trước khi lưu**. Tên người liên hệ không được lưu.
 - Nội dung tin tuyển dụng không được công bố trong kho này. Kho chỉ công bố danh mục bản ghi và số liệu tổng hợp.
 - Công ty trong phần khuyến nghị là công ty giả lập. Mọi số liệu chi phí và thời gian trong `configs/simulated_company.json` là giả định.

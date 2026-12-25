@@ -303,7 +303,7 @@ The local computer and Google Drive keep **the same folder structure** as this r
 ## Data ethics
 
 - Only public job postings are collected. For the eight Vietnamese sites, the crawler reads and follows `robots.txt`, uses one thread with randomised pauses between requests, and states its research purpose in the User-Agent. It does not bypass anti-bot protection.
-- Indeed and LinkedIn postings are collected with the JobSpy library, without the `robots.txt` check above. LinkedIn's terms do not allow automated collection. This is a known limitation of the data. Removing the LinkedIn postings (249 of 4,907) does not change the list of tight skills.
+- Indeed and LinkedIn postings are collected with the JobSpy library, without the `robots.txt` check above. LinkedIn's terms do not allow automated collection. This is a known limitation of the data. Removing the LinkedIn postings (249 of 4,907) leaves 11 of the 13 tight skills unchanged; two skills close to the threshold swap places.
 - Emails, phone numbers and contact lines of recruiters are removed **before storage**. Contact names are not stored.
 - The text of the job postings is not published in this repository. Only the record index and aggregated results are published.
 - The company in the recommendations is simulated. All cost and time figures in `configs/simulated_company.json` are assumptions.
