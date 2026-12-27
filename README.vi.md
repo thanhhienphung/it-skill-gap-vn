@@ -248,16 +248,16 @@ Máy cục bộ và Google Drive giữ **cùng một cấu trúc thư mục** v�
 
 | Thành phần | GitHub | Máy cục bộ | Google Drive |
 |---|---|---|---|
-| `src/`, `configs/`, `notebooks/`, `docs/`, `requirements*.txt` | Có | Có (bản chính) | Bản sao để chạy Colab |
+| `src/`, `configs/`, `notebooks/`, `docs/`, `requirements*.txt` | Có | Có (bản chính) | Bản sao mới nhất của GitHub |
 | `data/raw_index.csv`, `data/README.md` | Có | Có | Có |
-| `data/job_postings_2026/raw/` (tin thô) | Không | Có | Bản sao lưu dạng nén |
-| `data/job_postings_2026/` (dữ liệu sạch, tập dữ liệu, kết quả) | Không | Có | Chỉ phần bước 5 cần |
-| `data/icain/` (đáp án và dự đoán của bộ ICAIN) | Không | Có | Chỉ `gold/`, để huấn luyện PhoBERT |
-| `data/github_innovation_graph/` | Không | Có | Không |
+| `data/job_postings_2026/raw/` (tin thô) | Không | Có | Có, dạng nén, chia 5 phần |
+| `data/job_postings_2026/` (dữ liệu sạch, tập dữ liệu, kết quả) | Không | Có | Có |
+| `data/icain/` (đáp án và dự đoán của bộ ICAIN) | Không | Có | `gold/` tại đây; phần còn lại ở `data/job_postings_2026/input_data/icain/` |
+| `data/github_innovation_graph/` | Không | Có | Có, ở `data/job_postings_2026/input_data/` |
 | `models/pretrained/` (trọng số Qwen3-8B và PhoBERT) | Không | Có | Có |
 
 - **Máy cục bộ** giữ bản chính và chạy mọi bước trừ bước 5.
-- **Google Drive** giữ bản sao cho các notebook Colab ở bước 5. Colab ghi dự đoán vào `data/job_postings_2026/skills/predictions/`, sau đó chép về máy cục bộ.
+- **Google Drive** giữ bản đầy đủ gồm mã nguồn, dữ liệu, kết quả và mô hình, đồng thời là nơi các notebook Colab ở bước 5 đọc và ghi. Colab ghi dự đoán vào `data/job_postings_2026/skills/predictions/`, sau đó chép về máy cục bộ.
 - **GitHub** chỉ chứa mã nguồn, cấu hình, tài liệu và danh mục dữ liệu thô. `.gitignore` loại mọi thứ khác.
 
 ## Tài liệu

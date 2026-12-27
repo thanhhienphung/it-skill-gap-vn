@@ -248,16 +248,16 @@ The local computer and Google Drive keep **the same folder structure** as this r
 
 | Content | GitHub | Local computer | Google Drive |
 |---|---|---|---|
-| `src/`, `configs/`, `notebooks/`, `docs/`, `requirements*.txt` | Yes | Yes (main copy) | Copy for Colab |
+| `src/`, `configs/`, `notebooks/`, `docs/`, `requirements*.txt` | Yes | Yes (main copy) | Latest copy of GitHub |
 | `data/raw_index.csv`, `data/README.md` | Yes | Yes | Yes |
-| `data/job_postings_2026/raw/` (raw postings) | No | Yes | Compressed backup |
-| `data/job_postings_2026/` (clean data, data splits, results) | No | Yes | Only what step 5 needs |
-| `data/icain/` (ICAIN gold labels and predictions) | No | Yes | `gold/` only, to train PhoBERT |
-| `data/github_innovation_graph/` | No | Yes | No |
+| `data/job_postings_2026/raw/` (raw postings) | No | Yes | Yes, compressed, in 5 parts |
+| `data/job_postings_2026/` (clean data, data splits, results) | No | Yes | Yes |
+| `data/icain/` (ICAIN gold labels and predictions) | No | Yes | `gold/` here; the rest in `data/job_postings_2026/input_data/icain/` |
+| `data/github_innovation_graph/` | No | Yes | Yes, in `data/job_postings_2026/input_data/` |
 | `models/pretrained/` (Qwen3-8B and PhoBERT weights) | No | Yes | Yes |
 
 - **The local computer** holds the main copy and runs every step except step 5.
-- **Google Drive** holds the copy used by the Colab notebooks in step 5. Colab writes predictions to `data/job_postings_2026/skills/predictions/`, which are then copied back to the local computer.
+- **Google Drive** holds the full copy: code, data, results and models. The Colab notebooks in step 5 also read and write there. Colab writes predictions to `data/job_postings_2026/skills/predictions/`, which are then copied back to the local computer.
 - **GitHub** holds code, configuration, documentation and the raw data index. `.gitignore` excludes everything else.
 
 ## Documentation
