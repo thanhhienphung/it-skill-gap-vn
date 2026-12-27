@@ -41,17 +41,19 @@ Emails, phone numbers and contact lines are replaced in the posting text by `[EM
 
 ## Google Drive sync
 
-Step 5 runs on Google Colab. The repository is mirrored at `MyDrive/KLTN/it-skill-gap-vn/` with the same folders. Drive only needs the parts used by step 5:
+Step 5 runs on Google Colab. The repository is mirrored at `MyDrive/KLTN/it-skill-gap-vn/` with the same folders. Drive keeps the full copy of the data and results:
 
 | Path in the repository | Direction | Note |
 |---|---|---|
-| `src/`, `configs/`, `notebooks/`, `requirements-gpu.txt` | Local to Drive | Code and configuration |
+| `src/`, `configs/`, `notebooks/`, `docs/`, `requirements*.txt` | Local to Drive | Code, configuration and documentation, same as GitHub |
 | `data/icain/gold/` | Local to Drive | Training data for PhoBERT |
 | `data/job_postings_2026/evaluation/` | Local to Drive | Development set and test set |
 | `data/job_postings_2026/skills/predictions/` | Drive to local | Predictions written by Colab |
 | `data/job_postings_2026/skills/models/` | Drive only | Trained PhoBERT models, a few hundred MB per seed |
 | `models/pretrained/` | Same copy on both | Qwen3-8B (about 16.4 GB) and PhoBERT-base-v2 weights |
-| `data/job_postings_2026/raw/` | Local to Drive (compressed) | Private backup, not shared |
+| `data/job_postings_2026/raw/` | Local to Drive (compressed) | Internal backup, not public. To join the 5 parts, see `HOW_TO_JOIN.md` |
+| `data/job_postings_2026/processed/`, `results/`, `dashboard/` | Local to Drive | Clean data, result tables and the Power BI dashboard (`.pbix`) |
+| `data/github_innovation_graph/`, `data/icain/it_subset.jsonl`, `data/icain/predictions/` | Local to Drive | On Drive they are in `data/job_postings_2026/input_data/`. Copy them to these paths before running steps 8 and 10 |
 
 ## Getting the data again
 

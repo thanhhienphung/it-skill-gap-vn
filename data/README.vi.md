@@ -41,17 +41,19 @@ Email, số điện thoại và dòng liên hệ trong nội dung tin được t
 
 ## Đồng bộ với Google Drive
 
-Bước 5 chạy trên Google Colab. Kho được nhân bản tại `MyDrive/KLTN/it-skill-gap-vn/` với cùng cấu trúc. Trên Drive chỉ cần phần phục vụ bước 5:
+Bước 5 chạy trên Google Colab. Kho được nhân bản tại `MyDrive/KLTN/it-skill-gap-vn/` với cùng cấu trúc. Drive giữ bản đầy đủ của dữ liệu và kết quả:
 
 | Đường dẫn trong kho | Hướng đồng bộ | Ghi chú |
 |---|---|---|
-| `src/`, `configs/`, `notebooks/`, `requirements-gpu.txt` | Máy lên Drive | Mã nguồn và cấu hình |
+| `src/`, `configs/`, `notebooks/`, `docs/`, `requirements*.txt` | Máy lên Drive | Mã nguồn, cấu hình và tài liệu, giống GitHub |
 | `data/icain/gold/` | Máy lên Drive | Dữ liệu huấn luyện PhoBERT |
 | `data/job_postings_2026/evaluation/` | Máy lên Drive | Tập phát triển và bộ kiểm thử |
 | `data/job_postings_2026/skills/predictions/` | Drive về máy | Dự đoán do Colab ghi ra |
 | `data/job_postings_2026/skills/models/` | Chỉ trên Drive | Mô hình PhoBERT đã huấn luyện, mỗi seed vài trăm MB |
 | `models/pretrained/` | Cùng một bản ở cả hai nơi | Trọng số Qwen3-8B (khoảng 16,4 GB) và PhoBERT-base-v2 |
-| `data/job_postings_2026/raw/` | Máy lên Drive (bản nén) | Bản sao lưu riêng tư, không chia sẻ |
+| `data/job_postings_2026/raw/` | Máy lên Drive (bản nén) | Bản sao lưu nội bộ, không công khai. Cách ghép 5 phần: `HOW_TO_JOIN.md` |
+| `data/job_postings_2026/processed/`, `results/`, `dashboard/` | Máy lên Drive | Dữ liệu sạch, bảng kết quả và dashboard Power BI (`.pbix`) |
+| `data/github_innovation_graph/`, `data/icain/it_subset.jsonl`, `data/icain/predictions/` | Máy lên Drive | Trên Drive nằm ở `data/job_postings_2026/input_data/`. Chép về đúng đường dẫn này trước khi chạy bước 8 và 10 |
 
 ## Lấy lại dữ liệu
 
