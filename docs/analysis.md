@@ -14,6 +14,7 @@ Outputs are written to the data folder `KLTN_DATA` (default `data/job_postings_2
 | `src/analysis/evaluate.py` | Build gold labels from Label Studio, optionally measure agreement between two annotators, score configurations with bootstrap confidence intervals |
 | `src/analysis/skill_gap.py` | Demand, GitHub supply, gap index, trends, same-period comparison, sensitivity analysis |
 | `src/analysis/recommend.py` | Hiring or training recommendations for the simulated company in three scenarios |
+| `src/analysis/extra_checks.py` | Optional checks on the recommendations and the trends. The main results do not change |
 | `src/dashboard/dashboard_tables.py` | Vietnamese display tables for the dashboard |
 | `src/dashboard/build_dashboard.py` | Data model and four report pages of the Power BI dashboard |
 | `src/pipeline.py` | Step status, step runner and Power BI export |
@@ -146,6 +147,25 @@ The three scenarios are:
 | S1 | Launch an AI/data practice: a new client needs an AI and data team in 6 months |
 | S2 | Urgent cloud migration: cloud and DevOps skills are needed in 2 to 3 months |
 | S3 | Declining demand for legacy technology: .NET and PHP staff are in surplus while new web projects exceed the Java and Frontend teams |
+
+## Extra checks (optional)
+
+These checks show how far the main results can be trusted. They read the outputs of steps 8 to 11 and do not change them.
+
+```bash
+python src/analysis/extra_checks.py
+```
+
+| Output in `results/` | Question it answers |
+|---|---|
+| `extra_training_wage.csv` | Do the recommendations change when the wage paid during study time is added to the training cost? |
+| `extra_hiring_deadline.csv` | For which skills does hiring take longer than the project deadline? |
+| `extra_market_effect.csv` | Why does market data change a recommendation: missing supply data, the trend label or the tight label? |
+| `extra_trend_by_source.csv` | Are the 2026 trends still there when each job site is compared with itself? |
+| `extra_2025_2026_mentions.csv` | How much of the growth from 2025 to 2026 comes from postings that list more skills? |
+| `extra_weighting.csv` | Do the scores and tight labels change with other weights for job sites and companies? |
+
+The wage used in the first check is an assumption (20 million VND per month). It is set at the top of the script.
 
 ## Step 12: Power BI tables
 

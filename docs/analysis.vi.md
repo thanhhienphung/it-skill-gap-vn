@@ -14,6 +14,7 @@ Tài liệu này mô tả các bước sau khi đã chạy mô hình ở bước
 | `src/analysis/evaluate.py` | Lập đáp án từ Label Studio, có thể đo độ đồng thuận nếu có hai người gán nhãn, chấm điểm các cấu hình kèm khoảng tin cậy bootstrap |
 | `src/analysis/skill_gap.py` | Cầu, cung từ GitHub, chỉ số khoảng cách, xu hướng, so sánh cùng kỳ, phân tích độ nhạy |
 | `src/analysis/recommend.py` | Khuyến nghị tuyển hay đào tạo cho công ty giả lập theo ba kịch bản |
+| `src/analysis/extra_checks.py` | Kiểm tra bổ sung cho khuyến nghị và xu hướng, không bắt buộc. Kết quả chính không đổi |
 | `src/dashboard/dashboard_tables.py` | Bảng hiển thị tiếng Việt cho dashboard |
 | `src/dashboard/build_dashboard.py` | Mô hình dữ liệu và bốn trang của dashboard Power BI |
 | `src/pipeline.py` | Trạng thái từng bước, chạy bước và xuất bảng Power BI |
@@ -146,6 +147,25 @@ Ba kịch bản:
 | S1 | Mở mảng AI và dữ liệu: khách hàng mới cần đội AI và dữ liệu sau 6 tháng |
 | S2 | Chuyển lên cloud gấp: cần kỹ năng cloud và DevOps trong 2 đến 3 tháng |
 | S3 | Công nghệ cũ giảm nhu cầu: dư người .NET và PHP, trong khi dự án web mới vượt khả năng của nhóm Java và Frontend |
+
+## Kiểm tra bổ sung (không bắt buộc)
+
+Phần này cho biết kết quả chính đáng tin đến đâu. Chương trình đọc kết quả của bước 8 đến 11 và không thay đổi các kết quả đó.
+
+```bash
+python src/analysis/extra_checks.py
+```
+
+| Tệp trong `results/` | Trả lời câu hỏi |
+|---|---|
+| `extra_training_wage.csv` | Khuyến nghị có đổi không khi cộng lương trong thời gian học vào chi phí đào tạo? |
+| `extra_hiring_deadline.csv` | Kỹ năng nào tuyển lâu hơn thời hạn của dự án? |
+| `extra_market_effect.csv` | Vì sao số liệu thị trường làm đổi khuyến nghị: thiếu dữ liệu cung, nhãn xu hướng hay nhãn căng? |
+| `extra_trend_by_source.csv` | Xu hướng năm 2026 có còn không khi so riêng từng trang tuyển dụng? |
+| `extra_2025_2026_mentions.csv` | Mức tăng từ 2025 đến 2026 có bao nhiêu phần do tin liệt kê nhiều kỹ năng hơn? |
+| `extra_weighting.csv` | Điểm số và nhãn căng có đổi không khi đổi trọng số của trang tuyển dụng và công ty? |
+
+Mức lương ở kiểm tra đầu tiên là giả định (20 triệu đồng mỗi tháng), đặt ở đầu chương trình.
 
 ## Bước 12: bảng Power BI
 
