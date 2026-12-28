@@ -52,7 +52,7 @@ Script paths are relative to `src/`. The automatic steps can also be run with `p
 
 ## Step 6: gold labels
 
-The gold labels follow the ICAIN annotation guideline: a skill is marked only when the posting names it, with the exact words of the posting and one of the six skill groups.
+The gold labels follow the ICAIN annotation guideline: a skill is marked only when the posting names it, with the exact words of the posting and one of the six skill groups. Suggested labels come from a language model that is not one of the tested models. The author reads every posting, checks the suggestions and sets the final labels.
 
 1. Write suggested labels for each test posting into `evaluation/suggestions/`, then build the Label Studio file with the suggestions filled in:
 
@@ -138,7 +138,7 @@ For each skill a scenario needs, the simulated company compares the number of qu
 
 The priority score gives equal weight (one third each) to the internal shortage, market tightness and trend. Skills without supply data are evaluated as both tight and not tight. If the two results differ, the row is marked in column `caution`.
 
-One person is trained for one skill only per scenario. Skills with a higher priority score choose first; on a tie, the skill needed earlier, then the order in `configs/simulated_company.json`. In `pbi_recommendation_sensitivity.csv`, `share_same_recommendation` counts only the skills the projects need (`n_project_skills`); the Spearman correlation uses all listed skills (`n_skills`).
+One person is trained for one skill only per scenario. Skills with a higher priority score choose first. On a tie, the skill needed earlier goes first, then the order in `configs/simulated_company.json`. In `pbi_recommendation_sensitivity.csv`, `share_same_recommendation` counts only the skills the projects need (`n_project_skills`). The Spearman correlation uses all listed skills (`n_skills`).
 
 The three scenarios are:
 
@@ -189,7 +189,7 @@ This writes a Power BI Project to `data/job_postings_2026/dashboard/`. It needs 
 | Page | Question it answers |
 |---|---|
 | 1. Thị trường | Which skills does the market ask for, and which are rising? |
-| 2. Khoảng cách cung – cầu | Which skills are hard to hire? Threshold of 20%, 25% or 33% |
+| 2. Khoảng cách cung cầu | Which skills are hard to hire? Threshold of 20%, 25% or 33% |
 | 3. Năng lực nội bộ | Does the simulated company have enough people for its projects? |
 | 4. Khuyến nghị | Hire or train, and why? Select a row to read the explanation |
 
