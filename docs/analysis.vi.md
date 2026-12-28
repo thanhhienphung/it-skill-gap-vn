@@ -52,7 +52,7 @@ Tài liệu này mô tả các bước sau khi đã chạy mô hình ở bước
 
 ## Bước 6: lập đáp án
 
-Đáp án theo hướng dẫn gán nhãn của ICAIN: chỉ đánh dấu kỹ năng khi tin tuyển dụng nêu tên, giữ nguyên chữ trong tin và gán vào một trong sáu nhóm kỹ năng.
+Đáp án theo hướng dẫn gán nhãn của ICAIN: chỉ đánh dấu kỹ năng khi tin tuyển dụng nêu tên, giữ nguyên chữ trong tin và gán vào một trong sáu nhóm kỹ năng. Nhãn gợi ý do một mô hình ngôn ngữ khác tạo, không phải mô hình được chấm điểm. Tác giả đọc từng tin, rà soát nhãn gợi ý và chốt đáp án.
 
 1. Ghi nhãn gợi ý cho từng tin của bộ kiểm thử vào `evaluation/suggestions/`, sau đó tạo tệp Label Studio có sẵn nhãn gợi ý:
 
@@ -101,7 +101,7 @@ python src/analysis/extract_skills.py build --split test --matching checked
 python src/analysis/evaluate.py score --split test --matching checked
 ```
 
-Micro-F1 của EXP06 tăng từ 0,755 lên 0,786; EXP01 trên 286 tin của ICAIN tăng từ 0,818 lên 0,857. Quy tắc được viết trên tập phát triển, sau lần chấm điểm đầu tiên.
+Micro-F1 của EXP06 tăng từ 0,755 lên 0,786. EXP01 trên 286 tin của ICAIN tăng từ 0,818 lên 0,857. Quy tắc được viết trên tập phát triển, sau lần chấm điểm đầu tiên.
 
 **Đối chiếu với bài báo ICAIN:**
 
@@ -138,7 +138,7 @@ Với mỗi kỹ năng mà một kịch bản cần, công ty giả lập so s�
 
 Điểm ưu tiên chia đều trọng số (mỗi phần một phần ba) cho khoảng thiếu nội bộ, mức căng của thị trường và xu hướng. Kỹ năng không có số liệu cung được tính theo cả hai giả định căng và không căng. Nếu hai kết quả khác nhau, dòng đó được đánh dấu ở cột `caution`.
 
-Trong một kịch bản, mỗi người chỉ được đào tạo cho một kỹ năng. Kỹ năng có điểm ưu tiên cao hơn chọn trước; nếu bằng điểm thì kỹ năng cần sớm hơn, rồi đến thứ tự trong `configs/simulated_company.json`. Trong `pbi_recommendation_sensitivity.csv`, `share_same_recommendation` chỉ tính trên kỹ năng dự án cần (`n_project_skills`); hệ số Spearman tính trên mọi kỹ năng trong danh sách (`n_skills`).
+Trong một kịch bản, mỗi người chỉ được đào tạo cho một kỹ năng. Kỹ năng có điểm ưu tiên cao hơn chọn trước. Nếu bằng điểm thì ưu tiên kỹ năng cần sớm hơn, rồi đến thứ tự trong `configs/simulated_company.json`. Trong `pbi_recommendation_sensitivity.csv`, `share_same_recommendation` chỉ tính trên kỹ năng dự án cần (`n_project_skills`). Hệ số Spearman tính trên mọi kỹ năng trong danh sách (`n_skills`).
 
 Ba kịch bản:
 
@@ -189,7 +189,7 @@ Lệnh này ghi một dự án Power BI vào `data/job_postings_2026/dashboard/`
 | Trang | Câu hỏi được trả lời |
 |---|---|
 | 1. Thị trường | Thị trường cần kỹ năng nào, kỹ năng nào đang tăng? |
-| 2. Khoảng cách cung – cầu | Kỹ năng nào khó tuyển? Ngưỡng 20%, 25% hoặc 33% |
+| 2. Khoảng cách cung cầu | Kỹ năng nào khó tuyển? Ngưỡng 20%, 25% hoặc 33% |
 | 3. Năng lực nội bộ | Công ty giả lập có đủ người cho dự án không? |
 | 4. Khuyến nghị | Nên tuyển hay đào tạo, và vì sao? Bấm vào một dòng để đọc giải thích |
 

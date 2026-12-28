@@ -252,7 +252,7 @@ Máy cục bộ và Google Drive giữ **cùng một cấu trúc thư mục** v�
 | `data/raw_index.csv`, `data/README.md` | Có | Có | Có |
 | `data/job_postings_2026/raw/` (tin thô) | Không | Có | Có, dạng nén, chia 5 phần |
 | `data/job_postings_2026/` (dữ liệu sạch, tập dữ liệu, kết quả) | Không | Có | Có |
-| `data/icain/` (đáp án và dự đoán của bộ ICAIN) | Không | Có | `gold/` tại đây; phần còn lại ở `data/job_postings_2026/input_data/icain/` |
+| `data/icain/` (đáp án và dự đoán của bộ ICAIN) | Không | Có | `gold/` tại đây, phần còn lại ở `data/job_postings_2026/input_data/icain/` |
 | `data/github_innovation_graph/` | Không | Có | Có, ở `data/job_postings_2026/input_data/` |
 | `models/pretrained/` (trọng số Qwen3-8B và PhoBERT) | Không | Có | Có |
 
@@ -283,7 +283,7 @@ Máy cục bộ và Google Drive giữ **cùng một cấu trúc thư mục** v�
 | Cấu hình (EXP01 đến EXP07) | Một cách trích xuất kỹ năng, từ chỉ dùng từ điển (EXP01) đến phương pháp lai đầy đủ (EXP07) |
 | Bộ đánh giá ICAIN | 286 tin tiếng Việt đã gán nhãn và từ điển 202 kỹ năng của bài báo ICAIN 2026 |
 | Công ty giả lập | Công ty gia công giả định có 78 nhân viên. Mọi chi phí và thời gian là giả định |
-| Đáp án (gold labels) | Các kỹ năng đúng trong mỗi tin của bộ kiểm thử, do người gán. Kết quả của mô hình được so với đáp án này |
+| Đáp án (gold labels) | Các kỹ năng đúng trong mỗi tin của bộ kiểm thử. Tác giả đọc từng tin, rà soát nhãn gợi ý và chốt đáp án. Nhãn gợi ý do một mô hình ngôn ngữ khác tạo, không phải mô hình được chấm điểm. Người thứ hai lập danh sách riêng để đo mức đồng ý |
 | Zero-shot | Mô hình chỉ nhận hướng dẫn, không có ví dụ huấn luyện |
 | Huấn luyện thêm (fine-tuning) | Huấn luyện tiếp một mô hình có sẵn trên dữ liệu đã gán nhãn cho một việc cụ thể |
 | Điểm F1 | Một con số từ 0 đến 1, kết hợp tỷ lệ kỹ năng tìm ra là đúng (precision) và tỷ lệ kỹ năng đúng được tìm ra (recall). Càng cao càng tốt |

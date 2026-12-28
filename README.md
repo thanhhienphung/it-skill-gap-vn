@@ -252,7 +252,7 @@ The local computer and Google Drive keep **the same folder structure** as this r
 | `data/raw_index.csv`, `data/README.md` | Yes | Yes | Yes |
 | `data/job_postings_2026/raw/` (raw postings) | No | Yes | Yes, compressed, in 5 parts |
 | `data/job_postings_2026/` (clean data, data splits, results) | No | Yes | Yes |
-| `data/icain/` (ICAIN gold labels and predictions) | No | Yes | `gold/` here; the rest in `data/job_postings_2026/input_data/icain/` |
+| `data/icain/` (ICAIN gold labels and predictions) | No | Yes | `gold/` here, the rest in `data/job_postings_2026/input_data/icain/` |
 | `data/github_innovation_graph/` | No | Yes | Yes, in `data/job_postings_2026/input_data/` |
 | `models/pretrained/` (Qwen3-8B and PhoBERT weights) | No | Yes | Yes |
 
@@ -283,7 +283,7 @@ The local computer and Google Drive keep **the same folder structure** as this r
 | Configuration (EXP01 to EXP07) | One way to extract skills, from dictionary only (EXP01) to the full hybrid method (EXP07) |
 | ICAIN benchmark | 286 labelled Vietnamese postings and the 202 skill dictionary from the ICAIN 2026 paper |
 | Simulated company | A fictional outsourcing company with 78 employees. All costs and times are assumptions |
-| Gold labels | The correct skills in each test posting, marked by people. Model output is compared with them |
+| Gold labels | The correct skills in each test posting. The author reads each posting, checks the suggested labels and sets the final answer. The suggestions come from a language model that is not one of the tested models. A second person makes a separate list to measure agreement |
 | Zero-shot | The model gets only instructions and no training examples |
 | Fine-tuning | Extra training of a ready-made model on labelled examples for one task |
 | F1 score | One number from 0 to 1 that combines how many found skills are correct (precision) and how many correct skills are found (recall). Higher is better |
@@ -303,7 +303,7 @@ The local computer and Google Drive keep **the same folder structure** as this r
 ## Data ethics
 
 - Only public job postings are collected. For the eight Vietnamese sites, the crawler reads and follows `robots.txt`, uses one thread with randomised pauses between requests, and states its research purpose in the User-Agent. It does not bypass anti-bot protection.
-- Indeed and LinkedIn postings are collected with the JobSpy library, without the `robots.txt` check above. LinkedIn's terms do not allow automated collection. This is a known limitation of the data. Removing the LinkedIn postings (249 of 4,907) leaves 11 of the 13 tight skills unchanged; two skills close to the threshold swap places.
+- Indeed and LinkedIn postings are collected with the JobSpy library, without the `robots.txt` check above. LinkedIn's terms do not allow automated collection. This is a known limitation of the data. Removing the LinkedIn postings (249 of 4,907) leaves 11 of the 13 tight skills unchanged. Two skills close to the threshold swap places.
 - Emails, phone numbers and contact lines of recruiters are removed **before storage**. Contact names are not stored.
 - The text of the job postings is not published in this repository. Only the record index and aggregated results are published.
 - The company in the recommendations is simulated. All cost and time figures in `configs/simulated_company.json` are assumptions.
