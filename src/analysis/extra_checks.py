@@ -1,11 +1,11 @@
 # -*- coding: utf-8 -*-
 """Extra checks on the recommendations and the trends. The main results do not change.
 
-  1. Training cost with the wage paid during study time
+  1. Training cost with other shares of working time spent on study (main result: 25%)
   2. Skills to hire for where hiring takes longer than the project deadline
   3. Why market data changes a recommendation (no supply data, or the trend label)
   4. Trends inside each source, because the two halves of 2026 have a different mix of sources
-     (bootstrap label, and Fisher exact test with the Benjamini-Hochberg correction)
+     (pooled bootstrap label, and Fisher exact test with the Benjamini-Hochberg correction)
   5. 2025 against 2026 as a share of all skill mentions, original dictionary only, because 2026 postings list
      more skills and the new names were added from 2026 postings
   6. Test set score weighted by the real share of each source, and tight labels with one vote per company
@@ -26,10 +26,9 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import recommend as R  # noqa: E402
 from common import MAIN_CONFIG, data_path, icain_utils, load_base_taxonomy, read_jsonl  # noqa: E402
-from skill_gap import (MAIN_SOURCES, compare_two_groups, compute_gap, load_postings, load_supply,  # noqa: E402
-                       posting_skill_matrix)
+from skill_gap import (MAIN_SOURCES, bootstrap_shares, compute_gap, load_postings,  # noqa: E402
+                       load_supply, posting_skill_matrix)
 
-WAGE_PER_MONTH = 20_000_000  # assumption: monthly wage of the person in training (VND)
 STUDY_SHARES = (0, 0.25, 0.5, 1.0)  # part of the working time used to study
 MIN_POSTINGS = 5  # skills with fewer postings in the two halves are not tested
 
@@ -48,6 +47,16 @@ def project_needs(cfg, staff, related, market):
 
 def changed(a, b):
     return [k for k in a if a[k]["recommendation"] != b[k]["recommendation"]]
+
+
+def compare_two_groups(X1, X2, skill_list, n_boot, seed):
+    """Share of postings in two groups, pooled over the sources, with a 95% bootstrap interval."""
+    rng = np.random.default_rng(seed)
+    d = -bootstrap_shares(X1, n_boot, rng) + bootstrap_shares(X2, n_boot, rng)
+    lo, hi = np.percentile(d, 2.5, axis=0), np.percentile(d, 97.5, axis=0)
+    return pd.DataFrame({"skill": skill_list, "share_before": X1.mean(0), "share_after": X2.mean(0),
+                         "difference": X2.mean(0) - X1.mean(0),
+                         "trend": np.where(lo > 0, "rising", np.where(hi < 0, "falling", "unclear"))})
 
 
 def fisher_bh(X1, X2, skill_list, level=0.05):
@@ -74,9 +83,9 @@ def main():
     rows = []
     for share in STUDY_SHARES:
         c = copy.deepcopy(cfg)
-        c["training_cost_per_month"] = cfg["training_cost_per_month"] + WAGE_PER_MONTH * share
+        c["training_time_share"] = share
         ch = changed(base, project_needs(c, staff, related, market))
-        rows.append({"study_share": share, "training_cost_per_month": c["training_cost_per_month"],
+        rows.append({"study_share": share, "training_cost_default": R.training_cost_per_month(c, "Java"),
                      "n_needs": len(base), "n_changed": len(ch), "changed": names(ch)})
     save(rows, "extra_training_wage.csv")
 
@@ -135,6 +144,7 @@ def main():
 
     sp = pd.read_csv(data_path("results", "same_period_comparison.csv"), encoding="utf-8-sig")
     sp = sp[sp.skill.isin({s for group in load_base_taxonomy().values() for s in group})].copy()
+    sp["share_before"], sp["share_after"] = sp.posting_share_before, sp.posting_share_after
     b, a = sp.share_before.sum(), sp.share_after.sum()
     print(f"\nSkills of the original dictionary per posting: 2025 {b:.2f}, TopCV July to October 2026 {a:.2f}")
     sp["mention_share_2025"], sp["mention_share_2026"] = sp.share_before / b, sp.share_after / a

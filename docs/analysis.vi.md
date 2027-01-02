@@ -117,8 +117,8 @@ EXP01 cho đúng micro-F1 của bài báo (0,818). Phần đối chiếu này c�
 - **Cầu:** tỷ lệ tin IT năm 2026 có nhắc tới từng kỹ năng, trích xuất bằng cấu hình chính (EXP06, `--matching checked`). Qwen3-8B chưa chạy cho mọi tin, nên bước này chỉ dùng từ điển đã cập nhật sau khi duyệt.
 - **Cung:** tỷ lệ lập trình viên GitHub tại Việt Nam dùng từng ngôn ngữ hoặc chủ đề, theo GitHub Innovation Graph (quý 1 và quý 2/2026). 50 trong 202 kỹ năng của từ điển ghép được với GitHub (29 ngôn ngữ và 21 chủ đề, xem `configs/github_skill_mapping.csv`).
 - **Chỉ số khoảng cách:** tỷ lệ cầu trừ tỷ lệ cung, tính riêng cho ngôn ngữ và chủ đề. Kỹ năng được xem là **căng** khi thuộc nhóm 25% chỉ số cao nhất và chỉ số dương.
-- **Xu hướng:** so nửa sau với nửa đầu năm 2026, kèm khoảng tin cậy 95% bằng bootstrap.
-- **So sánh cùng kỳ:** so năm 2026 với tin IT năm 2025 của VietJobs (`data/icain/it_subset.jsonl`).
+- **Xu hướng:** so nửa sau với nửa đầu năm 2026, kèm khoảng tin cậy 95% bằng bootstrap. Tin nửa đầu năm chủ yếu từ CareerViet, nửa sau chủ yếu từ TopCV, nên mức chênh được tính riêng trong từng trang rồi lấy trung bình theo trọng số Mantel-Haenszel. Kỹ năng có từ 30 tin trở lên được kiểm định bằng kiểm định Cochran-Mantel-Haenszel. Vì so nhiều kỹ năng cùng lúc, giá trị p được hiệu chỉnh theo Benjamini-Hochberg. Chỉ kết luận tăng hoặc giảm khi p sau hiệu chỉnh không quá 5%. Trong năm 2026, không kỹ năng nào đạt mức này.
+- **So sánh cùng kỳ:** so tin TopCV tháng 7 đến tháng 10/2026 với tin IT năm 2025 của VietJobs (`data/icain/it_subset.jsonl`). Tin năm 2026 nhắc nhiều kỹ năng hơn, nên phép so dùng tỷ trọng của kỹ năng trong tổng số lượt kỹ năng và chỉ xét kỹ năng của từ điển gốc. Quy tắc hiệu chỉnh Benjamini-Hochberg cũng áp dụng ở đây.
 - **Độ nhạy:** tính lại nhãn căng với công thức chỉ số, ngưỡng, nguồn và cấu hình khác.
 
 ## Bước 11: khuyến nghị
@@ -128,13 +128,16 @@ Với mỗi kỹ năng mà một kịch bản cần, công ty giả lập so s�
 | Quy tắc | Tình huống | Khuyến nghị (giá trị trong bảng) |
 |---|---|---|
 | R1 | Đủ nhân viên đạt mức yêu cầu | Sufficient staff (đủ người) |
-| R2 | Đào tạo kịp và rẻ hơn tuyển | Train (đào tạo), cộng tuyển nếu không đủ người để đào tạo |
+| R2 | Đào tạo kịp, và rẻ hơn tuyển hoặc tuyển không kịp | Train (đào tạo), cộng tuyển nếu không đủ người để đào tạo |
 | R3 | Đào tạo kịp nhưng không rẻ hơn | Hire (tuyển) |
 | R4 | Đào tạo không kịp | Hire + long-term training (tuyển kèm đào tạo dài hạn) |
 | R5 | Không còn ai đào tạo lên được, thị trường không căng | Hire (tuyển) |
 | R6 | Không còn ai đào tạo lên được, thị trường căng | Hire early (tuyển sớm) |
 | R7 | Chưa có dự án cần, nhu cầu đang tăng | Monitor (theo dõi) |
 | R8 | Chưa có dự án cần, nhu cầu đi ngang hoặc giảm | Not a priority (chưa ưu tiên) |
+| R9 | Thêm vào R2, R4, R5 hoặc R6 khi phải tuyển mà thời gian tuyển dài hơn thời hạn | Outsource + hire (thuê ngoài trước, rồi tuyển) |
+
+Chi phí đào tạo gồm học phí và 25% lương tháng cho số giờ đi học. Chỉ người đạt từ mức 4 ở một kỹ năng gần giống mới được đào tạo chuyển sang.
 
 Điểm ưu tiên chia đều trọng số (mỗi phần một phần ba) cho khoảng thiếu nội bộ, mức căng của thị trường và xu hướng. Kỹ năng không có số liệu cung được tính theo cả hai giả định căng và không căng. Nếu hai kết quả khác nhau, dòng đó được đánh dấu ở cột `caution`.
 
@@ -158,14 +161,14 @@ python src/analysis/extra_checks.py
 
 | Tệp trong `results/` | Trả lời câu hỏi |
 |---|---|
-| `extra_training_wage.csv` | Khuyến nghị có đổi không khi cộng lương trong thời gian học vào chi phí đào tạo? |
+| `extra_training_wage.csv` | Khuyến nghị có đổi không khi nhân viên dành nhiều giờ làm việc hơn để học? Kết quả chính dùng mức 25% |
 | `extra_hiring_deadline.csv` | Kỹ năng nào tuyển lâu hơn thời hạn của dự án? |
 | `extra_market_effect.csv` | Vì sao số liệu thị trường làm đổi khuyến nghị: thiếu dữ liệu cung, nhãn xu hướng hay nhãn căng? |
 | `extra_trend_by_source.csv` | Xu hướng năm 2026 có còn không khi so riêng từng trang tuyển dụng? |
 | `extra_2025_2026_mentions.csv` | Mức tăng từ 2025 đến 2026 có bao nhiêu phần do tin liệt kê nhiều kỹ năng hơn? |
 | `extra_weighting.csv` | Điểm số và nhãn căng có đổi không khi đổi trọng số của trang tuyển dụng và công ty? |
 
-Mức lương ở kiểm tra đầu tiên là giả định (20 triệu đồng mỗi tháng), đặt ở đầu chương trình.
+Mức lương là giả định, đặt trong `configs/simulated_company.json`.
 
 ## Bước 12: bảng Power BI
 

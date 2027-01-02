@@ -93,6 +93,12 @@ def hiring_cost(cfg, skill, tight):
     return cost, months
 
 
+def training_cost_per_month(cfg, skill):
+    """Course fee plus the salary paid for the working hours spent on learning."""
+    salary = cfg["monthly_salary"].get(CATEGORY_OF[skill], cfg["monthly_salary"]["default"])
+    return cfg["training_cost_per_month"] + cfg["training_time_share"] * salary
+
+
 def training_candidates(cfg, staff, related, skill, level, used):
     """People who can be trained to the required level: they know the skill below that level,
     or know a related skill at a high enough level."""
@@ -120,6 +126,10 @@ def decide(cfg, staff, related, skill, n_needed, level, needed_in, tight, used):
            "training_cost_per_person": None, "n_hired": 0}
     if short == 0:
         return dict(res, recommendation="Sufficient staff", rule="R1: enough staff at the required level"), []
+    late = hire_months > needed_in  # a new employee would arrive after the deadline: cover the gap by outsourcing
+    hire_name = "Outsource + hire" if late else "Hire"
+    late_part = (f"; hiring takes {hire_months:g} months, longer than the {needed_in:g} month deadline, so short-term "
+                 f"outsourcing is needed first (R9)") if late else ""
     cand = training_candidates(cfg, staff, related, skill, level, used)[:short]
     if not cand:
         if tight is None:
@@ -127,27 +137,32 @@ def decide(cfg, staff, related, skill, n_needed, level, needed_in, tight, used):
                         rule="R5/R6: nobody is available to be trained up, and without supply data it is unknown "
                              "whether the market is tight"), []
         if tight:
-            return dict(res, n_hired=short, recommendation="Hire early",
+            return dict(res, n_hired=short, recommendation=hire_name if late else "Hire early",
                         rule="R6: nobody is available to be trained up and the market is tight: hire early and accept "
-                             "a higher cost, short-term outsourcing is possible"), []
-        return dict(res, n_hired=short, recommendation="Hire",
-                    rule="R5: nobody is available to be trained up, the market is not tight"), []
+                             f"a higher cost{late_part}"), []
+        return dict(res, n_hired=short, recommendation=hire_name,
+                    rule=f"R5: nobody is available to be trained up, the market is not tight{late_part}"), []
     # Training time and cost follow the slowest person in the selected group
     per_level_cfg = cfg["training_months_per_level"]
     per_level = per_level_cfg.get(CATEGORY_OF[skill], per_level_cfg["default"]) \
         if isinstance(per_level_cfg, dict) else per_level_cfg
     months = max((level - m) * per_level for _, m, _ in cand)
-    train_cost = months * cfg["training_cost_per_month"]
+    train_cost = months * training_cost_per_month(cfg, skill)
     res.update(n_trained=len(cand), trainees="; ".join(f"{a} ({c})" for a, _, c in cand),
                training_months=months, training_cost_per_person=train_cost)
     remaining = short - len(cand)
-    hire_part = f"; hire {remaining} more because not enough people can be trained" if remaining else ""
+    hire_part = (f"; hire {remaining} more because not enough people can be trained{late_part}") if remaining else ""
     if months > needed_in:
-        return dict(res, n_trained=0, n_hired=short, recommendation="Hire + long-term training",
-                    rule=f"R4: training takes {months:g} months, not in time for the {needed_in:g} month deadline"), []
+        return dict(res, n_trained=0, n_hired=short, recommendation=f"{hire_name} + long-term training",
+                    rule=f"R4: training takes {months:g} months, not in time for the {needed_in:g} month "
+                         f"deadline{late_part}"), []
     if train_cost < hire_cost:
-        return dict(res, n_hired=remaining, recommendation="Train" + (" + hire" if remaining else ""),
+        return dict(res, n_hired=remaining, recommendation="Train" + ("" if not remaining else
+                                                                               " + outsource + hire" if late else " + hire"),
                     rule=f"R2: training is in time and cheaper than hiring{hire_part}"), [a for a, _, _ in cand]
+    if late:  # training is in time and hiring is not: train even when it costs more
+        return dict(res, n_hired=remaining, recommendation="Train" + (" + outsource + hire" if remaining else ""),
+                    rule=f"R2: training is in time, hiring is not{hire_part}"), [a for a, _, _ in cand]
     return dict(res, n_trained=0, n_hired=short, recommendation="Hire",
                 rule="R3: training is in time but not cheaper than hiring"), []
 
@@ -296,6 +311,10 @@ def main():
         c["training_months_per_level"] = {k: (v * f if isinstance(v, (int, float)) else v)
                                           for k, v in cfg["training_months_per_level"].items()}
         variants.append((f"company:training_months×{f}", c, market))
+    c = copy.deepcopy(cfg); c["training_time_share"] = cfg["training_time_share"] * 2
+    variants.append(("company:training_time_share×2", c, market))
+    c = copy.deepcopy(cfg); c["min_level_of_related_skill"] = 3
+    variants.append(("company:min_related_level=3", c, market))
     for f in (1.15, 1.5):
         c = copy.deepcopy(cfg); c["tight_market_multiplier"]["cost"] = f
         variants.append((f"company:tight_cost_multiplier={f}", c, market))

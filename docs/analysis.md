@@ -117,8 +117,8 @@ EXP01 gives the same micro-F1 as the paper (0.818). This check needs `data/icain
 - **Demand:** share of 2026 IT postings that mention each skill, extracted with the main configuration (EXP06, `--matching checked`). Qwen3-8B has not been run on every posting, so this step uses only the dictionary updated after the review.
 - **Supply:** share of GitHub developers in Vietnam who use each language or topic, from the GitHub Innovation Graph (first and second quarter of 2026). 50 of the 202 dictionary skills can be matched to GitHub (29 languages and 21 topics, see `configs/github_skill_mapping.csv`).
 - **Gap index:** demand share minus supply share, computed separately for languages and topics. A skill is **tight** when it is in the top 25% of the index and the index is positive.
-- **Trend:** second half of 2026 compared with the first half, with a 95% bootstrap confidence interval.
-- **Same-period comparison:** 2026 compared with the 2025 IT postings of VietJobs (`data/icain/it_subset.jsonl`).
+- **Trend:** second half of 2026 compared with the first half, with a 95% bootstrap confidence interval. Most first-half postings come from CareerViet and most second-half postings from TopCV, so the difference is computed inside each site and then averaged with Mantel-Haenszel weights. Skills with at least 30 postings are tested with the Cochran-Mantel-Haenszel test, and the p-values are adjusted with the Benjamini-Hochberg method because many skills are tested at once. A skill is rising or falling only when the adjusted p-value is at most 5%. In 2026 no skill passes this test.
+- **Same-period comparison:** TopCV postings of July to October 2026 compared with the 2025 IT postings of VietJobs (`data/icain/it_subset.jsonl`). The 2026 postings list more skills each, so the comparison uses the share of each skill among all skill mentions, and only the skills of the original dictionary. The same Benjamini-Hochberg rule applies.
 - **Sensitivity:** the tight label is recomputed with other gap formulas, thresholds, sources and configurations.
 
 ## Step 11: recommendations
@@ -128,13 +128,16 @@ For each skill a scenario needs, the simulated company compares the number of qu
 | Rule | Situation | Recommendation |
 |---|---|---|
 | R1 | Enough employees at the required level | Sufficient staff |
-| R2 | Training is in time and cheaper than hiring | Train (plus hire if not enough people can be trained) |
+| R2 | Training is in time, and it is cheaper than hiring or hiring is not in time | Train (plus hire if not enough people can be trained) |
 | R3 | Training is in time but not cheaper | Hire |
 | R4 | Training is not in time | Hire + long-term training |
 | R5 | Nobody is available to be trained up, the market is not tight | Hire |
 | R6 | Nobody is available to be trained up, the market is tight | Hire early |
 | R7 | No project needs the skill yet, demand is rising | Monitor |
 | R8 | No project needs the skill yet, demand is flat or falling | Not a priority |
+| R9 | Added to R2, R4, R5 or R6 when people must be hired and hiring takes longer than the deadline | Outsource + hire |
+
+Training cost is the course fee plus 25% of the monthly salary, for the working hours spent on learning. A person can be retrained from a related skill only from level 4 in that skill.
 
 The priority score gives equal weight (one third each) to the internal shortage, market tightness and trend. Skills without supply data are evaluated as both tight and not tight. If the two results differ, the row is marked in column `caution`.
 
@@ -158,14 +161,14 @@ python src/analysis/extra_checks.py
 
 | Output in `results/` | Question it answers |
 |---|---|
-| `extra_training_wage.csv` | Do the recommendations change when the wage paid during study time is added to the training cost? |
+| `extra_training_wage.csv` | Do the recommendations change when a larger share of working time is spent on study? The main results use 25% |
 | `extra_hiring_deadline.csv` | For which skills does hiring take longer than the project deadline? |
 | `extra_market_effect.csv` | Why does market data change a recommendation: missing supply data, the trend label or the tight label? |
 | `extra_trend_by_source.csv` | Are the 2026 trends still there when each job site is compared with itself? |
 | `extra_2025_2026_mentions.csv` | How much of the growth from 2025 to 2026 comes from postings that list more skills? |
 | `extra_weighting.csv` | Do the scores and tight labels change with other weights for job sites and companies? |
 
-The wage used in the first check is an assumption (20 million VND per month). It is set at the top of the script.
+The wages are assumptions, set in `configs/simulated_company.json`.
 
 ## Step 12: Power BI tables
 
