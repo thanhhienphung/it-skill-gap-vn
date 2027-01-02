@@ -247,7 +247,7 @@ def scenario_recommendations(cfg, staff, related, sc_id, market):
 
 
 def reskilling(cfg, staff, related, sc_id, market, skill_rows):
-    """Reskilling rule for surplus staff (S3): skills with surplus staff, no project need and falling demand."""
+    """Reskilling rule for surplus staff (S3): skills with surplus staff, no project need in the company."""
     out = []
     needed = {r["skill"]: r for r in skill_rows if r["type"] == "project_need" and r["n_short"] > 0}
     for skill in cfg["scenario"][sc_id]["surplus_skills"]:
@@ -373,8 +373,13 @@ def main():
         for c in [c for c in resk if c["scenario"] == sc_id]:
             L.append(f"\n- Reskilling: {c['explanation']}")
         L.append("")
-    n_changed = sum(1 for g in value if g["changed"])
-    L.append(f"Market data changes the recommendation for {n_changed}/{len(value)} skills needed by projects.")
+    # A skill without supply data gets a two-case answer. That is a warning about missing data, not an effect of the index.
+    supplied = {(r["scenario"], r["skill"]) for r in main_rows if r["type"] == "project_need" and r["tight"] != ""}
+    by_index = sum(1 for g in value if g["changed"] and (g["scenario"], g["skill"]) in supplied)
+    two_cases = sum(1 for g in value if g["changed"] and (g["scenario"], g["skill"]) not in supplied)
+    L.append(f"The gap index changes the recommendation for {by_index} of the {len(supplied)} needs with supply data. "
+             f"Of the {len(value) - len(supplied)} needs without supply data, {two_cases} get a two-case answer "
+             f"(market tight or not tight).")
     open(data_path("results", "recommendation_summary.md"), "w", encoding="utf-8").write("\n".join(L) + "\n")
     print("\n".join(L))
 

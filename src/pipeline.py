@@ -159,7 +159,7 @@ TABLE_DESCRIPTIONS = {
     "pbi_project_demand.csv": "Skill needs of upcoming projects, by scenario.",
     "pbi_reskilling.csv": "Reskilling proposals for surplus staff.",
     "pbi_recommendation_sensitivity.csv": "Whether recommendations change when cost, time and weight assumptions change.",
-    "market_data_value.csv": "Recommendations with and without market data.",
+    "market_data_value.csv": "Recommendations with and without market data. Skills without supply data differ only because they get a two-case answer.",
     "scores_test.csv": "Scores of EXP01 to EXP07 on the 2026 test set.",
 }
 

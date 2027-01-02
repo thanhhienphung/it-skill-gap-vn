@@ -452,7 +452,7 @@
     },
     "S3": {
       "name": "Declining demand for legacy technology",
-      "description": "Demand for .NET and PHP is falling and the .NET and PHP projects are ending. The company has surplus staff in these areas and has won new web projects larger than the capacity of the current Java and Frontend teams.",
+      "description": "The .NET and PHP projects of this company are ending (an assumption about the company, not about the market). The company has surplus staff in these areas and has won new web projects larger than the capacity of the current Java and Frontend teams.",
       "demand": [
         [
           "React",
