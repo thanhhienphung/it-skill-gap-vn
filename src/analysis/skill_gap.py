@@ -24,6 +24,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__)))) 
 from common import MAIN_CONFIG, GITHUB_DIR, ICAIN_DIR, CATEGORY_LABELS, CONFIG_DIR, icain_utils, read_jsonl, data_path
 
 MAIN_SOURCES = ("topcv", "careerviet")  # the two sites sampled evenly over the whole year (section 3.2.1)
+MIN_TREND_POSTINGS = 30  # a trend is concluded only for skills with at least this many postings in the two groups
 
 
 # --------------------------------------------------------------------------- #
@@ -119,14 +120,44 @@ def bootstrap_shares(X, n_boot, rng):
     return (W @ X) / n  # n_boot x number of skills
 
 
-def compare_two_groups(XA, XB, skill_list, n_boot, seed, labels=("rising", "falling")):
+def label_trend(out, labels):
+    """Trend from the confidence interval; skills with too few postings stay 'unclear'."""
+    enough = out.n_mentions >= MIN_TREND_POSTINGS
+    return np.where(enough & (out.ci95_low > 0), labels[0], np.where(enough & (out.ci95_high < 0), labels[1], "unclear"))
+
+
+def compare_within_sources(groups, skill_list, n_boot, seed, labels=("rising", "falling")):
+    """Compare two periods inside each source, then average the differences with the Mantel-Haenszel weight
+    n1*n2/(n1+n2). The mix of sources differs between the periods, so pooling would compare sources, not time.
+    groups: [(matrix before, matrix after), ...], one pair per source."""
     rng = np.random.default_rng(seed)
-    a, b = bootstrap_shares(XA, n_boot, rng), bootstrap_shares(XB, n_boot, rng)
-    d = b - a
-    lo, hi = np.percentile(d, 2.5, axis=0), np.percentile(d, 97.5, axis=0)
-    out = pd.DataFrame({"skill": skill_list, "share_before": XA.mean(0), "share_after": XB.mean(0),
-                        "difference": XB.mean(0) - XA.mean(0), "ci95_low": lo, "ci95_high": hi})
-    out["trend"] = np.where(lo > 0, labels[0], np.where(hi < 0, labels[1], "unclear"))
+    w = np.array([len(a) * len(b) / (len(a) + len(b)) for a, b in groups])
+    w = w / w.sum()
+    before = sum(k * a.mean(0) for k, (a, _) in zip(w, groups))
+    after = sum(k * b.mean(0) for k, (_, b) in zip(w, groups))
+    d = sum(k * (bootstrap_shares(b, n_boot, rng) - bootstrap_shares(a, n_boot, rng)) for k, (a, b) in zip(w, groups))
+    out = pd.DataFrame({"skill": skill_list, "share_before": before, "share_after": after, "difference": after - before,
+                        "ci95_low": np.percentile(d, 2.5, axis=0), "ci95_high": np.percentile(d, 97.5, axis=0),
+                        "n_mentions": sum(a.sum(0) + b.sum(0) for a, b in groups).astype(int)})
+    out["trend"] = label_trend(out, labels)
+    return out
+
+
+def compare_mention_shares(XA, XB, skill_list, n_boot, seed, labels):
+    """Compare the share of each skill among all skill mentions. Postings of the two data sets list a different
+    number of skills, so the share of postings would rise for almost every skill."""
+    rng = np.random.default_rng(seed)
+
+    def boot(X):
+        m = bootstrap_shares(X, n_boot, rng)
+        return m / m.sum(1, keepdims=True)
+    d = boot(XB) - boot(XA)
+    a, b = XA.sum(0) / XA.sum(), XB.sum(0) / XB.sum()
+    out = pd.DataFrame({"skill": skill_list, "share_before": a, "share_after": b, "difference": b - a,
+                        "ci95_low": np.percentile(d, 2.5, axis=0), "ci95_high": np.percentile(d, 97.5, axis=0),
+                        "posting_share_before": XA.mean(0), "posting_share_after": XB.mean(0),
+                        "n_mentions": (XA.sum(0) + XB.sum(0)).astype(int)})
+    out["trend"] = label_trend(out, labels)
     return out
 
 
@@ -240,9 +271,13 @@ def main():
     skill_list = sorted(skills.skill.unique())
     h1 = tc[tc.month7 <= "2026-06"].id.tolist()
     h2 = tc[tc.month7 >= "2026-07"].id.tolist()
-    if h1 and h2:
-        trend = compare_two_groups(posting_skill_matrix(h1, skills, skill_list),
-                                   posting_skill_matrix(h2, skills, skill_list), skill_list, args.n_boot, 1)
+    halves = [(g[g.month7 <= "2026-06"].id.tolist(), g[g.month7 >= "2026-07"].id.tolist())
+              for _, g in tc.groupby("source")]
+    halves = [(a, b) for a, b in halves if a and b]
+    if halves:
+        trend = compare_within_sources([(posting_skill_matrix(a, skills, skill_list),
+                                         posting_skill_matrix(b, skills, skill_list)) for a, b in halves],
+                                       skill_list, args.n_boot, 1)
         trend["n_postings_h1"], trend["n_postings_h2"] = len(h1), len(h2)
     else:
         trend = pd.DataFrame({"skill": skill_list, "trend": "unclear"})
@@ -269,9 +304,12 @@ def main():
     t26 = postings[(postings.source == "topcv")
                    & postings.month7.isin([f"2026-{m:02d}" for m in range(7, 11)])].id.tolist()
     if t26:
-        sp = compare_two_groups(posting_skill_matrix(["vj:" + d["id"] for d in vj], skills_vj, skill_list),
-                                posting_skill_matrix(t26, skills, skill_list), skill_list,
-                                args.n_boot, 2, labels=("up", "down"))
+        # Only the skills of the original ICAIN dictionary: names added from the 2026 postings would favour 2026
+        base = {c for names in load_base_taxonomy().values() for c in names}
+        base_list = [k for k in skill_list if k in base]
+        sp = compare_mention_shares(posting_skill_matrix(["vj:" + d["id"] for d in vj], skills_vj, base_list),
+                                    posting_skill_matrix(t26, skills, base_list), base_list,
+                                    args.n_boot, 2, labels=("up", "down"))
         sp["n_postings_2025"], sp["n_postings_2026"] = len(vj), len(t26)
         sp["category"] = sp.skill.map(skill_category)
         sp.to_csv(data_path("results", "same_period_comparison.csv"), index=False, encoding="utf-8-sig")

@@ -58,7 +58,7 @@ MEASURES = {
     "KyNang": [("Tỷ lệ nửa đầu 2026", "MAX(KyNang[Nửa đầu 2026])", PERCENT), ("Tỷ lệ nửa cuối 2026", "MAX(KyNang[Nửa cuối 2026])", PERCENT),
                ("Tỷ lệ 2025", "MAX(KyNang[Năm 2025])", PERCENT), ("Tỷ lệ 2026", "MAX(KyNang[Năm 2026])", PERCENT),
                ("Tăng nửa năm", "[Tỷ lệ nửa cuối 2026] - [Tỷ lệ nửa đầu 2026]", "+0.0%;-0.0%;0.0%"),
-               ("Thay đổi 2025–2026", "[Tỷ lệ 2026] - [Tỷ lệ 2025]", "+0.0%;-0.0%;0.0%")],
+               ("Thay đổi 2025-2026", "[Tỷ lệ 2026] - [Tỷ lệ 2025]", "+0.0%;-0.0%;0.0%")],
     "KhoangCach": [("Cầu", "AVERAGE(KhoangCach[Tỷ lệ cầu])", PERCENT), ("Cung", "AVERAGE(KhoangCach[Tỷ lệ cung])", PERCENT),
                    ("Trục cầu", "[Cầu]", "0%"), ("Trục cung", "[Cung]", "0%"),
                    ("Màu trạng thái", f'IF(MAX(KhoangCach[Trạng thái]) = "Căng", "{GOLD}", "{LIGHT}")', None),
@@ -75,7 +75,7 @@ MEASURES = {
                    ("Kỹ năng thiếu người", count_recommendation("KhuyenNghi[Thiếu] > 0"), INTEGER),
                    ("Kỹ năng dự án cần", f"COALESCE(CALCULATE(COUNTROWS(KhuyenNghi), {PROJECT}), 0)", INTEGER),
                    ("Ưu tiên", "MAX(KhuyenNghi[Điểm ưu tiên])", "0.00"),
-                   ("Tuyển mới", count_recommendation('LEFT(KhuyenNghi[Khuyến nghị], 5) = "Tuyển"'), INTEGER),
+                   ("Tuyển mới", count_recommendation('LEFT(KhuyenNghi[Khuyến nghị], 5) = "Tuyển" || LEFT(KhuyenNghi[Khuyến nghị], 4) = "Thuê"'), INTEGER),
                    ("Đào tạo nội bộ", count_recommendation('KhuyenNghi[Khuyến nghị] = "Đào tạo"'), INTEGER),
                    ("Đào tạo và tuyển", count_recommendation('KhuyenNghi[Khuyến nghị] = "Đào tạo + tuyển"'), INTEGER),
                    ("Đủ người", count_recommendation('KhuyenNghi[Khuyến nghị] = "Đủ người"'), INTEGER),
@@ -85,7 +85,7 @@ MEASURES = {
                    ("Kỹ năng đang xem", 'IF(COUNTROWS(KhuyenNghi) = 1, MAX(KhuyenNghi[Kỹ năng]) & ": " & MAX(KhuyenNghi[Khuyến nghị]), '
                                         '"Chọn một kỹ năng trong bảng bên trái")', None),
                    ("Nội dung", "IF(COUNTROWS(KhuyenNghi) = 1, SWITCH(MAX(MucGiaiThich[Thứ tự]), "
-                    + ", ".join(f"{i}, MAX(KhuyenNghi[{c}])" for i, c in enumerate(EXPLANATION_ITEMS, 1)) + '), "–")', None)],
+                    + ", ".join(f"{i}, MAX(KhuyenNghi[{c}])" for i, c in enumerate(EXPLANATION_ITEMS, 1)) + '), "-")', None)],
 }
 
 
@@ -326,26 +326,26 @@ def market_page(n_first_half, n_second_half):
            filters=[filter_top("top20", "KyNang[Kỹ năng]", "TinKyNang{Tỷ lệ tin nhắc đến}", 20)])
     p.bars("half", (437, 160, 415, 545), "KyNang[Kỹ năng]",
            [("KyNang{Tỷ lệ nửa đầu 2026}", "Nửa đầu 2026"), ("KyNang{Tỷ lệ nửa cuối 2026}", "Nửa cuối 2026")],
-           "10 kỹ năng tăng nhiều nhất trong năm 2026", f"TopCV và CareerViet; nửa đầu {n_first_half} tin, nửa cuối {n_second_half} tin",
+           "Kỹ năng tăng rõ trong năm 2026", f"So riêng trong TopCV và CareerViet rồi gộp; {n_first_half} và {n_second_half} tin",
            colors=[measure_color("KyNang{Tỷ lệ nửa đầu 2026}", LIGHT), measure_color("KyNang{Tỷ lệ nửa cuối 2026}", NAVY)],
            sort="KyNang{Tăng nửa năm}", filters=[filter_in("rising", "KyNang[Xu hướng nửa năm]", ["Tăng"]),
                                                  filter_top("top10", "KyNang[Kỹ năng]", "KyNang{Tăng nửa năm}", 10)])
     p.table("year", (864, 160, 401, 545), [("KyNang[Kỹ năng]", "Kỹ năng"), ("KyNang{Tỷ lệ 2025}", "2025"), ("KyNang{Tỷ lệ 2026}", "2026"),
-                                           ("KyNang{Thay đổi 2025–2026}", "Thay đổi"), ("KyNang[Xu hướng 2025–2026]", "Xu hướng")],
-            "Kỹ năng thay đổi rõ so với năm 2025", "VietJobs 2025, TopCV tháng 7–10/2026; thay đổi tính bằng điểm %",
-            sort="KyNang{Thay đổi 2025–2026}", filters=[filter_in("clear", "KyNang[Xu hướng 2025–2026]", ["Tăng", "Giảm"])],
+                                           ("KyNang{Thay đổi 2025-2026}", "Thay đổi"), ("KyNang[Xu hướng 2025-2026]", "Xu hướng")],
+            "Kỹ năng thay đổi rõ so với năm 2025", "Tỷ trọng trong tổng lượt kỹ năng; VietJobs 2025, TopCV tháng 7-10/2026",
+            sort="KyNang{Thay đổi 2025-2026}", filters=[filter_in("clear", "KyNang[Xu hướng 2025-2026]", ["Tăng", "Giảm"])],
             widths=[122, 52, 52, 66, 62])
     return p
 
 
 def gap_page():
-    p = Page("gap", "2. Khoảng cách cung – cầu", "Khoảng cách cung – cầu kỹ năng")
+    p = Page("gap", "2. Khoảng cách cung - cầu", "Khoảng cách cung - cầu kỹ năng")
     p.slicer("threshold", (880, 6, 180, 54), "KhoangCach[Ngưỡng căng]", "Ngưỡng căng", default="25%")
     p.slicer("category", (1070, 6, 195, 54), "KyNang[Nhóm kỹ năng]", "Nhóm kỹ năng")
     p.card("compared", (15, 76, 260, 72), "KhoangCach{Kỹ năng so được}", "Kỹ năng có cả cung và cầu")
     p.card("tight", (285, 76, 260, 72), "KhoangCach{Kỹ năng căng}", "Kỹ năng căng (thiếu người)")
     note = ("Căng: chỉ số khoảng cách (tỷ lệ cầu trừ tỷ lệ cung) dương và thuộc nhóm cao nhất theo ngưỡng đã chọn. "
-            "Cung là tỷ lệ tài khoản GitHub tại Việt Nam, quý 1–2/2026; đây là chỉ báo gần đúng, "
+            "Cung là tỷ lệ tài khoản GitHub tại Việt Nam, quý 1-2/2026; đây là chỉ báo gần đúng, "
             "không phải số người tìm việc.")
     p.text("note", (560, 76, 705, 72), note, 10, GREY, bold=False)
     state = "KhoangCach[Trạng thái]"
@@ -377,7 +377,7 @@ def staff_page():
     p.slicer("team", (1090, 6, 175, 54), "NhanVien[Nhóm]", "Nhóm nhân viên")
     for i, (ref, title) in enumerate([("NhanVien{Số nhân viên}", "Nhân viên"), ("KhuyenNghi{Kỹ năng dự án cần}", "Kỹ năng dự án cần"),
                                       ("KhuyenNghi{Kỹ năng thiếu người}", "Kỹ năng thiếu người"),
-                                      ("KhuyenNghi{Số người thiếu}", "Lượt người – kỹ năng còn thiếu")]):
+                                      ("KhuyenNghi{Số người thiếu}", "Lượt người - kỹ năng còn thiếu")]):
         p.card(f"card{i}", (15 + i * 315, 76, 305, 72), ref, title)
     p.bars("need", (15, 160, 410, 545), "KhuyenNghi[Kỹ năng]", [("KhuyenNghi{Số người cần}", "Cần"), ("KhuyenNghi{Đã đạt mức}", "Đạt mức")],
            "Số người cần và số người đạt mức", "Theo mức thành thạo dự án yêu cầu",
@@ -400,14 +400,14 @@ def staff_page():
             "rowHeaders": props(fontColor=color(INK), fontSize=9, stepped=False)}
     p.add("matrix", (437, 160, 828, 316), "pivotTable",
           {"Rows": ["NhanVien[Nhân viên]"], "Columns": ["KyNang[Kỹ năng]"], "Values": ["NhanVien{Mức thành thạo}"]},
-          heat, container("Bảng nhân viên – kỹ năng dự án cần",
+          heat, container("Bảng nhân viên - kỹ năng dự án cần",
                           "Mức thành thạo từ 1 (mới bắt đầu) đến 5 (hướng dẫn được người khác); ô trống: chưa biết. "
                           "Kỹ năng không ai biết thì không có cột"))
     return p
 
 
 def recommendation_page():
-    p = Page("recommend", "4. Khuyến nghị", "Khuyến nghị kỹ năng – Quý 1/2027 (công ty giả lập)")
+    p = Page("recommend", "4. Khuyến nghị", "Khuyến nghị kỹ năng - Quý 1/2027 (công ty giả lập)")
     p.slicer("scenario", (620, 6, 260, 54), "KichBan[Kịch bản]", "Kịch bản", default=SCENARIO["S1"], sync="scenario")
     p.slicer("scope", (890, 6, 165, 54), "KhuyenNghi[Phạm vi]", "Phạm vi", default="Dự án cần")
     p.slicer("category", (1065, 6, 200, 54), "KyNang[Nhóm kỹ năng]", "Nhóm kỹ năng")

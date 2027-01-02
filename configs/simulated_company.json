@@ -289,6 +289,13 @@
     "source": "assumption, varied in the sensitivity analysis"
   },
   "training_cost_per_month": 8000000,
+  "training_time_share": 0.25,
+  "monthly_salary": {
+    "default": 20000000,
+    "ai_data_technology": 35000000,
+    "cloud_devops": 30000000,
+    "source": "assumption: half of the hiring cost (recruitment fee of about two monthly salaries)"
+  },
   "training_months_per_level": {
     "default": 1.0,
     "ai_data_technology": 2.0,
@@ -296,7 +303,7 @@
     "source": "assumption"
   },
   "start_level_from_related_skill": 1,
-  "min_level_of_related_skill": 3,
+  "min_level_of_related_skill": 4,
   "priority_weights": {
     "internal_gap": 0.3333,
     "tightness": 0.3333,
