@@ -312,7 +312,8 @@ class Page:
 # --------------------------------------------------------------------------- #
 # The four pages (thesis table 3.9)
 # --------------------------------------------------------------------------- #
-def market_page(n_first_half, n_second_half):
+def market_page(n_first_half, n_second_half, n_clear):
+    clear = f"{n_clear} mức chênh đủ rõ" if n_clear else "chưa mức chênh nào đủ rõ"
     p = Page("market", "1. Thị trường", "Tổng quan thị trường kỹ năng IT năm 2026")
     p.slicer("source", (690, 6, 180, 54), "TinTuyenDung[Nguồn]", "Nguồn tin")
     p.slicer("level", (880, 6, 180, 54), "TinTuyenDung[Cấp bậc]", "Cấp bậc")
@@ -326,9 +327,9 @@ def market_page(n_first_half, n_second_half):
            filters=[filter_top("top20", "KyNang[Kỹ năng]", "TinKyNang{Tỷ lệ tin nhắc đến}", 20)])
     p.bars("half", (437, 160, 415, 545), "KyNang[Kỹ năng]",
            [("KyNang{Tỷ lệ nửa đầu 2026}", "Nửa đầu 2026"), ("KyNang{Tỷ lệ nửa cuối 2026}", "Nửa cuối 2026")],
-           "Kỹ năng tăng rõ trong năm 2026", f"So riêng trong TopCV và CareerViet rồi gộp; {n_first_half} và {n_second_half} tin",
+           "Kỹ năng tăng nhiều nhất trong năm 2026", f"So riêng từng trang rồi gộp; {n_first_half} và {n_second_half} tin; {clear}",
            colors=[measure_color("KyNang{Tỷ lệ nửa đầu 2026}", LIGHT), measure_color("KyNang{Tỷ lệ nửa cuối 2026}", NAVY)],
-           sort="KyNang{Tăng nửa năm}", filters=[filter_in("rising", "KyNang[Xu hướng nửa năm]", ["Tăng"]),
+           sort="KyNang{Tăng nửa năm}", filters=[filter_in("tested", "KyNang[Xu hướng nửa năm]", ["Tăng", "Giảm", "Chưa rõ"]),
                                                  filter_top("top10", "KyNang[Kỹ năng]", "KyNang{Tăng nửa năm}", 10)])
     p.table("year", (864, 160, 401, 545), [("KyNang[Kỹ năng]", "Kỹ năng"), ("KyNang{Tỷ lệ 2025}", "2025"), ("KyNang{Tỷ lệ 2026}", "2026"),
                                            ("KyNang{Thay đổi 2025-2026}", "Thay đổi"), ("KyNang[Xu hướng 2025-2026]", "Xu hướng")],
@@ -478,7 +479,7 @@ def main():
         raise SystemExit("Run python src/pipeline.py run power_bi first.")
     tables = build_tables(source, f"posting_skills_{MAIN_CONFIG}.csv")
     trends = pd.read_csv(os.path.join(source, "trends.csv"), encoding="utf-8-sig")
-    pages = [market_page(trends.n_postings_h1.iloc[0], trends.n_postings_h2.iloc[0]), gap_page(), staff_page(), recommendation_page()]
+    pages = [market_page(trends.n_postings_h1.iloc[0], trends.n_postings_h2.iloc[0], (trends.trend != "unclear").sum()), gap_page(), staff_page(), recommendation_page()]
     write_project(tables, pages)
     print(f"{len(tables)} tables, {len(pages)} pages, {sum(len(p.visuals) for p in pages)} visuals -> {os.path.join(OUT, NAME + '.pbip')}")
 

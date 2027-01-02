@@ -18,6 +18,7 @@ import os
 
 import numpy as np
 import pandas as pd
+from scipy.stats import chi2, norm
 
 import sys  # noqa: E402
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # src/ for common, icain_utils
@@ -121,9 +122,25 @@ def bootstrap_shares(X, n_boot, rng):
 
 
 def label_trend(out, labels):
-    """Trend from the confidence interval; skills with too few postings stay 'unclear'."""
-    enough = out.n_mentions >= MIN_TREND_POSTINGS
-    return np.where(enough & (out.ci95_low > 0), labels[0], np.where(enough & (out.ci95_high < 0), labels[1], "unclear"))
+    """Trend label. Many skills are tested at once, so the p-values are adjusted with the Benjamini-Hochberg method;
+    a trend needs an adjusted p-value of at most 5%. Skills with too few postings are not tested and stay 'unclear'."""
+    tested = out[out.n_mentions >= MIN_TREND_POSTINGS].sort_values("p_value", ascending=False)
+    adjusted = (tested.p_value * len(tested) / np.arange(len(tested), 0, -1)).cummin().clip(upper=1)
+    out["p_adjusted"] = adjusted.reindex(out.index)
+    clear = out.p_adjusted <= 0.05
+    return np.where(clear & (out.difference > 0), labels[0], np.where(clear & (out.difference < 0), labels[1], "unclear"))
+
+
+def cmh_p_values(groups):
+    """Cochran-Mantel-Haenszel test for each skill (continuity corrected), stratified by source. It stays valid when
+    one group is small (36 TopCV postings in the first half of 2026), where the bootstrap interval is too narrow."""
+    diff = var = 0.0
+    for a, b in groups:
+        n1, n2, m = len(a), len(b), a.sum(0) + b.sum(0)
+        n = n1 + n2
+        diff = diff + b.sum(0) - n2 * m / n
+        var = var + n1 * n2 * m * (n - m) / (n ** 2 * (n - 1))
+    return chi2.sf(np.maximum(np.abs(diff) - 0.5, 0) ** 2 / np.where(var > 0, var, np.inf), 1)
 
 
 def compare_within_sources(groups, skill_list, n_boot, seed, labels=("rising", "falling")):
@@ -138,7 +155,8 @@ def compare_within_sources(groups, skill_list, n_boot, seed, labels=("rising", "
     d = sum(k * (bootstrap_shares(b, n_boot, rng) - bootstrap_shares(a, n_boot, rng)) for k, (a, b) in zip(w, groups))
     out = pd.DataFrame({"skill": skill_list, "share_before": before, "share_after": after, "difference": after - before,
                         "ci95_low": np.percentile(d, 2.5, axis=0), "ci95_high": np.percentile(d, 97.5, axis=0),
-                        "n_mentions": sum(a.sum(0) + b.sum(0) for a, b in groups).astype(int)})
+                        "n_mentions": sum(a.sum(0) + b.sum(0) for a, b in groups).astype(int),
+                        "p_value": cmh_p_values(groups)})
     out["trend"] = label_trend(out, labels)
     return out
 
@@ -156,7 +174,8 @@ def compare_mention_shares(XA, XB, skill_list, n_boot, seed, labels):
     out = pd.DataFrame({"skill": skill_list, "share_before": a, "share_after": b, "difference": b - a,
                         "ci95_low": np.percentile(d, 2.5, axis=0), "ci95_high": np.percentile(d, 97.5, axis=0),
                         "posting_share_before": XA.mean(0), "posting_share_after": XB.mean(0),
-                        "n_mentions": (XA.sum(0) + XB.sum(0)).astype(int)})
+                        "n_mentions": (XA.sum(0) + XB.sum(0)).astype(int),
+                        "p_value": 2 * norm.sf(np.abs(b - a) / np.maximum(d.std(0), 1e-12))})
     out["trend"] = label_trend(out, labels)
     return out
 

@@ -14,6 +14,7 @@ Outputs are written to the data folder `KLTN_DATA` (default `data/job_postings_2
 | `src/analysis/evaluate.py` | Build gold labels from Label Studio, optionally measure agreement between two annotators, score configurations with bootstrap confidence intervals |
 | `src/analysis/skill_gap.py` | Demand, GitHub supply, gap index, trends, same-period comparison, sensitivity analysis |
 | `src/analysis/recommend.py` | Hiring or training recommendations for the simulated company in three scenarios |
+| `src/analysis/extra_checks.py` | Optional checks on the recommendations and the trends. The main results do not change |
 | `src/dashboard/dashboard_tables.py` | Vietnamese display tables for the dashboard |
 | `src/dashboard/build_dashboard.py` | Data model and four report pages of the Power BI dashboard |
 | `src/pipeline.py` | Step status, step runner and Power BI export |
@@ -51,7 +52,7 @@ Script paths are relative to `src/`. The automatic steps can also be run with `p
 
 ## Step 6: gold labels
 
-The gold labels follow the ICAIN annotation guideline: a skill is marked only when the posting names it, with the exact words of the posting and one of the six skill groups.
+The gold labels follow the ICAIN annotation guideline: a skill is marked only when the posting names it, with the exact words of the posting and one of the six skill groups. Suggested labels come from a language model that is not one of the tested models. The author reads every posting, checks the suggestions and sets the final labels.
 
 1. Write suggested labels for each test posting into `evaluation/suggestions/`, then build the Label Studio file with the suggestions filled in:
 
@@ -116,8 +117,8 @@ EXP01 gives the same micro-F1 as the paper (0.818). This check needs `data/icain
 - **Demand:** share of 2026 IT postings that mention each skill, extracted with the main configuration (EXP06, `--matching checked`). Qwen3-8B has not been run on every posting, so this step uses only the dictionary updated after the review.
 - **Supply:** share of GitHub developers in Vietnam who use each language or topic, from the GitHub Innovation Graph (first and second quarter of 2026). 50 of the 202 dictionary skills can be matched to GitHub (29 languages and 21 topics, see `configs/github_skill_mapping.csv`).
 - **Gap index:** demand share minus supply share, computed separately for languages and topics. A skill is **tight** when it is in the top 25% of the index and the index is positive.
-- **Trend:** second half of 2026 compared with the first half, with a 95% bootstrap confidence interval. Most first-half postings come from CareerViet and most second-half postings from TopCV, so the difference is computed inside each site and then averaged with Mantel-Haenszel weights. A trend is concluded only for skills with at least 30 postings.
-- **Same-period comparison:** TopCV postings of July to October 2026 compared with the 2025 IT postings of VietJobs (`data/icain/it_subset.jsonl`). The 2026 postings list more skills each, so the comparison uses the share of each skill among all skill mentions, and only the skills of the original dictionary.
+- **Trend:** second half of 2026 compared with the first half, with a 95% bootstrap confidence interval. Most first-half postings come from CareerViet and most second-half postings from TopCV, so the difference is computed inside each site and then averaged with Mantel-Haenszel weights. Skills with at least 30 postings are tested with the Cochran-Mantel-Haenszel test, and the p-values are adjusted with the Benjamini-Hochberg method because many skills are tested at once. A skill is rising or falling only when the adjusted p-value is at most 5%. In 2026 no skill passes this test.
+- **Same-period comparison:** TopCV postings of July to October 2026 compared with the 2025 IT postings of VietJobs (`data/icain/it_subset.jsonl`). The 2026 postings list more skills each, so the comparison uses the share of each skill among all skill mentions, and only the skills of the original dictionary. The same Benjamini-Hochberg rule applies.
 - **Sensitivity:** the tight label is recomputed with other gap formulas, thresholds, sources and configurations.
 
 ## Step 11: recommendations
@@ -140,7 +141,7 @@ Training cost is the course fee plus 25% of the monthly salary, for the working 
 
 The priority score gives equal weight (one third each) to the internal shortage, market tightness and trend. Skills without supply data are evaluated as both tight and not tight. If the two results differ, the row is marked in column `caution`.
 
-One person is trained for one skill only per scenario. Skills with a higher priority score choose first; on a tie, the skill needed earlier, then the order in `configs/simulated_company.json`. In `pbi_recommendation_sensitivity.csv`, `share_same_recommendation` counts only the skills the projects need (`n_project_skills`); the Spearman correlation uses all listed skills (`n_skills`).
+One person is trained for one skill only per scenario. Skills with a higher priority score choose first. On a tie, the skill needed earlier goes first, then the order in `configs/simulated_company.json`. In `pbi_recommendation_sensitivity.csv`, `share_same_recommendation` counts only the skills the projects need (`n_project_skills`). The Spearman correlation uses all listed skills (`n_skills`).
 
 The three scenarios are:
 
@@ -149,6 +150,25 @@ The three scenarios are:
 | S1 | Launch an AI/data practice: a new client needs an AI and data team in 6 months |
 | S2 | Urgent cloud migration: cloud and DevOps skills are needed in 2 to 3 months |
 | S3 | Declining demand for legacy technology: .NET and PHP staff are in surplus while new web projects exceed the Java and Frontend teams |
+
+## Extra checks (optional)
+
+These checks show how far the main results can be trusted. They read the outputs of steps 8 to 11 and do not change them.
+
+```bash
+python src/analysis/extra_checks.py
+```
+
+| Output in `results/` | Question it answers |
+|---|---|
+| `extra_training_wage.csv` | Do the recommendations change when a larger share of working time is spent on study? The main results use 25% |
+| `extra_hiring_deadline.csv` | For which skills does hiring take longer than the project deadline? |
+| `extra_market_effect.csv` | Why does market data change a recommendation: missing supply data, the trend label or the tight label? |
+| `extra_trend_by_source.csv` | Are the 2026 trends still there when each job site is compared with itself? |
+| `extra_2025_2026_mentions.csv` | How much of the growth from 2025 to 2026 comes from postings that list more skills? |
+| `extra_weighting.csv` | Do the scores and tight labels change with other weights for job sites and companies? |
+
+The wages are assumptions, set in `configs/simulated_company.json`.
 
 ## Step 12: Power BI tables
 
@@ -172,7 +192,7 @@ This writes a Power BI Project to `data/job_postings_2026/dashboard/`. It needs 
 | Page | Question it answers |
 |---|---|
 | 1. Thị trường | Which skills does the market ask for, and which are rising? |
-| 2. Khoảng cách cung – cầu | Which skills are hard to hire? Threshold of 20%, 25% or 33% |
+| 2. Khoảng cách cung cầu | Which skills are hard to hire? Threshold of 20%, 25% or 33% |
 | 3. Năng lực nội bộ | Does the simulated company have enough people for its projects? |
 | 4. Khuyến nghị | Hire or train, and why? Select a row to read the explanation |
 

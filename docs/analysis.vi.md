@@ -14,6 +14,7 @@ Tài liệu này mô tả các bước sau khi đã chạy mô hình ở bước
 | `src/analysis/evaluate.py` | Lập đáp án từ Label Studio, có thể đo độ đồng thuận nếu có hai người gán nhãn, chấm điểm các cấu hình kèm khoảng tin cậy bootstrap |
 | `src/analysis/skill_gap.py` | Cầu, cung từ GitHub, chỉ số khoảng cách, xu hướng, so sánh cùng kỳ, phân tích độ nhạy |
 | `src/analysis/recommend.py` | Khuyến nghị tuyển hay đào tạo cho công ty giả lập theo ba kịch bản |
+| `src/analysis/extra_checks.py` | Kiểm tra bổ sung cho khuyến nghị và xu hướng, không bắt buộc. Kết quả chính không đổi |
 | `src/dashboard/dashboard_tables.py` | Bảng hiển thị tiếng Việt cho dashboard |
 | `src/dashboard/build_dashboard.py` | Mô hình dữ liệu và bốn trang của dashboard Power BI |
 | `src/pipeline.py` | Trạng thái từng bước, chạy bước và xuất bảng Power BI |
@@ -51,7 +52,7 @@ Tài liệu này mô tả các bước sau khi đã chạy mô hình ở bước
 
 ## Bước 6: lập đáp án
 
-Đáp án theo hướng dẫn gán nhãn của ICAIN: chỉ đánh dấu kỹ năng khi tin tuyển dụng nêu tên, giữ nguyên chữ trong tin và gán vào một trong sáu nhóm kỹ năng.
+Đáp án theo hướng dẫn gán nhãn của ICAIN: chỉ đánh dấu kỹ năng khi tin tuyển dụng nêu tên, giữ nguyên chữ trong tin và gán vào một trong sáu nhóm kỹ năng. Nhãn gợi ý do một mô hình ngôn ngữ khác tạo, không phải mô hình được chấm điểm. Tác giả đọc từng tin, rà soát nhãn gợi ý và chốt đáp án.
 
 1. Ghi nhãn gợi ý cho từng tin của bộ kiểm thử vào `evaluation/suggestions/`, sau đó tạo tệp Label Studio có sẵn nhãn gợi ý:
 
@@ -100,7 +101,7 @@ python src/analysis/extract_skills.py build --split test --matching checked
 python src/analysis/evaluate.py score --split test --matching checked
 ```
 
-Micro-F1 của EXP06 tăng từ 0,755 lên 0,786; EXP01 trên 286 tin của ICAIN tăng từ 0,818 lên 0,857. Quy tắc được viết trên tập phát triển, sau lần chấm điểm đầu tiên.
+Micro-F1 của EXP06 tăng từ 0,755 lên 0,786. EXP01 trên 286 tin của ICAIN tăng từ 0,818 lên 0,857. Quy tắc được viết trên tập phát triển, sau lần chấm điểm đầu tiên.
 
 **Đối chiếu với bài báo ICAIN:**
 
@@ -116,8 +117,8 @@ EXP01 cho đúng micro-F1 của bài báo (0,818). Phần đối chiếu này c�
 - **Cầu:** tỷ lệ tin IT năm 2026 có nhắc tới từng kỹ năng, trích xuất bằng cấu hình chính (EXP06, `--matching checked`). Qwen3-8B chưa chạy cho mọi tin, nên bước này chỉ dùng từ điển đã cập nhật sau khi duyệt.
 - **Cung:** tỷ lệ lập trình viên GitHub tại Việt Nam dùng từng ngôn ngữ hoặc chủ đề, theo GitHub Innovation Graph (quý 1 và quý 2/2026). 50 trong 202 kỹ năng của từ điển ghép được với GitHub (29 ngôn ngữ và 21 chủ đề, xem `configs/github_skill_mapping.csv`).
 - **Chỉ số khoảng cách:** tỷ lệ cầu trừ tỷ lệ cung, tính riêng cho ngôn ngữ và chủ đề. Kỹ năng được xem là **căng** khi thuộc nhóm 25% chỉ số cao nhất và chỉ số dương.
-- **Xu hướng:** so nửa sau với nửa đầu năm 2026, kèm khoảng tin cậy 95% bằng bootstrap. Tin nửa đầu năm chủ yếu từ CareerViet, nửa sau chủ yếu từ TopCV, nên mức chênh được tính riêng trong từng trang rồi lấy trung bình theo trọng số Mantel-Haenszel. Chỉ kết luận với kỹ năng có từ 30 tin trở lên.
-- **So sánh cùng kỳ:** so tin TopCV tháng 7 đến tháng 10/2026 với tin IT năm 2025 của VietJobs (`data/icain/it_subset.jsonl`). Tin năm 2026 nhắc nhiều kỹ năng hơn, nên phép so dùng tỷ trọng của kỹ năng trong tổng số lượt kỹ năng và chỉ xét kỹ năng của từ điển gốc.
+- **Xu hướng:** so nửa sau với nửa đầu năm 2026, kèm khoảng tin cậy 95% bằng bootstrap. Tin nửa đầu năm chủ yếu từ CareerViet, nửa sau chủ yếu từ TopCV, nên mức chênh được tính riêng trong từng trang rồi lấy trung bình theo trọng số Mantel-Haenszel. Kỹ năng có từ 30 tin trở lên được kiểm định bằng kiểm định Cochran-Mantel-Haenszel. Vì so nhiều kỹ năng cùng lúc, giá trị p được hiệu chỉnh theo Benjamini-Hochberg. Chỉ kết luận tăng hoặc giảm khi p sau hiệu chỉnh không quá 5%. Trong năm 2026, không kỹ năng nào đạt mức này.
+- **So sánh cùng kỳ:** so tin TopCV tháng 7 đến tháng 10/2026 với tin IT năm 2025 của VietJobs (`data/icain/it_subset.jsonl`). Tin năm 2026 nhắc nhiều kỹ năng hơn, nên phép so dùng tỷ trọng của kỹ năng trong tổng số lượt kỹ năng và chỉ xét kỹ năng của từ điển gốc. Quy tắc hiệu chỉnh Benjamini-Hochberg cũng áp dụng ở đây.
 - **Độ nhạy:** tính lại nhãn căng với công thức chỉ số, ngưỡng, nguồn và cấu hình khác.
 
 ## Bước 11: khuyến nghị
@@ -140,7 +141,7 @@ Chi phí đào tạo gồm học phí và 25% lương tháng cho số giờ đi 
 
 Điểm ưu tiên chia đều trọng số (mỗi phần một phần ba) cho khoảng thiếu nội bộ, mức căng của thị trường và xu hướng. Kỹ năng không có số liệu cung được tính theo cả hai giả định căng và không căng. Nếu hai kết quả khác nhau, dòng đó được đánh dấu ở cột `caution`.
 
-Trong một kịch bản, mỗi người chỉ được đào tạo cho một kỹ năng. Kỹ năng có điểm ưu tiên cao hơn chọn trước; nếu bằng điểm thì kỹ năng cần sớm hơn, rồi đến thứ tự trong `configs/simulated_company.json`. Trong `pbi_recommendation_sensitivity.csv`, `share_same_recommendation` chỉ tính trên kỹ năng dự án cần (`n_project_skills`); hệ số Spearman tính trên mọi kỹ năng trong danh sách (`n_skills`).
+Trong một kịch bản, mỗi người chỉ được đào tạo cho một kỹ năng. Kỹ năng có điểm ưu tiên cao hơn chọn trước. Nếu bằng điểm thì ưu tiên kỹ năng cần sớm hơn, rồi đến thứ tự trong `configs/simulated_company.json`. Trong `pbi_recommendation_sensitivity.csv`, `share_same_recommendation` chỉ tính trên kỹ năng dự án cần (`n_project_skills`). Hệ số Spearman tính trên mọi kỹ năng trong danh sách (`n_skills`).
 
 Ba kịch bản:
 
@@ -149,6 +150,25 @@ Ba kịch bản:
 | S1 | Mở mảng AI và dữ liệu: khách hàng mới cần đội AI và dữ liệu sau 6 tháng |
 | S2 | Chuyển lên cloud gấp: cần kỹ năng cloud và DevOps trong 2 đến 3 tháng |
 | S3 | Công nghệ cũ giảm nhu cầu: dư người .NET và PHP, trong khi dự án web mới vượt khả năng của nhóm Java và Frontend |
+
+## Kiểm tra bổ sung (không bắt buộc)
+
+Phần này cho biết kết quả chính đáng tin đến đâu. Chương trình đọc kết quả của bước 8 đến 11 và không thay đổi các kết quả đó.
+
+```bash
+python src/analysis/extra_checks.py
+```
+
+| Tệp trong `results/` | Trả lời câu hỏi |
+|---|---|
+| `extra_training_wage.csv` | Khuyến nghị có đổi không khi nhân viên dành nhiều giờ làm việc hơn để học? Kết quả chính dùng mức 25% |
+| `extra_hiring_deadline.csv` | Kỹ năng nào tuyển lâu hơn thời hạn của dự án? |
+| `extra_market_effect.csv` | Vì sao số liệu thị trường làm đổi khuyến nghị: thiếu dữ liệu cung, nhãn xu hướng hay nhãn căng? |
+| `extra_trend_by_source.csv` | Xu hướng năm 2026 có còn không khi so riêng từng trang tuyển dụng? |
+| `extra_2025_2026_mentions.csv` | Mức tăng từ 2025 đến 2026 có bao nhiêu phần do tin liệt kê nhiều kỹ năng hơn? |
+| `extra_weighting.csv` | Điểm số và nhãn căng có đổi không khi đổi trọng số của trang tuyển dụng và công ty? |
+
+Mức lương là giả định, đặt trong `configs/simulated_company.json`.
 
 ## Bước 12: bảng Power BI
 
@@ -172,7 +192,7 @@ Lệnh này ghi một dự án Power BI vào `data/job_postings_2026/dashboard/`
 | Trang | Câu hỏi được trả lời |
 |---|---|
 | 1. Thị trường | Thị trường cần kỹ năng nào, kỹ năng nào đang tăng? |
-| 2. Khoảng cách cung – cầu | Kỹ năng nào khó tuyển? Ngưỡng 20%, 25% hoặc 33% |
+| 2. Khoảng cách cung cầu | Kỹ năng nào khó tuyển? Ngưỡng 20%, 25% hoặc 33% |
 | 3. Năng lực nội bộ | Công ty giả lập có đủ người cho dự án không? |
 | 4. Khuyến nghị | Nên tuyển hay đào tạo, và vì sao? Bấm vào một dòng để đọc giải thích |
 

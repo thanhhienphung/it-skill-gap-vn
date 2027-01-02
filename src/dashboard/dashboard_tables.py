@@ -165,6 +165,8 @@ def build_tables(source_dir, main_skills_file):
             row[before] = source.share_before if source is not None else None
             row[after] = source.share_after if source is not None else None
             row[trend] = TREND[source.trend] if source is not None else "Chưa rõ"
+        if h is None or pd.isna(h.p_adjusted):
+            row["Xu hướng nửa năm"] = "Ít tin"  # fewer than 30 postings, not tested
         rows.append(row)
     tables["KyNang"] = pd.DataFrame(rows)
 
